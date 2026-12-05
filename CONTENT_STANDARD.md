@@ -33,11 +33,14 @@ The validator checks JSON schemas and the lesson templates, loads the chapters t
 
 ## Scheduled authoring
 
-Use this runbook for the existing three-hour scheduled authoring task.
+Use this runbook for the existing three-hour scheduled authoring task. Resume pending validation, coverage repair or reporting before authoring another chapter.
 
-1. Read `main` and `academy/content` through the GitHub integration. If a draft is already awaiting repair, validation or review, work on that chapter only. Start the next curriculum chapter after the previous chapter has been merged through review.
-2. Commit one chapter and its supporting files to `academy/content` with `status: "draft"` and `moduleComplete: false`. Use the GitHub integration to commit even when the scheduled environment lacks npm or a browser. Open or update a draft pull request targeting `main` when the integration supports it.
-3. Inspect the latest **Validate content** check on the commit and the pull request. GitHub Actions runs schema validation, coverage generation, unit tests and Chromium tests. Repair failures on the same branch and inspect the new check. If coverage is stale, use the generated `content/coverage.json` in the run’s `coverage-update` artifact and commit it on the draft branch. The artifact includes a patch for manual recovery. If your integration cannot read the check or artifact, report the limitation and keep the draft queued.
-4. Email the chapter ID, draft PR or commit link, check result, and any blocker to the configured task recipient. Keep pending, failed and successful results distinct. Leave all merges to the human reviewer.
+1. **Author one chapter.** Use the GitHub integration to read `academy/content`, the curriculum and the templates. Choose the next module in curriculum order and prepare its chapter and supporting files.
+2. **Commit the draft.** Commit to `academy/content` with `status: "draft"` and `moduleComplete: false`. Record the commit SHA. Open or update a draft pull request targeting `main` when the integration supports it.
+3. **Run GitHub Actions.** The push triggers **Content Validation**. Find the push run for the recorded commit and wait for its result. If it is still running when the task ends, resume from that run on the next scheduled execution.
+4. **Retrieve generated coverage.** If the run reports coverage drift, download `coverage-update` from that run and use its generated `content/coverage.json`. Check that the run belongs to the current branch head before applying it. A run with current coverage skips the artifact.
+5. **Commit any coverage update.** Commit the generated manifest to `academy/content` if it differs from the tracked file. Record the new commit SHA and follow its new CI run. Resolve schema, unit or Chromium failures on the same branch before advancing.
+6. **Verify success.** Confirm **Validate content** succeeded for the latest branch commit and that the branch head still matches it. If a draft pull request is available, check its CI result too. If the integration cannot read a required run or artifact, report the blocker and resume this chapter on the next run.
+7. **Email and advance.** Email the configured recipient the module ID, commit and CI links, draft PR link if available, and validation status. After successful validation and reporting, select the next module for the next scheduled run. Leave merges to the human reviewer.
 
 To enforce the gate, configure an active GitHub branch ruleset for `main` that requires pull requests and the **Validate content** status check from GitHub Actions. Keep the workflow on `main` so it can also run on demand.
