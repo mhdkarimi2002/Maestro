@@ -1,0 +1,4633 @@
+{
+  "schemaVersion": "1.0",
+  "sourceIndexChecked": "2026-12-05",
+  "estimatedHours": 1605,
+  "moduleCount": 106,
+  "stages": [
+    {
+      "id": "F",
+      "title": "Computer hardware, programming and operating systems",
+      "estimatedHours": 70,
+      "description": "No Docker or Kubernetes required. Use hardware inspection and small native programs; reserve destructive tests for VMs.",
+      "modules": [
+        {
+          "id": "F01",
+          "title": "Data representation and machine architecture",
+          "prerequisites": [],
+          "theory": [
+            "Binary and hex",
+            "signed integers",
+            "bit masks",
+            "byte order",
+            "Unicode",
+            "machine instructions",
+            "registers",
+            "x86-64 vs ARM64",
+            "ISA vs microarchitecture"
+          ],
+          "guidedLab": "Convert CIDR masks and byte sequences by hand; inspect a compiled program with file and objdump.",
+          "troubleshooting": "Decode a network header with incorrect endianness.",
+          "masteryGate": "Explain why an ARM64 executable cannot normally run natively on x86-64 and distinguish encoding from encryption.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "F02",
+          "title": "CPU, caches and concurrency",
+          "prerequisites": [
+            "F01"
+          ],
+          "theory": [
+            "Sockets",
+            "cores",
+            "SMT",
+            "fetch/decode/execute",
+            "pipelines",
+            "cache hierarchy",
+            "cache lines",
+            "locality",
+            "branch prediction",
+            "clock vs IPC",
+            "frequency and thermal throttling",
+            "NUMA"
+          ],
+          "guidedLab": "Inspect lscpu and sysfs; benchmark sequential vs random access and 1 vs multiple threads.",
+          "troubleshooting": "Investigate why CPU utilization increases without proportional throughput.",
+          "masteryGate": "Predict effects of cache misses, affinity and SMT; explain logical vs physical CPU.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "F03",
+          "title": "Memory and I/O hardware",
+          "prerequisites": [
+            "F02"
+          ],
+          "theory": [
+            "DRAM",
+            "SRAM",
+            "ECC",
+            "memory channels",
+            "controllers",
+            "MMU",
+            "TLB",
+            "PCIe",
+            "DMA",
+            "interrupts",
+            "IOMMU",
+            "GPU and accelerators"
+          ],
+          "guidedLab": "Inspect dmidecode where allowed, lspci and /proc/interrupts; measure memory bandwidth in a VM or host-safe benchmark.",
+          "troubleshooting": "Compare memory-local and remote access on NUMA hardware or simulate with recorded data.",
+          "masteryGate": "Trace an I/O interrupt and explain why DMA does not eliminate all CPU work.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "F04",
+          "title": "Storage hardware and durability",
+          "prerequisites": [
+            "F03"
+          ],
+          "theory": [
+            "HDD",
+            "NAND",
+            "SATA/SAS/NVMe",
+            "block sizes",
+            "queues",
+            "IOPS",
+            "latency",
+            "throughput",
+            "random vs sequential",
+            "TRIM",
+            "endurance",
+            "write amplification",
+            "power-loss protection",
+            "RAID controller caches",
+            "SMART"
+          ],
+          "guidedLab": "Use fio only on a disposable file with bounded size and duration; compare read patterns and synchronous writes; inspect SMART read-only.",
+          "troubleshooting": "Diagnose a synthetic high-latency disk trace and distinguish saturation from low throughput.",
+          "masteryGate": "Explain why successful write() does not guarantee persistence.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "F05",
+          "title": "NICs and server hardware",
+          "prerequisites": [
+            "F03"
+          ],
+          "theory": [
+            "Ethernet PHY",
+            "NIC queues",
+            "rings",
+            "IRQ",
+            "offloads",
+            "RSS/RPS/RFS/XPS",
+            "NAPI preview",
+            "firmware BIOS/UEFI",
+            "TPM",
+            "BMC/IPMI/Redfish",
+            "UPS",
+            "rack failure domains",
+            "SR-IOV"
+          ],
+          "guidedLab": "Inspect ethtool capabilities, counters and driver; sketch server topology including redundant power/network.",
+          "troubleshooting": "Interpret dropped packets vs CRC errors and thermal throttling evidence.",
+          "masteryGate": "Explain physical vs virtual NIC, offload effects on packet captures and failure domains.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "F06",
+          "title": "Programming foundations for systems engineers",
+          "prerequisites": [
+            "F01"
+          ],
+          "theory": [
+            "C basics",
+            "pointers",
+            "arrays",
+            "stack/heap",
+            "structs",
+            "compilation",
+            "Python basics",
+            "exceptions",
+            "tests",
+            "JSON",
+            "YAML",
+            "Git commits/branches/diffs/reverts",
+            "Git secrets hygiene"
+          ],
+          "guidedLab": "Write small C and Python programs; compile with debug symbols; version source and tests in Git.",
+          "troubleshooting": "Fix a segmentation fault in a tiny local program and a failing unit test.",
+          "masteryGate": "Explain pointer vs value, compiled vs interpreted execution, and why a Git revert differs from reset.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "F07",
+          "title": "Operating system architecture and system calls",
+          "prerequisites": [
+            "F02",
+            "F03",
+            "F06"
+          ],
+          "theory": [
+            "Kernel/user mode",
+            "system calls",
+            "traps",
+            "interrupts",
+            "monolithic vs microkernel",
+            "POSIX",
+            "system call ABI",
+            "libc",
+            "error numbers",
+            "ELF and dynamic linker"
+          ],
+          "guidedLab": "Trace a file-open operation using strace; compare static and dynamic programs with readelf and ldd on trusted binaries.",
+          "troubleshooting": "Investigate ENOENT caused by a missing interpreter or loader.",
+          "masteryGate": "Trace application -> libc -> syscall -> kernel -> device and explain return to user mode.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "F08",
+          "title": "Processes, threads and scheduling",
+          "prerequisites": [
+            "F07"
+          ],
+          "theory": [
+            "fork",
+            "execve",
+            "clone",
+            "wait",
+            "PID/PPID",
+            "thread groups",
+            "context switches",
+            "runnable/blocked states",
+            "scheduling policies",
+            "signals",
+            "process groups",
+            "zombies",
+            "orphans"
+          ],
+          "guidedLab": "Write a fork/wait demo, inspect /proc and pstree; compare CPU-bound and sleeping processes.",
+          "troubleshooting": "Reproduce a zombie and a blocked process; distinguish them from a CPU hog.",
+          "masteryGate": "Explain why kill -9 does not immediately resolve every stuck task and why a parent must reap children.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "F09",
+          "title": "Virtual memory and concurrency",
+          "prerequisites": [
+            "F07",
+            "F08"
+          ],
+          "theory": [
+            "Address spaces",
+            "page tables",
+            "demand paging",
+            "faults",
+            "COW",
+            "mmap",
+            "malloc",
+            "stack/heap",
+            "IPC",
+            "pipes",
+            "shared memory",
+            "sockets",
+            "mutexes",
+            "semaphores",
+            "race conditions",
+            "deadlock",
+            "atomics",
+            "memory ordering basics"
+          ],
+          "guidedLab": "Observe copy-on-write and page faults; build a thread counter with and without locking; inspect mappings.",
+          "troubleshooting": "Fix a deadlock or race and identify a growing allocation.",
+          "masteryGate": "Explain private vs shared mappings and why RSS is not equivalent to unique physical memory.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "F10",
+          "title": "I/O and filesystem abstractions",
+          "prerequisites": [
+            "F04",
+            "F07",
+            "F09"
+          ],
+          "theory": [
+            "File descriptors",
+            "open/read/write/close",
+            "blocking/nonblocking",
+            "poll/epoll",
+            "asynchronous I/O",
+            "VFS",
+            "inodes",
+            "dentries",
+            "buffered/direct I/O",
+            "fsync",
+            "journaling basics"
+          ],
+          "guidedLab": "Build a simple program that opens, renames and unlinks a file; observe fd lifetime; compare synchronous and buffered writes.",
+          "troubleshooting": "Investigate a deleted file still consuming disk space.",
+          "masteryGate": "Explain descriptor vs pathname and trace a file write through the page cache to a device.",
+          "track": "core",
+          "referenceCandidates": [
+            "OSTEP",
+            "Linux man pages",
+            "Linux kernel"
+          ]
+        }
+      ],
+      "references": [
+        "OSTEP",
+        "Linux man pages",
+        "Linux kernel"
+      ]
+    },
+    {
+      "id": "L",
+      "title": "Linux foundations and administration",
+      "estimatedHours": 150,
+      "description": "LPIC-1 and early LPIC-2. Use Debian/Ubuntu and an RPM distribution. Study the modern default first, then exam-specific legacy alternatives.",
+      "modules": [
+        {
+          "id": "L01",
+          "title": "Distributions, installation and boot",
+          "prerequisites": [
+            "F05",
+            "F07"
+          ],
+          "theory": [
+            "GNU/Linux",
+            "distro families",
+            "FHS",
+            "BIOS/UEFI",
+            "MBR/GPT",
+            "GRUB2",
+            "kernel command line",
+            "initramfs",
+            "root discovery",
+            "systemd targets",
+            "SysV runlevels",
+            "shutdown/rescue",
+            "installer partitions",
+            "USB/device discovery",
+            "udev"
+          ],
+          "guidedLab": "Install two minimal VMs; inspect boot logs and dependencies; snapshot then recover a bad fstab entry.",
+          "troubleshooting": "Recover boot failure using console/rescue and explain root cause.",
+          "masteryGate": "Draw power-on to PID 1; recover without reinstalling.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L02",
+          "title": "Command line and filesystem navigation",
+          "prerequisites": [
+            "L01"
+          ],
+          "theory": [
+            "Paths",
+            "file types",
+            "metadata",
+            "links",
+            "wildcards",
+            "man/info",
+            "find/locate",
+            "file/stat",
+            "permissions basics",
+            "archives/compression",
+            "checksum tools",
+            "file moves and copies",
+            "streams",
+            "sed ranges",
+            "dd on disposable files",
+            "cpio",
+            "xz",
+            "gzip",
+            "bzip2",
+            "tar",
+            "command hashing"
+          ],
+          "guidedLab": "Build a tree with links, hidden files and archives; find files by metadata and validate checksums.",
+          "troubleshooting": "Identify broken symlinks, wrong paths and accidental glob expansion in a toy tree.",
+          "masteryGate": "Predict hardlink vs symlink behavior after rename/unlink.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L03",
+          "title": "Shell execution and text processing",
+          "prerequisites": [
+            "L02",
+            "F08"
+          ],
+          "theory": [
+            "Bash login/nonlogin shells",
+            "startup files",
+            "env/export",
+            "PATH",
+            "expansions",
+            "quoting",
+            "substitution",
+            "pipes",
+            "redirects",
+            "file descriptors",
+            "jobs",
+            "regex BRE/ERE",
+            "grep/sed/awk/cut/sort/uniq/tr/xargs",
+            "jq/yq",
+            "editors vi/vim"
+          ],
+          "guidedLab": "Parse synthetic access logs and JSON; demonstrate separate stdout/stderr and pipeline exit statuses.",
+          "troubleshooting": "Debug a script with whitespace and unquoted variable bugs.",
+          "masteryGate": "Explain shell expansion order and why a pipeline exit status may hide a failure.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L04",
+          "title": "Bash programming and automation",
+          "prerequisites": [
+            "L03",
+            "F06"
+          ],
+          "theory": [
+            "Functions",
+            "arrays",
+            "tests",
+            "loops",
+            "argument parsing",
+            "exit status",
+            "errexit pitfalls",
+            "pipefail",
+            "traps",
+            "mktemp",
+            "flock",
+            "retries",
+            "idempotency",
+            "shellcheck",
+            "Bats",
+            "Python vs Bash",
+            "Git-based change control"
+          ],
+          "guidedLab": "Write a tested health-report script; handle errors and reruns safely.",
+          "troubleshooting": "Recover interrupted runs and parallel lock conflicts.",
+          "masteryGate": "Write an idempotent script without tutorial; prove failures propagate.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L05",
+          "title": "Packages, repositories and linking",
+          "prerequisites": [
+            "L01",
+            "F07"
+          ],
+          "theory": [
+            "APT/dpkg",
+            "DNF/YUM/RPM",
+            "Zypper",
+            "package metadata",
+            "signatures and trust",
+            "dependency resolution",
+            "source builds",
+            "make",
+            "ldconfig",
+            "shared libraries",
+            "repository pinning",
+            "upgrade/rollback",
+            "alternate distributions",
+            "Debian package states",
+            "rpm queries",
+            "rpm2cpio",
+            "package verification",
+            "package cache",
+            "library search paths"
+          ],
+          "guidedLab": "Build and install a small package; inspect trusted dependencies and repository signatures; test updates on snapshot.",
+          "troubleshooting": "Diagnose missing shared libraries and incompatible package dependencies.",
+          "masteryGate": "Explain package signature vs TLS and safe rollback limitations.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L06",
+          "title": "Users, groups and permissions",
+          "prerequisites": [
+            "L02"
+          ],
+          "theory": [
+            "UID/GID",
+            "supplementary groups",
+            "passwd/shadow/group",
+            "useradd/usermod",
+            "account aging",
+            "sudo",
+            "su",
+            "chmod/chown",
+            "umask",
+            "SUID/SGID",
+            "sticky bit",
+            "ACLs",
+            "default ACLs",
+            "directory execute bit"
+          ],
+          "guidedLab": "Create service users and shared directories with ACLs; test as multiple identities.",
+          "troubleshooting": "Fix Permission denied without chmod 777 or broad root privileges.",
+          "masteryGate": "Predict effective access for a directory and file with ACL mask.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L07",
+          "title": "Process management and systemd",
+          "prerequisites": [
+            "F08",
+            "L03",
+            "L06"
+          ],
+          "theory": [
+            "ps/top/pstree",
+            "nice/renice",
+            "signals",
+            "sessions",
+            "foreground/background",
+            "systemd units/services/targets/sockets/timers/paths",
+            "dependency vs ordering",
+            "restart behavior",
+            "environment",
+            "journal",
+            "SysV init legacy"
+          ],
+          "guidedLab": "Run a native API under a dedicated service account; set dependencies, restart limits, graceful stop and health verification.",
+          "troubleshooting": "Investigate a service restart loop, missing environment and port conflict.",
+          "masteryGate": "Explain Requires vs After; distinguish process exit, supervision and readiness.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L08",
+          "title": "Filesystems, partitions and mounts",
+          "prerequisites": [
+            "F10",
+            "L06"
+          ],
+          "theory": [
+            "Block and character devices",
+            "partition tools",
+            "ext2/3/4",
+            "XFS",
+            "Btrfs",
+            "FAT/exFAT",
+            "filesystem metadata",
+            "mount flags",
+            "UUID/LABEL",
+            "fstab",
+            "automount",
+            "fsck",
+            "quotas",
+            "inode exhaustion",
+            "sparse files",
+            "tmpfs",
+            "swap",
+            "filesystem labels",
+            "tune2fs",
+            "dumpe2fs",
+            "xfs tools",
+            "SMART",
+            "systemd mount units"
+          ],
+          "guidedLab": "Use loop-backed files or extra VM disks; create/resize filesystems where supported, mount by UUID, configure quota and tmpfs.",
+          "troubleshooting": "Recover inode exhaustion and a bad mount; compare df/du.",
+          "masteryGate": "Choose safe filesystem resize steps and explain mount vs device vs filesystem.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L09",
+          "title": "LVM, RAID, encrypted disks and backups",
+          "prerequisites": [
+            "L08",
+            "F04"
+          ],
+          "theory": [
+            "PV/VG/LV",
+            "thin pools",
+            "snapshots",
+            "md RAID levels",
+            "recovery",
+            "dm-crypt/LUKS",
+            "block mapping",
+            "archive/rsync",
+            "backup types",
+            "Borg/Restic",
+            "recovery testing",
+            "RPO/RTO",
+            "RAID metadata and geometry",
+            "hot spares",
+            "partitionable arrays",
+            "RAID containers",
+            "reshape",
+            "mdadm monitoring",
+            "linear and striped LVs",
+            "pvmove",
+            "LVM RAID",
+            "filesystem-specific shrink restrictions",
+            "thick pools",
+            "tape/archive concepts"
+          ],
+          "guidedLab": "Create LVM on spare virtual disks; expand safely; simulate RAID member failure; encrypt a loop disk; back up and restore app data.",
+          "troubleshooting": "Diagnose thin-pool exhaustion and restore a damaged copy.",
+          "masteryGate": "Explain redundancy vs backup and snapshot consistency; demonstrate verified recovery.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L10",
+          "title": "Kernel administration and devices",
+          "prerequisites": [
+            "L01",
+            "F07"
+          ],
+          "theory": [
+            "Kernel configuration",
+            "modules/modprobe",
+            "sysctl",
+            "/proc",
+            "/sys",
+            "udev rules",
+            "firmware",
+            "DKMS",
+            "kernel ABI",
+            "kernel build",
+            "initramfs rebuild",
+            "kernel upgrade/rollback",
+            "panic/crash dumps",
+            "hotplug"
+          ],
+          "guidedLab": "Build or install a lab kernel and boot it in a VM; inspect module parameters and udev events.",
+          "troubleshooting": "Recover incompatible module or booted wrong kernel; use console logs.",
+          "masteryGate": "Explain how a module, device node and driver relate and why sysctl scope matters.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L11",
+          "title": "Time, locale, jobs and maintenance",
+          "prerequisites": [
+            "L07"
+          ],
+          "theory": [
+            "Hardware/system clocks",
+            "monotonic/realtime",
+            "timezone",
+            "tzdata",
+            "locale/encoding",
+            "cron/anacron/at",
+            "systemd timers",
+            "chrony/NTP/ntpd legacy",
+            "logrotate",
+            "rsyslog/journald",
+            "remote logging",
+            "user notices",
+            "capacity housekeeping",
+            "mail queues and aliases",
+            "syslog facilities and priorities",
+            "system-wide shell profiles",
+            "log retention",
+            "NTP queries"
+          ],
+          "guidedLab": "Configure chrony and timezone; create timer, log rotation and centralized logs; measure clock drift.",
+          "troubleshooting": "Investigate timer missed execution and time skew; use VM-only clock adjustments.",
+          "masteryGate": "Explain why TLS and distributed systems depend on wall-clock correctness but durations should use monotonic clocks.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L12",
+          "title": "Desktop, printing and accessibility",
+          "prerequisites": [
+            "L05",
+            "L07"
+          ],
+          "theory": [
+            "X11",
+            "Wayland comparison",
+            "display managers",
+            "X configuration",
+            "remote desktop concepts",
+            "accessibility",
+            "CUPS queues",
+            "printer management",
+            "basic mail transport and aliases"
+          ],
+          "guidedLab": "Run a graphical VM and configure a virtual print queue; inspect display environment and mail aliases.",
+          "troubleshooting": "Diagnose stuck queue or display startup issue.",
+          "masteryGate": "Explain display server vs window manager and how CUPS queues jobs. Exam-focused, lower production priority.",
+          "track": "certification-depth",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        },
+        {
+          "id": "L13",
+          "title": "Reproducible server configuration",
+          "prerequisites": [
+            "L04",
+            "L05",
+            "L06",
+            "L07",
+            "L11"
+          ],
+          "theory": [
+            "Ansible inventory",
+            "roles",
+            "handlers",
+            "variables precedence",
+            "templates",
+            "check/diff mode caveats",
+            "secret handling",
+            "idempotency",
+            "safe batches",
+            "rollback",
+            "cloud-init basics"
+          ],
+          "guidedLab": "Automate baseline packages, users, time, SSH config validation and service deployment on two VMs.",
+          "troubleshooting": "Run twice and introduce configuration drift; fix with a safe rollout.",
+          "masteryGate": "Demonstrate reproducibility and explain when scripting is preferable to configuration management.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI learning",
+            "Linux man pages",
+            "systemd"
+          ]
+        }
+      ],
+      "references": [
+        "LPI-1",
+        "LPI-2",
+        "LPI learning",
+        "Linux man pages",
+        "systemd"
+      ]
+    },
+    {
+      "id": "N",
+      "title": "Networking: from wires to Linux packet processing",
+      "estimatedHours": 180,
+      "description": "Use isolated VM networks and namespaces, Wireshark captures and native socket programs. Network theory before Docker and Kubernetes.",
+      "modules": [
+        {
+          "id": "N01",
+          "title": "Models, encapsulation and Ethernet",
+          "prerequisites": [
+            "F01",
+            "F05",
+            "L02"
+          ],
+          "theory": [
+            "OSI vs TCP/IP",
+            "LAN/WAN",
+            "packet switching",
+            "frames/packets/segments",
+            "unicast/broadcast/multicast/anycast",
+            "latency/jitter/loss",
+            "Ethernet frame and FCS",
+            "MAC learning",
+            "ARP",
+            "switching",
+            "flooding",
+            "broadcast domains"
+          ],
+          "guidedLab": "Capture ARP and Ethernet traffic; build a Linux bridge and inspect FDB.",
+          "troubleshooting": "Diagnose stale neighbor state or wrong VLAN using captures.",
+          "masteryGate": "Draw encapsulation and distinguish switch forwarding from IP routing.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "N02",
+          "title": "IPv4, IPv6 and addressing",
+          "prerequisites": [
+            "N01"
+          ],
+          "theory": [
+            "CIDR",
+            "masks",
+            "subnet arithmetic",
+            "private/public",
+            "link-local",
+            "IPv4/IPv6 headers",
+            "TTL/hop limit",
+            "ICMP/ICMPv6",
+            "NDP",
+            "SLAAC",
+            "DHCPv4/v6",
+            "address scopes",
+            "MTU",
+            "fragmentation and PMTUD"
+          ],
+          "guidedLab": "Design and configure subnets; capture DHCP or NDP; calculate usable ranges with exceptions such as /31.",
+          "troubleshooting": "Detect overlapping ranges, wrong subnet mask and missing gateway.",
+          "masteryGate": "Calculate address plans and explain why IPv6 routers do not fragment packets.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "N03",
+          "title": "Linux network configuration and routing",
+          "prerequisites": [
+            "N02",
+            "L07"
+          ],
+          "theory": [
+            "iproute2",
+            "routes and longest prefix",
+            "connected/default routes",
+            "forwarding",
+            "policy routing",
+            "source addresses",
+            "asymmetric routes",
+            "rp_filter",
+            "Netplan",
+            "NetworkManager",
+            "systemd-networkd",
+            "legacy ifconfig/route/netstat",
+            "persistent configs"
+          ],
+          "guidedLab": "Connect three VM networks through a Linux router, inspect ip route get and test persistence.",
+          "troubleshooting": "Repair wrong next hop and asymmetric route using non-destructive checks.",
+          "masteryGate": "Predict path for a destination given multiple prefixes and policies.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "N04",
+          "title": "TCP and socket programming",
+          "prerequisites": [
+            "N03",
+            "F10"
+          ],
+          "theory": [
+            "TCP byte stream",
+            "handshake",
+            "seq/ack",
+            "windows",
+            "retransmission",
+            "SACK",
+            "RTT/RTO",
+            "congestion/flow control",
+            "MSS",
+            "Nagle",
+            "delayed ACK",
+            "states",
+            "listen backlog",
+            "keepalive",
+            "resets",
+            "half-close",
+            "ephemeral ports"
+          ],
+          "guidedLab": "Write a native Python TCP client/server; capture handshake and close; inject bounded loss with netem.",
+          "troubleshooting": "Diagnose connection refused, timeout, reset and CLOSE_WAIT with ss and captures.",
+          "masteryGate": "Explain what TCP guarantees and why a successful send is not application-level acknowledgement.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "N05",
+          "title": "UDP, QUIC and transport tradeoffs",
+          "prerequisites": [
+            "N04"
+          ],
+          "theory": [
+            "Datagrams",
+            "ports",
+            "checksums",
+            "loss/reordering",
+            "multicast",
+            "QUIC streams",
+            "connection IDs",
+            "TLS integration",
+            "migration",
+            "head-of-line blocking scope"
+          ],
+          "guidedLab": "Build UDP echo and compare loss with TCP; inspect a local QUIC capture after W05 if supported.",
+          "troubleshooting": "Explain why UDP traffic can fail while TCP works on same host.",
+          "masteryGate": "Choose transport for DNS, streaming or reliable APIs and justify tradeoffs.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "N06",
+          "title": "DNS resolution and server operations",
+          "prerequisites": [
+            "N03",
+            "N04",
+            "N05"
+          ],
+          "theory": [
+            "Root/TLD/authoritative/recursive/stub",
+            "delegation",
+            "glue",
+            "A/AAAA/CNAME/MX/TXT/PTR/NS/SRV/SOA/CAA",
+            "TTL/negative cache",
+            "UDP/TCP",
+            "truncation",
+            "search/ndots",
+            "/etc/hosts",
+            "NSS",
+            "resolv.conf",
+            "resolved",
+            "BIND",
+            "Unbound",
+            "zone transfers",
+            "split DNS"
+          ],
+          "guidedLab": "Create private zone and secondary; use dig, trace, getent and packet capture; test TTL and search suffixes.",
+          "troubleshooting": "Diagnose NXDOMAIN, SERVFAIL, timeout and stale cached result.",
+          "masteryGate": "Trace cold lookup, compare stub vs recursive and explain why DNS uses TCP as well as UDP.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "N07",
+          "title": "Netfilter, NAT and firewalls",
+          "prerequisites": [
+            "N03",
+            "N04"
+          ],
+          "theory": [
+            "Netfilter hooks",
+            "conntrack states",
+            "nftables",
+            "iptables/ip6tables",
+            "SNAT/DNAT/MASQUERADE",
+            "PAT",
+            "stateful/stateless filtering",
+            "firewalld/UFW",
+            "IP sets",
+            "logging",
+            "TCP wrappers legacy"
+          ],
+          "guidedLab": "Build isolated router with outbound NAT and inbound forwarding; capture both sides; inspect conntrack.",
+          "troubleshooting": "Fix blocked forward path and a wrong DNAT rule; reset only lab rules.",
+          "masteryGate": "Draw INPUT/OUTPUT/FORWARD paths and explain NAT vs firewall.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "N08",
+          "title": "Virtual networking and overlays",
+          "prerequisites": [
+            "N07"
+          ],
+          "theory": [
+            "Network namespaces",
+            "veth pairs",
+            "bridge FDB",
+            "VLANs/trunks",
+            "STP",
+            "bonding/LACP",
+            "TUN/TAP",
+            "macvlan/ipvlan",
+            "OVS",
+            "VXLAN/Geneve/GRE",
+            "VTEP",
+            "underlay/overlay",
+            "encapsulation overhead",
+            "RSTP",
+            "bonding modes active-backup and 802.3ad plus other Linux bond algorithms",
+            "persistent redundant interfaces"
+          ],
+          "guidedLab": "Connect namespaces on two VMs via VXLAN; measure MTU and inspect interfaces/bridge FDB.",
+          "troubleshooting": "Reproduce MTU black hole and overlapping subnet in isolated network.",
+          "masteryGate": "Trace same-host vs cross-host packet and calculate tunnel overhead for chosen encapsulation.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "N09",
+          "title": "VPN and advanced routing",
+          "prerequisites": [
+            "N08"
+          ],
+          "theory": [
+            "WireGuard",
+            "OpenVPN",
+            "IPsec",
+            "tunnels vs encryption",
+            "BGP AS/peering/prefixes",
+            "OSPF basics",
+            "ECMP",
+            "VRRP",
+            "FRRouting",
+            "spine-leaf",
+            "SDN",
+            "network ACLs"
+          ],
+          "guidedLab": "Build private tunnel and FRR topology; advertise a lab prefix and simulate link failure.",
+          "troubleshooting": "Diagnose stale routing advertisement or wrong AllowedIPs using local evidence.",
+          "masteryGate": "Explain BGP route selection basics and distinguish VPN, overlay and routing protocol.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "N10",
+          "title": "Network performance and kernel datapath",
+          "prerequisites": [
+            "N07",
+            "N08",
+            "F05"
+          ],
+          "theory": [
+            "Socket buffers",
+            "queue disciplines",
+            "tc shaping/netem",
+            "NIC offloads",
+            "RSS/RPS/XPS/NAPI",
+            "eBPF maps/verifier",
+            "XDP",
+            "tc hooks",
+            "conntrack pressure",
+            "throughput vs latency"
+          ],
+          "guidedLab": "Use bounded iperf3, ss, ethtool, nstat, tcpdump and tc; inspect a simple approved BPF example where supported.",
+          "troubleshooting": "Identify drops, retransmits or socket exhaustion from metrics and captures.",
+          "masteryGate": "Explain where packets can be dropped, how offloads affect capture, and when XDP differs from ordinary socket path.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-1",
+            "LPI-2",
+            "LPI-303",
+            "IETF RFCs",
+            "TCP RFC 9293",
+            "QUIC RFC 9000",
+            "DNS RFC 1034",
+            "DNS RFC 1035",
+            "Linux kernel"
+          ]
+        }
+      ],
+      "references": [
+        "LPI-1",
+        "LPI-2",
+        "LPI-303",
+        "IETF RFCs",
+        "TCP RFC 9293",
+        "QUIC RFC 9000",
+        "DNS RFC 1034",
+        "DNS RFC 1035",
+        "Linux kernel"
+      ]
+    },
+    {
+      "id": "W",
+      "title": "Web protocols, application architecture and cryptography",
+      "estimatedHours": 150,
+      "description": "Build a native web stack first. No containerized prerequisite labs. Revisit the same service later in Docker and Kubernetes.",
+      "modules": [
+        {
+          "id": "W01",
+          "title": "Browser and application architecture",
+          "prerequisites": [
+            "N06",
+            "F06"
+          ],
+          "theory": [
+            "URLs/URIs",
+            "origin",
+            "browser parsing/rendering",
+            "cache",
+            "cookies",
+            "client/server",
+            "HTML/CSS/JS essentials",
+            "static/dynamic content",
+            "frontend/backend",
+            "SSR/CSR",
+            "devtools"
+          ],
+          "guidedLab": "Serve static HTML and a tiny native API; trace network panel and cache.",
+          "troubleshooting": "Distinguish browser cache from server response failures.",
+          "masteryGate": "Explain browser request lifecycle including conditional use of DNS and reused connections.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        },
+        {
+          "id": "W02",
+          "title": "HTTP semantics and HTTP/1.1",
+          "prerequisites": [
+            "W01",
+            "N04"
+          ],
+          "theory": [
+            "Methods",
+            "safe/idempotent operations",
+            "status codes",
+            "headers/body",
+            "MIME",
+            "compression",
+            "Content-Length/chunked framing",
+            "persistent connections",
+            "caching/ETag",
+            "redirects",
+            "cookies",
+            "sessions",
+            "streaming/range requests"
+          ],
+          "guidedLab": "Write a small toy HTTP server using sockets, send raw requests and compare curl verbose output.",
+          "troubleshooting": "Find malformed framing, redirect loop and bad cache behavior.",
+          "masteryGate": "Explain 401 vs 403, 502 vs 504, safe retries and request/response framing.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        },
+        {
+          "id": "W03",
+          "title": "Cryptography fundamentals",
+          "prerequisites": [
+            "F01",
+            "F06"
+          ],
+          "theory": [
+            "Encoding/Base64 vs hashing vs encryption",
+            "password KDF/salt",
+            "HMAC",
+            "AEAD",
+            "AES/ChaCha20",
+            "RSA/ECC",
+            "DH/ECDHE",
+            "signatures",
+            "CSPRNG",
+            "HKDF",
+            "forward secrecy",
+            "key rotation",
+            "GnuPG",
+            "post-quantum awareness"
+          ],
+          "guidedLab": "Use established crypto tools/libraries to hash, sign and verify lab data; compare symmetric/asymmetric use cases.",
+          "troubleshooting": "Detect changed signature input or wrong key; never invent crypto algorithms.",
+          "masteryGate": "Explain why JWT encoding is not secrecy and why encryption alone need not authenticate.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        },
+        {
+          "id": "W04",
+          "title": "PKI and certificate lifecycle",
+          "prerequisites": [
+            "W03",
+            "N06"
+          ],
+          "theory": [
+            "X.509 fields/extensions",
+            "SAN",
+            "CA hierarchy",
+            "root/intermediate trust",
+            "PEM/DER/PKCS",
+            "CSR",
+            "certificate chains",
+            "revocation CRL/OCSP",
+            "certificate transparency",
+            "ACME/certbot",
+            "CFSSL awareness",
+            "trust stores",
+            "SSH CA comparison"
+          ],
+          "guidedLab": "Create offline lab root and intermediate, issue server/client certificates, verify chains; use local ACME simulation if available.",
+          "troubleshooting": "Fix missing intermediate, SAN mismatch, expired cert and untrusted root.",
+          "masteryGate": "Explain what a certificate proves, why private key stays secret and why trusting a CA matters.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        },
+        {
+          "id": "W05",
+          "title": "TLS, HTTPS and mutual TLS",
+          "prerequisites": [
+            "W02",
+            "W04",
+            "N04"
+          ],
+          "theory": [
+            "SSL obsolete",
+            "TLS 1.2/1.3",
+            "full handshake",
+            "records",
+            "certificate verification",
+            "ephemeral key exchange",
+            "cipher suites",
+            "SNI",
+            "ALPN",
+            "resumption",
+            "0-RTT replay",
+            "mTLS",
+            "HSTS",
+            "termination/passthrough/re-encryption",
+            "OCSP stapling"
+          ],
+          "guidedLab": "Configure native NGINX/Apache HTTPS and mTLS; inspect with openssl s_client, curl and Wireshark; compare certificate validation.",
+          "troubleshooting": "Resolve wrong SNI, protocol mismatch, expired cert and incorrect trust; never disable verification as permanent fix.",
+          "masteryGate": "Draw TLS 1.3 full handshake and explain what is encrypted after ServerHello and how HTTPS relates to HTTP.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        },
+        {
+          "id": "W06",
+          "title": "HTTP/2, HTTP/3 and performance",
+          "prerequisites": [
+            "W05",
+            "N05"
+          ],
+          "theory": [
+            "Binary frames",
+            "streams",
+            "HPACK/QPACK",
+            "multiplexing",
+            "flow control",
+            "TCP HOL",
+            "QUIC stream isolation",
+            "ALPN",
+            "connection coalescing",
+            "compression",
+            "browser waterfalls"
+          ],
+          "guidedLab": "Configure supported local HTTP versions; use curl -V to verify client features; benchmark with fixed RTT/loss.",
+          "troubleshooting": "Diagnose missing HTTP/2/3 negotiation, fall back safely.",
+          "masteryGate": "Compare stacks and explain why HTTP/3 is not simply HTTP sent unreliably over UDP.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        },
+        {
+          "id": "W07",
+          "title": "Authentication, authorization and identity",
+          "prerequisites": [
+            "W03",
+            "W05"
+          ],
+          "theory": [
+            "Basic auth",
+            "API keys",
+            "cookies/sessions",
+            "bearer vs proof-of-possession",
+            "opaque tokens/introspection",
+            "JWT/JWS/JWE",
+            "iss/aud/exp validation",
+            "JWKS",
+            "OAuth authorization code/PKCE/client credentials",
+            "OIDC ID vs access token",
+            "SAML",
+            "RBAC/ABAC",
+            "SSO",
+            "MFA"
+          ],
+          "guidedLab": "Use a native identity provider or mock OIDC issuer; integrate two local clients; inspect tokens and enforce role access.",
+          "troubleshooting": "Diagnose 401 vs 403, expired token, wrong audience, failed redirect and key rotation.",
+          "masteryGate": "Explain OAuth vs OIDC, opaque vs JWT, and why decoding a token is not validation.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        },
+        {
+          "id": "W08",
+          "title": "APIs and service communication",
+          "prerequisites": [
+            "W02",
+            "W07",
+            "F06"
+          ],
+          "theory": [
+            "REST",
+            "JSON/XML",
+            "OpenAPI",
+            "API versioning",
+            "pagination",
+            "idempotency keys",
+            "RPC/gRPC/Protobuf",
+            "WebSockets/SSE",
+            "long polling",
+            "webhooks",
+            "GraphQL awareness",
+            "rate limits",
+            "Unix domain sockets",
+            "async I/O and connection pools"
+          ],
+          "guidedLab": "Build a native REST API and gRPC endpoint; stream messages and test timeout/idempotency behavior.",
+          "troubleshooting": "Debug incompatible schema, retry duplication or stream termination.",
+          "masteryGate": "Choose protocol based on semantics and operational constraints.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        },
+        {
+          "id": "W09",
+          "title": "Reverse proxies and load balancing",
+          "prerequisites": [
+            "W05",
+            "W06",
+            "W08"
+          ],
+          "theory": [
+            "Forward/reverse proxy",
+            "L4/L7",
+            "NGINX/HAProxy/Envoy",
+            "upstream health",
+            "RR/least connections/hash",
+            "sticky sessions",
+            "path/host routing",
+            "buffering",
+            "retries",
+            "timeouts",
+            "PROXY protocol",
+            "trusted Forwarded headers",
+            "CDN/WAF",
+            "API gateway/service mesh distinctions"
+          ],
+          "guidedLab": "Load balance three native backend processes with HTTPS; measure failover and inspect both socket legs.",
+          "troubleshooting": "Diagnose 502/503/504, bad forwarded headers and misconfigured upstream TLS.",
+          "masteryGate": "Explain TLS termination boundaries and why a Service, proxy and API gateway are not interchangeable.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        },
+        {
+          "id": "W10",
+          "title": "Defensive web security and request capstone",
+          "prerequisites": [
+            "W07",
+            "W09"
+          ],
+          "theory": [
+            "Same-origin/CORS",
+            "CSRF",
+            "XSS",
+            "SQL injection",
+            "SSRF",
+            "session fixation",
+            "cookie flags",
+            "CSP",
+            "request smuggling awareness",
+            "rate limiting",
+            "DDoS concepts",
+            "OWASP",
+            "zero trust",
+            "secret management"
+          ],
+          "guidedLab": "Trace a browser request end-to-end to a native FastAPI app and database; fix insecure cookies and CORS in toy app.",
+          "troubleshooting": "Given safe synthetic traces, diagnose DNS, TCP, TLS, HTTP and auth failures independently.",
+          "masteryGate": "Produce a layered timeline from URL parsing to rendering; justify where security controls operate.",
+          "track": "core",
+          "referenceCandidates": [
+            "IETF RFCs",
+            "HTTP semantics RFC 9110",
+            "HTTP/1.1 RFC 9112",
+            "HTTP/2 RFC 9113",
+            "HTTP/3 RFC 9114",
+            "TLS 1.3 RFC 8446",
+            "OAuth security RFC 9700",
+            "OIDC core",
+            "OWASP"
+          ]
+        }
+      ],
+      "references": [
+        "IETF RFCs",
+        "HTTP semantics RFC 9110",
+        "HTTP/1.1 RFC 9112",
+        "HTTP/2 RFC 9113",
+        "HTTP/3 RFC 9114",
+        "TLS 1.3 RFC 8446",
+        "OAuth security RFC 9700",
+        "OIDC core",
+        "OWASP"
+      ]
+    },
+    {
+      "id": "A",
+      "title": "Advanced Linux, network services and LPIC-3",
+      "estimatedHours": 290,
+      "description": "Complete Linux-only core before Docker. The Docker and orchestration portions of LPIC-305 are intentionally deferred to later stages; certification coverage is completed across stages.",
+      "modules": [
+        {
+          "id": "A01",
+          "title": "Linux network services",
+          "prerequisites": [
+            "N06",
+            "W09",
+            "L13"
+          ],
+          "theory": [
+            "BIND primary/secondary",
+            "forwarders",
+            "DNSSEC preview",
+            "DHCP server/relay",
+            "Apache vhosts/mod_ssl/auth",
+            "NGINX",
+            "Squid",
+            "FTP active/passive vs SFTP",
+            "vsftpd/Pure-FTPd",
+            "NFS exports v3/v4",
+            "rpcbind",
+            "automount",
+            "BIND chroot awareness",
+            "TSIG",
+            "DHCP reservations",
+            "NIS awareness",
+            "PAM-based FTP restrictions",
+            "OpenSSH client/server configuration and forwarding",
+            "TCP wrapper legacy"
+          ],
+          "guidedLab": "Configure native internal DNS, web services, file sharing, forward proxy and DHCP on isolated network.",
+          "troubleshooting": "Investigate failed NFS mount, DNS transfer and proxy authentication.",
+          "masteryGate": "Demonstrate service configuration, validation and least privilege; compare legacy FTP and secure alternatives.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A02",
+          "title": "Mail infrastructure and interoperability",
+          "prerequisites": [
+            "A01",
+            "L12"
+          ],
+          "theory": [
+            "SMTP envelope vs headers",
+            "MTA/MDA/MUA",
+            "Postfix",
+            "Exim/Sendmail awareness",
+            "aliases",
+            "relaying",
+            "queues",
+            "Dovecot IMAP/POP3",
+            "filtering Sieve/procmail",
+            "STARTTLS",
+            "SPF/DKIM/DMARC basics"
+          ],
+          "guidedLab": "Operate local-only test mail domain; send/receive and inspect logs/queue; prevent open relay.",
+          "troubleshooting": "Diagnose deferred queue and failed TLS without sending unsolicited external mail.",
+          "masteryGate": "Trace SMTP delivery and distinguish IMAP, POP and SMTP. Lower DevOps priority, retain for LPIC.",
+          "track": "certification-depth",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A03",
+          "title": "Linux identity and PAM",
+          "prerequisites": [
+            "L06",
+            "W07",
+            "A01"
+          ],
+          "theory": [
+            "PAM stacks and control flags",
+            "NSS",
+            "password policies",
+            "SSSD",
+            "LDAP directory tree/schema/LDIF",
+            "OpenLDAP slapd",
+            "ACLs",
+            "replication/TLS",
+            "Kerberos realms/TGT/service tickets/keytabs",
+            "FreeIPA",
+            "central identity",
+            "pam_faillock",
+            "pam_mkhomedir",
+            "SSSD cache and overrides",
+            "FreeIPA replica topology",
+            "backup and trust integration"
+          ],
+          "guidedLab": "Configure LDAP test users and PAM/NSS on disposable clients; configure Kerberos/FreeIPA where resources allow.",
+          "troubleshooting": "Use console recovery for faulty PAM and diagnose clock/DNS dependency on Kerberos.",
+          "masteryGate": "Explain lookup vs auth vs authorization and how to recover a locked-out client.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A04",
+          "title": "Samba architecture and shares",
+          "prerequisites": [
+            "A01",
+            "A03"
+          ],
+          "theory": [
+            "SMB versions",
+            "smbd/nmbd/winbindd/samba roles",
+            "SMB/CIFS/NetBIOS/MS-RPC ports",
+            "smb.conf",
+            "registry-based configuration",
+            "variables",
+            "security modes",
+            "VFS",
+            "shares/printing",
+            "ACLs",
+            "smbclient",
+            "CIFS mounts",
+            "CTDB awareness",
+            "Windows share quotas",
+            "CIFS credentials",
+            "pam_mount",
+            "remote ACLs",
+            "print drivers and spoolss",
+            "smbget/smbtar"
+          ],
+          "guidedLab": "Build standalone Samba shares and test POSIX/Windows permissions; inspect testparm and smbstatus.",
+          "troubleshooting": "Resolve wrong share permissions, configuration and name resolution.",
+          "masteryGate": "Explain effective share and filesystem ACLs and distinguish SMB server from domain controller.",
+          "track": "certification-depth",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A05",
+          "title": "Samba Active Directory and clients",
+          "prerequisites": [
+            "A04",
+            "A03"
+          ],
+          "theory": [
+            "AD forest/domain/sites/trusts",
+            "DNS/Kerberos/LDAP/NTP",
+            "domain provisioning",
+            "DC add/demote",
+            "replication",
+            "FSMO",
+            "global catalog",
+            "functional levels",
+            "SYSVOL",
+            "GPO",
+            "RSAT",
+            "Winbind/idmap",
+            "domain member",
+            "Linux/Windows clients",
+            "roaming profiles",
+            "NT4 legacy",
+            "Windows logon scripts",
+            "profile folder redirection",
+            "remote desktop",
+            "group policies",
+            "AD authentication audit"
+          ],
+          "guidedLab": "Provision lab domain, join Linux client and optional Windows VM, map groups, manage GPO and shares.",
+          "troubleshooting": "Diagnose replication, ID mapping or DNS/time failures.",
+          "masteryGate": "Explain DC vs member server and restore client authentication using evidence.",
+          "track": "certification-depth",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A06",
+          "title": "Samba maintenance, recovery and advanced integration",
+          "prerequisites": [
+            "A05",
+            "L09"
+          ],
+          "theory": [
+            "TDB/LDB databases",
+            "smbcontrol",
+            "pdbedit",
+            "tdbbackup/tdbtool",
+            "ldbsearch/LDIF",
+            "samba-tool dbcheck",
+            "domain backup/restore",
+            "renamed clone",
+            "VM generation ID",
+            "LDAP recycle bin",
+            "rpcclient",
+            "CTDB overview",
+            "NFS Kerberos",
+            "AD integration"
+          ],
+          "guidedLab": "Back up domain, restore to isolated network and verify test identities; investigate cloned lab TDB data.",
+          "troubleshooting": "Find corruption in disposable copy and recover without overwriting live database.",
+          "masteryGate": "Demonstrate tested domain recovery and explain why blind DC snapshots can be risky.",
+          "track": "certification-depth",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A07",
+          "title": "Host hardening and privilege boundaries",
+          "prerequisites": [
+            "A03",
+            "W04",
+            "L10"
+          ],
+          "theory": [
+            "DAC/MAC/RBAC",
+            "real/effective UID",
+            "capabilities",
+            "ASLR/NX",
+            "Spectre/Meltdown mitigations",
+            "bootloader security",
+            "USBGuard",
+            "polkit",
+            "chroot",
+            "systemd sandboxing",
+            "SSH host/user CA",
+            "hardening",
+            "sysctl",
+            "CIS/OpenSCAP",
+            "patching"
+          ],
+          "guidedLab": "Harden a native service using dedicated identity, capability restrictions, read-only paths and SSH config validation.",
+          "troubleshooting": "Fix service denial by examining privilege boundary instead of running as root.",
+          "masteryGate": "Demonstrate least privilege and explain why chroot alone is not a robust sandbox.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A08",
+          "title": "Mandatory access control and syscall filters",
+          "prerequisites": [
+            "A07",
+            "F07"
+          ],
+          "theory": [
+            "LSM",
+            "SELinux types/contexts/booleans/policy modes",
+            "AppArmor profiles",
+            "seccomp allow/deny and audit",
+            "policy lifecycle",
+            "file labeling",
+            "process transitions"
+          ],
+          "guidedLab": "On suitable distributions enforce SELinux/AppArmor for toy service; run a bounded syscall filter experiment.",
+          "troubleshooting": "Diagnose denial from audit and fix label/profile instead of disabling protection.",
+          "masteryGate": "Distinguish Unix permissions, MAC, capabilities and seccomp with one concrete example each.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A09",
+          "title": "Advanced cryptography and network security",
+          "prerequisites": [
+            "W04",
+            "W05",
+            "N07",
+            "A07"
+          ],
+          "theory": [
+            "DNSSEC KSK/ZSK",
+            "DS/DNSKEY/RRSIG/NSEC/NSEC3",
+            "key rollover",
+            "DANE/TLSA",
+            "TSIG",
+            "CAA",
+            "DoH/DoT",
+            "GnuPG",
+            "LUKS1/2",
+            "eCryptfs legacy",
+            "Clevis/Tang/TPM",
+            "SSH certs",
+            "VPN IPsec/OpenVPN/WireGuard",
+            "RADIUS",
+            "wireless WPA/802.1X",
+            "rogue DHCP/RA defenses",
+            "strongSwan",
+            "IKEv2",
+            "L2TP awareness",
+            "DMZ architecture",
+            "ebtables and conntrackd awareness"
+          ],
+          "guidedLab": "Sign and validate local DNS zone; test rollover; unlock disposable encrypted disk; configure lab VPN or RADIUS.",
+          "troubleshooting": "Diagnose DNSSEC validation and broken key/clock dependencies.",
+          "masteryGate": "Explain signing vs encryption, DNSSEC vs encrypted DNS, and key escrow/recovery risk.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A10",
+          "title": "Audit, detection and incident response",
+          "prerequisites": [
+            "A07",
+            "A08",
+            "A09"
+          ],
+          "theory": [
+            "auditd rules/logs",
+            "ausearch/aureport",
+            "AIDE",
+            "package integrity",
+            "rootkit awareness",
+            "Snort/Suricata",
+            "authorized Nmap/OpenVAS scans",
+            "log correlation",
+            "threat modeling",
+            "forensics",
+            "containment",
+            "credential rotation",
+            "ntop",
+            "Snort rule updates",
+            "OpenVAS feed management and NASL awareness",
+            "defensive vulnerability categories",
+            "ethical testing phases",
+            "authorized NSE scanning",
+            "Metasploit architecture awareness and honeypots"
+          ],
+          "guidedLab": "Audit changes to a lab file; create integrity baseline; detect synthetic suspicious traffic in isolated network; write incident report.",
+          "troubleshooting": "Investigate unexpected modification from evidence, contain and restore clean copy.",
+          "masteryGate": "Describe evidence preservation, difference between detection and prevention, and safe remediation.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A11",
+          "title": "CPU and memory performance engineering",
+          "prerequisites": [
+            "F08",
+            "F09",
+            "L10"
+          ],
+          "theory": [
+            "Linux scheduling CFS/EEVDF version differences",
+            "affinity",
+            "NUMA",
+            "load average",
+            "iowait",
+            "run queues",
+            "RSS/PSS/VSZ",
+            "page cache",
+            "slab",
+            "huge pages",
+            "reclaim",
+            "swap",
+            "overcommit",
+            "OOM",
+            "PSI",
+            "vmstat/sar/pidstat/perf"
+          ],
+          "guidedLab": "Benchmark CPU/memory in VM; observe page cache, faults and pressure; compare limits and usage.",
+          "troubleshooting": "Diagnose high load with low CPU, memory leak and global OOM from logs.",
+          "masteryGate": "Explain load vs utilization and free vs available memory with evidence.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A12",
+          "title": "Storage and network performance",
+          "prerequisites": [
+            "L09",
+            "N10",
+            "A11"
+          ],
+          "theory": [
+            "I/O queues",
+            "latency percentiles",
+            "iostat",
+            "iotop",
+            "fio",
+            "block trace",
+            "TCP metrics",
+            "socket limits",
+            "capacity planning",
+            "USE/RED",
+            "workload baselines",
+            "saturation",
+            "Little's law basics"
+          ],
+          "guidedLab": "Measure bounded storage and network workload; graph throughput and latency; inspect open file handles.",
+          "troubleshooting": "Find bottleneck from injected slow disk or network; diagnose full disk after unlink.",
+          "masteryGate": "Explain why high utilization alone does not establish bottleneck and derive capacity estimate.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A13",
+          "title": "Tracing, profiling and observability",
+          "prerequisites": [
+            "A11",
+            "A12"
+          ],
+          "theory": [
+            "strace",
+            "lsof",
+            "perf",
+            "ftrace",
+            "kprobes/uprobes/tracepoints",
+            "BCC/bpftrace",
+            "eBPF maps/verifier",
+            "flame graphs",
+            "GDB",
+            "core dumps",
+            "kdump",
+            "Node Exporter",
+            "metrics/logs/traces",
+            "alert baselines"
+          ],
+          "guidedLab": "Profile native API, identify hot function or blocked syscall; collect metrics and correlate logs.",
+          "troubleshooting": "Diagnose an unknown slow request using evidence; use prerecorded traces if BPF unavailable.",
+          "masteryGate": "Present hypothesis, observations, fix, rollback and measured validation.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A14",
+          "title": "Virtualization and hypervisors",
+          "prerequisites": [
+            "F02",
+            "F03",
+            "L10",
+            "N08"
+          ],
+          "theory": [
+            "Type 1/2",
+            "HVM/PV",
+            "VT-x/AMD-V",
+            "nested paging",
+            "vCPU",
+            "VirtIO",
+            "KVM/QEMU",
+            "Xen Dom0/DomU/xl",
+            "XAPI/XenStore awareness",
+            "libvirt",
+            "Proxmox/oVirt/VirtualBox",
+            "P2V/V2V",
+            "live migration",
+            "IOMMU"
+          ],
+          "guidedLab": "Provision KVM VM using QEMU and libvirt; inspect network/storage pools, snapshot and clone; run Xen on separate supported host or analyze recorded lab.",
+          "troubleshooting": "Repair failed VM boot or networking; explain migration failure.",
+          "masteryGate": "Compare emulation vs virtualization and guest vs host memory/scheduling.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A15",
+          "title": "VM image and cloud provisioning",
+          "prerequisites": [
+            "A14",
+            "L13"
+          ],
+          "theory": [
+            "raw/qcow2/VMDK",
+            "backing files",
+            "qemu-img",
+            "libguestfs/guestfish",
+            "virt-resize/sysprep/p2v/v2v awareness",
+            "OVF",
+            "cloud-init",
+            "Packer",
+            "Vagrant",
+            "Terraform/OpenTofu",
+            "cloud service models",
+            "OpenStack awareness",
+            "Packer builders and templates",
+            "Vagrant boxes and Vagrantfile",
+            "synced folders and provisioners",
+            "cloud-init config drive",
+            "cloud storage resize",
+            "CloudStack/Eucalyptus/OpenNebula awareness"
+          ],
+          "guidedLab": "Build reproducible cloud-init VM image, inspect it offline, clone with unique identity and provision via IaC.",
+          "troubleshooting": "Diagnose stale machine ID or backing image dependency.",
+          "masteryGate": "Explain golden image vs configuration management and verify repeatable provisioning.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A16",
+          "title": "Linux isolation and resource control",
+          "prerequisites": [
+            "A07",
+            "A08",
+            "A11",
+            "N08"
+          ],
+          "theory": [
+            "PID/mount/net/user/UTS/IPC/cgroup/time namespaces",
+            "unshare/nsenter/lsns",
+            "chroot/pivot_root",
+            "mount propagation",
+            "cgroups v1/v2",
+            "CPU weight/quota",
+            "memory.high/max/events",
+            "pids and io controllers",
+            "delegation",
+            "rootless UID mapping",
+            "OverlayFS copy-up/whiteouts"
+          ],
+          "guidedLab": "Create namespace-isolated process, veth network, disposable OverlayFS and bounded systemd cgroup; inspect /proc and /sys/fs/cgroup.",
+          "troubleshooting": "Diagnose cgroup OOM, namespace visibility and mount propagation problem.",
+          "masteryGate": "Build a minimal container-like lab without Docker and explain why this is not a secure production runtime.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A17",
+          "title": "Distributed systems for Linux clustering",
+          "prerequisites": [
+            "N09",
+            "W08",
+            "L09"
+          ],
+          "theory": [
+            "Partial failure",
+            "synchronous/asynchronous RPC",
+            "message queues",
+            "transactions/ACID",
+            "replication",
+            "leader/follower",
+            "quorum",
+            "consensus/Raft",
+            "CAP nuance",
+            "consistency",
+            "partitions",
+            "fencing",
+            "leases",
+            "retries/backoff/jitter",
+            "circuit breakers",
+            "backpressure",
+            "SLI/SLO/SLA/RPO/RTO"
+          ],
+          "guidedLab": "Run three small native processes or etcd lab; observe majority behavior during isolated partition; use a local database transaction demo.",
+          "troubleshooting": "Explain why two independently writable partitions risk divergence.",
+          "masteryGate": "Distinguish replication, quorum, consensus and backup; design a failure policy before changing cluster settings.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A18",
+          "title": "High availability and load-balanced clusters",
+          "prerequisites": [
+            "A17",
+            "W09",
+            "N09"
+          ],
+          "theory": [
+            "Active/active/passive",
+            "shared-nothing/shared-disk",
+            "LVS/IPVS NAT/direct routing/tunnel",
+            "keepalived/VRRP",
+            "ldirectord",
+            "HAProxy",
+            "MTBF/MTTR",
+            "session state",
+            "Pacemaker/Corosync",
+            "resource agents",
+            "constraints",
+            "groups/clones",
+            "pcs/crmsh",
+            "quorum",
+            "STONITH/SBD"
+          ],
+          "guidedLab": "Build two load balancers and backend nodes; build a small Pacemaker lab with safe virtual fencing; measure failover.",
+          "troubleshooting": "Diagnose VIP loss, failed resource and quorum loss without disabling fencing.",
+          "masteryGate": "Draw safe failover and explain how fencing prevents concurrent writers.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A19",
+          "title": "Advanced and clustered storage",
+          "prerequisites": [
+            "A17",
+            "L09",
+            "A18"
+          ],
+          "theory": [
+            "SAN/Fibre Channel",
+            "iSCSI initiator/target",
+            "multipath",
+            "DLM",
+            "clustered LVM",
+            "GFS2/OCFS2",
+            "DRBD protocols A/B/C",
+            "quorum and split brain",
+            "LINSTOR",
+            "RAID recovery",
+            "shared vs replicated storage"
+          ],
+          "guidedLab": "Use spare VM disks for iSCSI and DRBD; inspect device path and replication; test recovery under safe fencing.",
+          "troubleshooting": "Diagnose replica lag or multipath failure; do not force writes to inconsistent replicas.",
+          "masteryGate": "Explain block-level replication vs shared filesystem locking and demonstrate verified recovery.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A20",
+          "title": "Distributed storage and operational resilience",
+          "prerequisites": [
+            "A19",
+            "A13"
+          ],
+          "theory": [
+            "GlusterFS bricks/volumes/replication/heal",
+            "Ceph RADOS",
+            "MON/MGR/OSD/MDS",
+            "PGs",
+            "CRUSH",
+            "BlueStore",
+            "RBD/CephFS/RGW",
+            "replication/erasure coding",
+            "recovery/rebalancing",
+            "cluster capacity",
+            "failure domains",
+            "UPS/Monit",
+            "disaster recovery",
+            "legacy Ceph FileStore and ceph-deploy awareness",
+            "supported cephadm workflow",
+            "Ceph updates and CRUSH changes",
+            "SMART daemon",
+            "apcupsd"
+          ],
+          "guidedLab": "Use a dedicated multi-VM storage lab when resources permit; test a disk/node failure and restore data; otherwise use explicit trace exercise before real lab.",
+          "troubleshooting": "Investigate degraded or undersized placement groups and recovery impact from safe simulated evidence.",
+          "masteryGate": "Explain consistency, data placement and failure tradeoffs; demonstrate restore, not just replication.",
+          "track": "core",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        },
+        {
+          "id": "A21",
+          "title": "Linux graduation project",
+          "prerequisites": [
+            "A01",
+            "A02",
+            "A06",
+            "A10",
+            "A13",
+            "A15",
+            "A16",
+            "A18",
+            "A20"
+          ],
+          "theory": [
+            "Native service lifecycle",
+            "networking",
+            "DNS",
+            "PKI",
+            "auth",
+            "storage",
+            "backup",
+            "metrics",
+            "IaC",
+            "incident response",
+            "service availability"
+          ],
+          "guidedLab": "Deploy the continuing app natively using systemd, reverse proxy, database, dedicated identities, firewall, TLS, backups and metrics. Separately build a minimal container-like environment with kernel primitives.",
+          "troubleshooting": "Blind fault set: broken DNS, blocked forwarding, disk full, service restart, permission denial, TLS trust, OOM, replica failover.",
+          "masteryGate": "Recover independently, explain layers, produce runbook and RCA; complete Linux gate before Docker.",
+          "track": "capstone",
+          "referenceCandidates": [
+            "LPI-2",
+            "LPI-300",
+            "LPI-303",
+            "LPI-305",
+            "LPI-306",
+            "Linux kernel",
+            "Samba",
+            "FreeIPA",
+            "Libvirt",
+            "Ceph",
+            "Performance"
+          ]
+        }
+      ],
+      "references": [
+        "LPI-2",
+        "LPI-300",
+        "LPI-303",
+        "LPI-305",
+        "LPI-306",
+        "Linux kernel",
+        "Samba",
+        "FreeIPA",
+        "Libvirt",
+        "Ceph",
+        "Performance"
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Docker engineering and OCI image delivery",
+      "estimatedHours": 180,
+      "description": "All Linux modules required on core path. Use Docker Engine on Linux; distinguish Desktop VM behavior. LPIC-305 Docker objectives are completed here.",
+      "modules": [
+        {
+          "id": "D01",
+          "title": "Docker architecture and first container",
+          "prerequisites": [
+            "A21"
+          ],
+          "theory": [
+            "Client/REST API",
+            "dockerd",
+            "Unix socket",
+            "containerd",
+            "shim",
+            "OCI runtime",
+            "image vs container",
+            "host kernel",
+            "Engine installation/systemd",
+            "Desktop vs Engine",
+            "Docker contexts",
+            "daemon.json",
+            "Engine data root",
+            "daemon logging and socket configuration"
+          ],
+          "guidedLab": "Run the continuing application as a container; inspect host PID, namespaces, cgroup and runtime processes; compare to A16.",
+          "troubleshooting": "Diagnose daemon unavailable vs permission denied vs failed application process.",
+          "masteryGate": "Trace docker run from CLI through runtime to kernel; explain why Kubernetes need not run Docker Engine.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D02",
+          "title": "OCI images and Dockerfiles",
+          "prerequisites": [
+            "D01",
+            "L05",
+            "F07"
+          ],
+          "theory": [
+            "Image manifests/indexes/config/layers",
+            "registry/repository/tag/digest",
+            "base images",
+            "build context/.dockerignore",
+            "FROM/RUN/COPY/ADD/WORKDIR/USER/ARG/ENV/ENTRYPOINT/CMD/EXPOSE",
+            "shell vs exec",
+            "metadata and history"
+          ],
+          "guidedLab": "Build the same app with slim, Alpine and suitable distroless base; inspect layers and runtime dependencies; compare architecture.",
+          "troubleshooting": "Diagnose missing loader, executable permission or incorrect entrypoint.",
+          "masteryGate": "Explain EXPOSE vs publishing, tag mutability and why host architecture matters.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D03",
+          "title": "BuildKit and efficient builds",
+          "prerequisites": [
+            "D02",
+            "L04"
+          ],
+          "theory": [
+            "BuildKit solver/DAG",
+            "Buildx drivers/builders",
+            "multi-stage",
+            "cache invalidation",
+            "cache mounts/export",
+            "secret/SSH mounts",
+            "build contexts",
+            "multi-platform and emulation",
+            "reproducibility",
+            "build policy"
+          ],
+          "guidedLab": "Optimize inefficient build; compare cold/warm builds; test cache changes; build amd64/arm64 where supported; keep synthetic secrets out of layers.",
+          "troubleshooting": "Find accidentally invalidated cache or credential leakage in toy image metadata; rotate synthetic credential.",
+          "masteryGate": "Explain why build args are not a safe secret store, prove final image excludes build tools.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D04",
+          "title": "Lifecycle, PID 1 and debugging",
+          "prerequisites": [
+            "D02",
+            "L07",
+            "F08"
+          ],
+          "theory": [
+            "Create/start/stop/kill/pause/remove",
+            "exit codes",
+            "signal forwarding",
+            "zombie reaping",
+            "init",
+            "TTY",
+            "env",
+            "restart policies",
+            "HEALTHCHECK",
+            "inspect/events/logs",
+            "exec vs attach",
+            "distroless debugging",
+            "logging drivers",
+            "rotation",
+            "event filters"
+          ],
+          "guidedLab": "Compare shell and exec form, observe SIGTERM, use init where justified and inspect host process; debug shell-less image safely.",
+          "troubleshooting": "Fix stop timeout, crash loop and failing health check; distinguish unhealthy from restart policy.",
+          "masteryGate": "Explain why HEALTHCHECK alone does not restart a standalone container and demonstrate graceful shutdown.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D05",
+          "title": "Container storage",
+          "prerequisites": [
+            "D01",
+            "D02",
+            "L08",
+            "L09",
+            "A16"
+          ],
+          "theory": [
+            "Image store vs writable snapshot",
+            "OverlayFS",
+            "classic storage drivers vs containerd snapshotters",
+            "volumes",
+            "anonymous/named",
+            "bind",
+            "tmpfs",
+            "mount propagation",
+            "ownership",
+            "SELinux labels",
+            "disk usage",
+            "backup/restore"
+          ],
+          "guidedLab": "Run database on writable layer then volume and bind; recreate container, verify data persistence and restore; inspect copy-up.",
+          "troubleshooting": "Recover incorrect UID or full image filesystem without deleting unrelated volumes.",
+          "masteryGate": "Explain what survives container removal and why volume backup consistency matters.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D06",
+          "title": "Docker networking",
+          "prerequisites": [
+            "D01",
+            "N07",
+            "N08",
+            "N10"
+          ],
+          "theory": [
+            "Bridge/user-defined/default",
+            "host/none",
+            "overlay",
+            "macvlan/ipvlan",
+            "IPAM",
+            "embedded DNS",
+            "network aliases",
+            "port publishing",
+            "NAT/firewall backend/version",
+            "IPv6",
+            "isolation",
+            "MTU",
+            "routing"
+          ],
+          "guidedLab": "Connect app/db with isolated networks, trace veth and bridge, capture port forwarding, inspect DNS and host rules.",
+          "troubleshooting": "Diagnose overlap, wrong bind address, DNS alias, blocked forwarding and MTU.",
+          "masteryGate": "Draw packet path for published port and container-to-container; distinguish localhost inside container from host.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D07",
+          "title": "Resources and container performance",
+          "prerequisites": [
+            "D04",
+            "A11",
+            "A12",
+            "A16"
+          ],
+          "theory": [
+            "CPU shares/weight/quota/cpuset",
+            "memory limits/reservation",
+            "swap",
+            "OOM",
+            "pids",
+            "ulimit",
+            "I/O constraints",
+            "docker stats vs cgroup counters",
+            "resource sizing",
+            "host profiling"
+          ],
+          "guidedLab": "Run bounded CPU/memory workload; map container PID to cgroup, observe throttling and OOM; compare metrics.",
+          "troubleshooting": "Distinguish CPU contention, quota throttling and memory limit vs host OOM.",
+          "masteryGate": "Explain why free host memory does not prevent cgroup OOM and derive evidence.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D08",
+          "title": "Container security and hardening",
+          "prerequisites": [
+            "D05",
+            "D06",
+            "A07",
+            "A08"
+          ],
+          "theory": [
+            "Rootless Engine",
+            "userns remap",
+            "UID mapping",
+            "privileged mode",
+            "capabilities",
+            "seccomp",
+            "SELinux/AppArmor",
+            "read-only rootfs",
+            "daemon socket/TLS",
+            "registry CA",
+            "trusted base",
+            "secret injection",
+            "host attack surface"
+          ],
+          "guidedLab": "Run app nonroot with minimal capabilities, restricted filesystem and security profiles; verify daemon access restricted.",
+          "troubleshooting": "Diagnose denied bind or syscall without broad privileges; repair local trust store.",
+          "masteryGate": "Explain rootless vs nonroot container and why Docker socket access is highly privileged.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D09",
+          "title": "Compose and multi-container applications",
+          "prerequisites": [
+            "D04",
+            "D05",
+            "D06",
+            "D08"
+          ],
+          "theory": [
+            "Compose project/service",
+            "networks/volumes",
+            "env interpolation/precedence",
+            "configs/secrets",
+            "depends_on and health conditions",
+            "profiles",
+            "overrides",
+            "scaling",
+            "development vs production",
+            "restart/updates"
+          ],
+          "guidedLab": "Migrate continuing app and PostgreSQL/Redis/proxy to Compose; verify startup, persistence and isolation.",
+          "troubleshooting": "Inject dependency failure, wrong env precedence and database DNS issue.",
+          "masteryGate": "Explain Compose startup dependencies vs continuous orchestration; rebuild stack reproducibly.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D10",
+          "title": "Registries and distribution",
+          "prerequisites": [
+            "D02",
+            "D08",
+            "W05",
+            "W07"
+          ],
+          "theory": [
+            "OCI Distribution API",
+            "push/pull blobs/manifests",
+            "content addressing",
+            "auth challenges and bearer tokens",
+            "private CA",
+            "credential helpers",
+            "mirrors",
+            "Harbor/Docker Hub",
+            "retention/GC",
+            "immutable tags and digest pinning",
+            "air-gapped transfer"
+          ],
+          "guidedLab": "Push/pull same image by digest from private local registry; trace auth with redacted headers; verify CA and retention plan.",
+          "troubleshooting": "Diagnose unauthorized vs forbidden, unknown CA and missing manifest/architecture.",
+          "masteryGate": "Explain image pull sequence and difference between deletion, retention and garbage collection.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D11",
+          "title": "Supply chain security and CI/CD",
+          "prerequisites": [
+            "D03",
+            "D10",
+            "A10"
+          ],
+          "theory": [
+            "SBOM SPDX/CycloneDX",
+            "CVEs and reachability",
+            "Trivy/Scout",
+            "hardened/distroless bases",
+            "VEX",
+            "provenance/attestations",
+            "Cosign signatures",
+            "keyless identity",
+            "digest verification",
+            "policy",
+            "CI cache and promotion",
+            "Jenkins/GitLab CI examples"
+          ],
+          "guidedLab": "Build once, test, scan, generate SBOM/provenance, sign by digest and promote same artifact through environments.",
+          "troubleshooting": "Reject untrusted image or fake tag change; remediate one vulnerable dependency and re-scan.",
+          "masteryGate": "Explain signature vs attestation vs vulnerability scan; demonstrate integrity verification and no secret in logs/layers.",
+          "track": "core",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D12",
+          "title": "Multi-host orchestration and system containers",
+          "prerequisites": [
+            "D09",
+            "A14",
+            "A17"
+          ],
+          "theory": [
+            "Docker Swarm managers/workers",
+            "Raft",
+            "services/tasks",
+            "overlay/routing mesh",
+            "rolling updates/secrets",
+            "LXC/LXD or Incus system containers",
+            "systemd-nspawn awareness",
+            "LPIC-305 provisioning context",
+            "OpenShift",
+            "Rancher and historical DC/OS awareness; LXC/LXD profiles",
+            "images",
+            "networks",
+            "snapshots and storage pools"
+          ],
+          "guidedLab": "Use small Swarm lab to observe service update/failover; compare LXC-style OS container to application container.",
+          "troubleshooting": "Diagnose manager quorum loss in isolated lab; do not force new cluster on live data.",
+          "masteryGate": "Explain application vs system container and why Swarm and Kubernetes differ. Legacy/specialized but retained.",
+          "track": "certification-depth",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        },
+        {
+          "id": "D13",
+          "title": "Docker graduation project",
+          "prerequisites": [
+            "D07",
+            "D09",
+            "D10",
+            "D11",
+            "D12"
+          ],
+          "theory": [
+            "Integrate image engineering",
+            "native Linux mapping",
+            "secure runtime",
+            "CI",
+            "registry",
+            "persistent storage",
+            "TLS",
+            "monitoring and recovery"
+          ],
+          "guidedLab": "Deploy same app via Compose; run functional, load and security checks, restore backup, verify images by digest and track logs/metrics.",
+          "troubleshooting": "Blind incidents: build cache, wrong architecture, OOM, wrong volume owner, registry auth, DNS and TLS.",
+          "masteryGate": "Trace request and container creation to Linux subsystems; explain limits of single-host orchestration.",
+          "track": "capstone",
+          "referenceCandidates": [
+            "Docker Learn",
+            "Docker Engine",
+            "Docker Build",
+            "Docker Compose",
+            "OCI specs",
+            "LPI-305"
+          ]
+        }
+      ],
+      "references": [
+        "Docker Learn",
+        "Docker Engine",
+        "Docker Build",
+        "Docker Compose",
+        "OCI specs",
+        "LPI-305"
+      ]
+    },
+    {
+      "id": "R",
+      "title": "Container runtime internals and Kubernetes interface foundations",
+      "estimatedHours": 55,
+      "description": "Docker core gate before runtime deep dive. These modules prepare for Kubernetes without requiring an orchestrator yet.",
+      "modules": [
+        {
+          "id": "R01",
+          "title": "OCI runtime and image specification",
+          "prerequisites": [
+            "D13"
+          ],
+          "theory": [
+            "OCI runtime bundle/config.json/rootfs",
+            "lifecycle create/start/kill/delete",
+            "namespaces/cgroups/mounts",
+            "capabilities/seccomp",
+            "image indexes/manifests/digests",
+            "Distribution spec",
+            "runc/crun"
+          ],
+          "guidedLab": "Launch a bounded lab workload with runc using validated bundle; inspect namespace and cgroup; compare Docker's generated behavior.",
+          "troubleshooting": "Diagnose invalid bundle, wrong rootfs and runtime permissions.",
+          "masteryGate": "Explain image spec vs runtime spec and which component actually invokes Linux isolation primitives.",
+          "track": "core",
+          "referenceCandidates": [
+            "OCI specs",
+            "containerd",
+            "CNI",
+            "CSI",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "R02",
+          "title": "containerd and snapshotters",
+          "prerequisites": [
+            "R01"
+          ],
+          "theory": [
+            "gRPC API",
+            "namespace vs Linux namespace",
+            "content store",
+            "image metadata",
+            "unpack",
+            "snapshots",
+            "leases/GC",
+            "container vs task",
+            "shim v2",
+            "runtime handlers",
+            "ctr vs nerdctl",
+            "rootless awareness"
+          ],
+          "guidedLab": "Use standalone containerd/nerdctl/ctr in lab; inspect images, snapshots, tasks and shim lifetime.",
+          "troubleshooting": "Diagnose pull vs unpack vs task creation errors; inspect service logs.",
+          "masteryGate": "Trace pull and task creation; explain why ctr is a low-level debugging CLI, not a Docker-compatible interface.",
+          "track": "core",
+          "referenceCandidates": [
+            "OCI specs",
+            "containerd",
+            "CNI",
+            "CSI",
+            "Linux kernel"
+          ]
+        },
+        {
+          "id": "R03",
+          "title": "CRI, Pod sandbox, CNI and CSI contracts",
+          "prerequisites": [
+            "R02",
+            "N08",
+            "L09"
+          ],
+          "theory": [
+            "CRI gRPC runtime/image services",
+            "sandbox",
+            "pause/infra process where applicable",
+            "crictl",
+            "CRI-O",
+            "CNI ADD/DEL/CHECK and IPAM",
+            "CSI controller/node services",
+            "runtime handlers",
+            "Kata/gVisor",
+            "isolation tradeoffs"
+          ],
+          "guidedLab": "Use crictl against configured lab CRI endpoint; create sandbox only with supported lab networking; examine sample CNI config and CSI call trace.",
+          "troubleshooting": "Diagnose CRI socket mismatch and failed sandbox network setup.",
+          "masteryGate": "Distinguish OCI, CRI, CNI and CSI and identify which component owns each step.",
+          "track": "core",
+          "referenceCandidates": [
+            "OCI specs",
+            "containerd",
+            "CNI",
+            "CSI",
+            "Linux kernel"
+          ]
+        }
+      ],
+      "references": [
+        "OCI specs",
+        "containerd",
+        "CNI",
+        "CSI",
+        "Linux kernel"
+      ]
+    },
+    {
+      "id": "S",
+      "title": "Distributed application systems and reliability",
+      "estimatedHours": 70,
+      "description": "Extend A17 before Kubernetes. Small native or already-mastered Docker labs are acceptable; use local synthetic data.",
+      "modules": [
+        {
+          "id": "S01",
+          "title": "Application architecture and data fundamentals",
+          "prerequisites": [
+            "A17",
+            "D13",
+            "W08"
+          ],
+          "theory": [
+            "Monolith vs microservices",
+            "stateful/stateless",
+            "SQL transactions/isolation",
+            "indexes",
+            "connection pools",
+            "Redis cache patterns/TTL/invalidation",
+            "async queues",
+            "delivery semantics",
+            "outbox",
+            "idempotent consumers"
+          ],
+          "guidedLab": "Extend continuing app with cache and worker; measure query plan and pool saturation; demonstrate duplicate message handling.",
+          "troubleshooting": "Diagnose stale cache and retry duplicate side effects.",
+          "masteryGate": "Explain where state lives and why horizontal scaling does not automatically scale a database.",
+          "track": "core",
+          "referenceCandidates": [
+            "etcd",
+            "SRE books"
+          ]
+        },
+        {
+          "id": "S02",
+          "title": "Replication, consensus and distributed failure",
+          "prerequisites": [
+            "S01",
+            "A17"
+          ],
+          "theory": [
+            "Leader election",
+            "majority/quorum",
+            "Raft log/terms",
+            "strong/eventual consistency",
+            "linearizability",
+            "CAP/PACELC awareness",
+            "leases and clock assumptions",
+            "fencing",
+            "partitions",
+            "sharding",
+            "failure detection"
+          ],
+          "guidedLab": "Run three-member disposable etcd cluster; observe writes under majority/minority partition; backup and restore separately.",
+          "troubleshooting": "Analyze loss of quorum vs slow quorum and avoid unsafe recovery.",
+          "masteryGate": "Explain consensus vs replication and safety vs liveness using a concrete trace.",
+          "track": "core",
+          "referenceCandidates": [
+            "etcd",
+            "SRE books"
+          ]
+        },
+        {
+          "id": "S03",
+          "title": "Reliability, scalability and feedback loops",
+          "prerequisites": [
+            "S02",
+            "A13"
+          ],
+          "theory": [
+            "Timeout budgets",
+            "retries/backoff/jitter",
+            "circuit breakers",
+            "backpressure",
+            "load shedding",
+            "queues",
+            "SLI/SLO/error budget",
+            "RPO/RTO",
+            "failure domains",
+            "desired vs observed state",
+            "idempotent reconciliation",
+            "eventual convergence",
+            "telemetry context"
+          ],
+          "guidedLab": "Write tiny reconciliation loop and inject transient failure; load-test app with bounded concurrency; measure latency percentiles and recovery.",
+          "troubleshooting": "Diagnose retry storm or oscillating controller using metrics.",
+          "masteryGate": "Design stable reconciliation and explain why retries can amplify incidents.",
+          "track": "core",
+          "referenceCandidates": [
+            "etcd",
+            "SRE books"
+          ]
+        }
+      ],
+      "references": [
+        "etcd",
+        "SRE books"
+      ]
+    },
+    {
+      "id": "K",
+      "title": "Kubernetes engineering",
+      "estimatedHours": 360,
+      "description": "Master Linux, Docker and runtime core first. Use version-pinned kubeadm/containerd lab and official docs for installed version. Feature-gated APIs belong in separate version-aware lessons.",
+      "modules": [
+        {
+          "id": "K01",
+          "title": "Architecture, cluster bootstrap and lifecycle",
+          "prerequisites": [
+            "R03",
+            "S03"
+          ],
+          "theory": [
+            "Control plane/nodes",
+            "API server",
+            "etcd",
+            "scheduler",
+            "controller manager",
+            "cloud controller",
+            "kubelet",
+            "kube-proxy or replacement",
+            "leases",
+            "node/control-plane communication",
+            "static Pods",
+            "cgroup v2",
+            "kubeadm",
+            "certificates",
+            "CNI",
+            "cluster DNS",
+            "self-healing"
+          ],
+          "guidedLab": "Bootstrap lab cluster, inspect manifests, systemd, CRI, certificates and component logs; trace creation of first Pod.",
+          "troubleshooting": "Diagnose kubelet NotReady vs API unavailable vs missing CNI.",
+          "masteryGate": "Trace kubectl create from API to running process; explain which components watch API rather than direct calls.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K02",
+          "title": "API, object model and kubectl",
+          "prerequisites": [
+            "K01",
+            "W08",
+            "W07"
+          ],
+          "theory": [
+            "REST",
+            "discovery/OpenAPI",
+            "API group/version/kind/resource",
+            "metadata/spec/status",
+            "labels/selectors",
+            "names/UID",
+            "namespaces",
+            "annotations",
+            "resourceVersion/watch",
+            "generation",
+            "owner references",
+            "finalizers/GC",
+            "storage version",
+            "apply/patch",
+            "field ownership",
+            "dry-run",
+            "kubeconfig"
+          ],
+          "guidedLab": "Use kubectl and direct authenticated API; watch object lifecycle, inspect managedFields and conflict; compare client/server apply.",
+          "troubleshooting": "Resolve selector mismatch, apply conflict and stuck finalizer without blindly removing safeguards.",
+          "masteryGate": "Explain optimistic concurrency and why Kubernetes namespace is not Linux namespace.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K03",
+          "title": "Images, containers and Pods",
+          "prerequisites": [
+            "K02",
+            "R03",
+            "D04"
+          ],
+          "theory": [
+            "Image pull policy/digest",
+            "imagePullSecrets",
+            "env",
+            "runtimeClass",
+            "pod sandbox/network",
+            "shared namespaces",
+            "init/sidecar/ephemeral/static Pods",
+            "hostname",
+            "conditions",
+            "lifecycle hooks",
+            "termination",
+            "probes",
+            "Downward API",
+            "user namespaces",
+            "advanced configuration"
+          ],
+          "guidedLab": "Create multi-container Pod, inspect sandbox and host PID, use init and sidecar, test readiness/startup/liveness; debug shell-less image.",
+          "troubleshooting": "Distinguish ImagePullBackOff, failed init, CrashLoopBackOff, termination and probe failures.",
+          "masteryGate": "Explain Pod vs container vs sandbox, restart vs replacement and graceful shutdown.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K04",
+          "title": "Deployments, replicas and workload controllers",
+          "prerequisites": [
+            "K03",
+            "S03"
+          ],
+          "theory": [
+            "ReplicaSet",
+            "Deployment rollout strategies",
+            "revision",
+            "rollback",
+            "DaemonSet",
+            "StatefulSet identity/order/storage",
+            "Job/CronJob",
+            "parallelism",
+            "completion",
+            "cleanup TTL",
+            "legacy ReplicationController",
+            "ownership",
+            "PDB"
+          ],
+          "guidedLab": "Deploy continuing API via Deployment, worker Job, node DaemonSet and stateful DB lab; observe rollout, failure and rollback.",
+          "troubleshooting": "Diagnose rollout stuck, job retry and DaemonSet scheduling; test disruption budget.",
+          "masteryGate": "Choose controller for each workload and explain PDB limits and controller reconciliation.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K05",
+          "title": "Configuration and secret distribution",
+          "prerequisites": [
+            "K03",
+            "W07"
+          ],
+          "theory": [
+            "ConfigMaps",
+            "Secrets",
+            "immutable config",
+            "env vs mounted file updates",
+            "projected volumes",
+            "Downward API",
+            "kubeconfig contexts",
+            "external secret integration",
+            "encryption at rest preview",
+            "rollout checksum strategy"
+          ],
+          "guidedLab": "Configure app with env/file projection and secret volume; rotate synthetic credential and observe refresh/restart behavior.",
+          "troubleshooting": "Diagnose stale env or wrong key and ensure no secret is logged.",
+          "masteryGate": "Explain why base64 Secret is not encryption and why subPath mount does not receive ordinary updates.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K06",
+          "title": "Pod networking and CNI",
+          "prerequisites": [
+            "K01",
+            "K03",
+            "N08",
+            "R03"
+          ],
+          "theory": [
+            "Pod network model",
+            "sandbox",
+            "Pod CIDR",
+            "IPAM",
+            "veth",
+            "route/overlay",
+            "cross-node",
+            "CNI plugin lifecycle",
+            "host networking",
+            "MTU",
+            "dual stack",
+            "network plugin options",
+            "cloud routes"
+          ],
+          "guidedLab": "Trace same/cross-node Pod traffic using ip, tcpdump and runtime; compare simple CNI model with Cilium on isolated clusters.",
+          "troubleshooting": "Diagnose failed sandbox, missing route, MTU and overlapping CIDRs.",
+          "masteryGate": "Draw exact datapath for chosen CNI and identify implementation-specific details.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K07",
+          "title": "Services, DNS and Service dataplanes",
+          "prerequisites": [
+            "K06",
+            "N06",
+            "N07",
+            "W09"
+          ],
+          "theory": [
+            "ClusterIP/NodePort/LoadBalancer/ExternalName",
+            "headless",
+            "selectors",
+            "EndpointSlices",
+            "readiness",
+            "Service CIDR/ClusterIP allocation",
+            "kube-proxy modes/version support",
+            "alternative eBPF dataplane",
+            "CoreDNS",
+            "ndots/search",
+            "internal/external traffic policy",
+            "topology-aware routing"
+          ],
+          "guidedLab": "Create all applicable Service types; inspect endpoints, DNS and rules/BPF state; observe rollout and backend selection.",
+          "troubleshooting": "Diagnose wrong targetPort, no endpoints, DNS failure and blocked forwarding.",
+          "masteryGate": "Trace Service virtual IP to backend and explain why ExternalName is DNS alias, not a forwarding proxy.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K08",
+          "title": "Ingress, Gateway API and application traffic",
+          "prerequisites": [
+            "K07",
+            "W05",
+            "W09"
+          ],
+          "theory": [
+            "Ingress resource/controller",
+            "GatewayClass/Gateway/HTTPRoute",
+            "listener/route attachment",
+            "cross-namespace reference grants",
+            "host/path rules",
+            "TLS termination/passthrough support",
+            "L4/L7",
+            "cert-manager/ACME",
+            "external LB",
+            "MetalLB awareness",
+            "service mesh fundamentals"
+          ],
+          "guidedLab": "Expose same API through Ingress then Gateway API with supported implementation; issue lab cert; compare direct endpoints vs Service forwarding.",
+          "troubleshooting": "Investigate 404/502/503/504, wrong SNI, route not accepted, missing backend.",
+          "masteryGate": "Explain control objects vs dataplane and trace browser-to-Pod HTTPS request.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K09",
+          "title": "NetworkPolicy, Cilium and advanced networking",
+          "prerequisites": [
+            "K06",
+            "K07",
+            "K08",
+            "N10"
+          ],
+          "theory": [
+            "Ingress/egress policy",
+            "default deny",
+            "selectors",
+            "DNS egress",
+            "Cilium architecture",
+            "identity/BPF maps",
+            "Hubble",
+            "kube-proxy replacement",
+            "native vs overlay",
+            "BGP",
+            "encryption",
+            "L7 policy feature conditions",
+            "multi-cluster awareness"
+          ],
+          "guidedLab": "Enforce default deny plus required app/DNS flows; inspect Cilium status and Hubble traces; test supported routing mode.",
+          "troubleshooting": "Diagnose unexpected denied traffic with endpoint identity/policy evidence.",
+          "masteryGate": "Compare standard NetworkPolicy guarantees with CNI extensions; explain why unsupported plugins cannot enforce policy.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K10",
+          "title": "Volumes, PVs and PVCs",
+          "prerequisites": [
+            "K03",
+            "L09",
+            "D05"
+          ],
+          "theory": [
+            "emptyDir/hostPath/configMap/secret/projected",
+            "local ephemeral",
+            "generic ephemeral",
+            "PV/PVC",
+            "StorageClass",
+            "access modes",
+            "reclaim",
+            "binding",
+            "capacity",
+            "expansion",
+            "fsGroup",
+            "mount propagation",
+            "StatefulSet claim templates"
+          ],
+          "guidedLab": "Provision PVC with lab driver, inspect PV/PVC and node mount; restart and relocate workload as permitted; compare ephemeral storage.",
+          "troubleshooting": "Diagnose Pending PVC, ownership, volume node affinity, disk pressure.",
+          "masteryGate": "Explain PVC vs actual filesystem and why RWO does not necessarily mean one Pod.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K11",
+          "title": "CSI and distributed storage",
+          "prerequisites": [
+            "K10",
+            "A19",
+            "A20",
+            "R03"
+          ],
+          "theory": [
+            "CSI external provisioner/attacher/resizer/snapshotter",
+            "controller/node calls",
+            "VolumeAttachment",
+            "block/filesystem modes",
+            "snapshots/classes/clones",
+            "populators",
+            "data sources",
+            "VolumeAttributesClass",
+            "capacity and topology",
+            "limits/health",
+            "Longhorn and Rook-Ceph architecture"
+          ],
+          "guidedLab": "Deploy selected lab storage backend, trace provision/attach/stage/publish, take snapshot and test restore; use separate resource-heavy cluster if needed.",
+          "troubleshooting": "Diagnose Multi-Attach, stale attachment, degraded replicas and mount errors without forced data loss.",
+          "masteryGate": "Explain control plane storage objects vs node mount and backend data durability; show tested restore.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K12",
+          "title": "Scheduling, constraints and disruption",
+          "prerequisites": [
+            "K04",
+            "K10",
+            "A11",
+            "S03"
+          ],
+          "theory": [
+            "Scheduler queue/filter/score/bind",
+            "requests",
+            "node selectors",
+            "affinity/anti-affinity",
+            "taints/tolerations",
+            "topology spread",
+            "priority/preemption",
+            "scheduling gates",
+            "Pod overhead",
+            "scheduler framework/profiles/multiple schedulers",
+            "bin packing",
+            "PDB and API eviction"
+          ],
+          "guidedLab": "Create Pending cases and predict placement; simulate node drain; compare constraints and topology spread.",
+          "troubleshooting": "Resolve Unschedulable from events without arbitrarily relaxing safety constraints.",
+          "masteryGate": "Explain kube scheduler vs Linux CPU scheduler, and why toleration does not force placement.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K13",
+          "title": "Resources, QoS and autoscaling",
+          "prerequisites": [
+            "K12",
+            "D07",
+            "A11"
+          ],
+          "theory": [
+            "Effective Pod requests/limits including init and sidecars",
+            "cgroups v2",
+            "CPU throttling",
+            "memory OOM",
+            "Guaranteed/Burstable/BestEffort",
+            "node pressure eviction",
+            "quotas/LimitRange/PID limits",
+            "reserved resources",
+            "HPA/VPA/node autoscaling",
+            "CPU/Memory/Topology Managers",
+            "device plugins/DRA basics"
+          ],
+          "guidedLab": "Run bounded CPU/memory workload with requests/limits; compare metrics and cgroup events; test HPA with controlled load.",
+          "troubleshooting": "Differentiate Pending, OOMKilled, eviction and throttle; diagnose HPA missing metric.",
+          "masteryGate": "Calculate resource requirements and distinguish scheduling requests from kernel enforcement.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K14",
+          "title": "API security and identity",
+          "prerequisites": [
+            "K02",
+            "W07",
+            "A03"
+          ],
+          "theory": [
+            "PKI",
+            "authentication methods",
+            "client certs",
+            "OIDC",
+            "service accounts/projected tokens",
+            "authorization RBAC/Node",
+            "admission chain",
+            "impersonation",
+            "kubeconfig",
+            "least privilege",
+            "audit",
+            "API bypass risks",
+            "API Priority and Fairness preview"
+          ],
+          "guidedLab": "Create scoped roles/bindings, service account and short-lived token; use kubectl auth can-i; audit allowed/denied requests.",
+          "troubleshooting": "Distinguish 401, 403 and admission rejection; diagnose expired cert or wrong audience.",
+          "masteryGate": "Explain authn -> authz -> admission ordering and why service account token is not root Linux privilege.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K15",
+          "title": "Workload security, policy and supply chain",
+          "prerequisites": [
+            "K14",
+            "K09",
+            "D08",
+            "D11",
+            "A08"
+          ],
+          "theory": [
+            "Pod Security Standards/Admission",
+            "legacy removed PSP awareness",
+            "securityContext",
+            "nonroot",
+            "fsGroup",
+            "capabilities",
+            "seccomp",
+            "SELinux/AppArmor",
+            "read-only filesystem",
+            "user namespaces",
+            "secrets encryption/KMS",
+            "multi-tenancy",
+            "admission webhooks and ValidatingAdmissionPolicy",
+            "Kyverno",
+            "signed image enforcement",
+            "node hardening",
+            "security checklists"
+          ],
+          "guidedLab": "Enforce restricted policy and image verification; test rejected privileged Pod, rotate synthetic secret, verify app still works.",
+          "troubleshooting": "Resolve policy denial without blanket exemptions; inspect audit and admission errors.",
+          "masteryGate": "Compare kernel controls, admission and network controls; verify signature by digest.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K16",
+          "title": "Cluster operations and high availability",
+          "prerequisites": [
+            "K01",
+            "K14",
+            "S02",
+            "A18"
+          ],
+          "theory": [
+            "kubeadm lifecycle",
+            "kubelet/runtime config",
+            "node status/leases",
+            "cordon/drain",
+            "graceful shutdown",
+            "swap",
+            "versions/skew/compatibility",
+            "control-plane HA",
+            "stacked/external etcd",
+            "cert renewal",
+            "backup/restore",
+            "cloud controller",
+            "leader election",
+            "API Priority and Fairness",
+            "addons",
+            "proxy types"
+          ],
+          "guidedLab": "Upgrade supported lab sequence, replace node, practice cert renewal, backup and restore etcd into separate environment; HA topology if resources allow.",
+          "troubleshooting": "Diagnose API outage, expired cert, etcd quorum loss and failed upgrade; avoid unsafe force recovery.",
+          "masteryGate": "Write maintenance runbook with preflight/rollback constraints and verify health after recovery.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K17",
+          "title": "Observability and production troubleshooting",
+          "prerequisites": [
+            "K13",
+            "K16",
+            "A13"
+          ],
+          "theory": [
+            "Events",
+            "kubectl logs/describe/debug",
+            "node logs",
+            "kubelet/containerd",
+            "CRI",
+            "metrics/logs/traces",
+            "Metrics Server",
+            "Node Exporter",
+            "cAdvisor",
+            "kube-state-metrics",
+            "Prometheus Operator",
+            "Grafana",
+            "Loki",
+            "Tempo",
+            "OpenTelemetry",
+            "Hubble",
+            "SLO alerting",
+            "telemetry sampling"
+          ],
+          "guidedLab": "Build monitoring for continuing app and cluster; correlate node pressure, kubelet logs, API events and application traces.",
+          "troubleshooting": "Blind incidents across DNS, TLS, routing, Pod lifecycle, CSI, API latency, quota and node pressure.",
+          "masteryGate": "Identify root cause from evidence, propose smallest safe fix and quantify recovery.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K18",
+          "title": "Extending Kubernetes and GitOps",
+          "prerequisites": [
+            "K02",
+            "K15",
+            "K17",
+            "S03"
+          ],
+          "theory": [
+            "CRDs schemas/defaulting/validation/version conversion",
+            "custom resources",
+            "controller watches/informers/work queues",
+            "idempotent reconcile",
+            "operators",
+            "finalizers",
+            "API aggregation",
+            "admission best practices",
+            "compute/network/storage extensions",
+            "Helm",
+            "Kustomize",
+            "Argo CD",
+            "drift and promotion"
+          ],
+          "guidedLab": "Build small controller for toy resource; package app with Helm and deploy via GitOps; verify rollback and drift reconciliation.",
+          "troubleshooting": "Diagnose controller retry/finalizer, Helm rendering or GitOps sync failure.",
+          "masteryGate": "Distinguish declarative delivery from controllers; explain how CRD differs from aggregated API.",
+          "track": "core",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K19",
+          "title": "Advanced and version-gated Kubernetes concepts",
+          "prerequisites": [
+            "K13",
+            "K15",
+            "K16",
+            "K18"
+          ],
+          "theory": [
+            "Workload/PodGroup/CompositePodGroup APIs",
+            "gang and topology-aware scheduling",
+            "workload-aware preemption",
+            "node declared features",
+            "DRA objects/resource claims/device classes/device taints",
+            "pod-level resource managers",
+            "scheduler tuning/hardening",
+            "mixed-version proxy",
+            "coordinated leader election",
+            "Windows containers/network/storage/resource/security awareness",
+            "Windows node security and workload isolation comparison",
+            "DRA observability",
+            "device taints and tolerations",
+            "scheduling building blocks and workloadbuilder awareness"
+          ],
+          "guidedLab": "Use only APIs supported by pinned version and feature gates; run one supported DRA or scheduling experiment, otherwise analyze versioned examples and recorded traces. Windows optional separate host.",
+          "troubleshooting": "Diagnose unsupported API, unavailable feature gate or missing driver; distinguish experimental from stable.",
+          "masteryGate": "Read official versioned docs and identify requirements, maturity and operational risk before adopting feature.",
+          "track": "version-aware",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "id": "K20",
+          "title": "Kubernetes graduation project",
+          "prerequisites": [
+            "K05",
+            "K08",
+            "K11",
+            "K13",
+            "K15",
+            "K17",
+            "K18",
+            "K19"
+          ],
+          "theory": [
+            "Integrate full stack",
+            "declarative deployment",
+            "runtime",
+            "network/storage policy",
+            "secure identity",
+            "resource management",
+            "observability",
+            "backup and recovery"
+          ],
+          "guidedLab": "Migrate continuing app to cluster, expose HTTPS, apply policies, resource limits, CI digest promotion, GitOps, metrics, backups; test node/route/storage faults.",
+          "troubleshooting": "Blind cross-layer incident set with safe scope and rollback.",
+          "masteryGate": "Explain complete request and workload lifecycle and demonstrate verified recovery without tutorial.",
+          "track": "capstone",
+          "referenceCandidates": [
+            "Kubernetes Concepts",
+            "Kubernetes Tasks",
+            "Kubernetes enhancements",
+            "Gateway API",
+            "Cilium",
+            "CSI",
+            "Longhorn",
+            "Prometheus",
+            "OpenTelemetry"
+          ]
+        }
+      ],
+      "references": [
+        "Kubernetes Concepts",
+        "Kubernetes Tasks",
+        "Kubernetes enhancements",
+        "Gateway API",
+        "Cilium",
+        "CSI",
+        "Longhorn",
+        "Prometheus",
+        "OpenTelemetry"
+      ]
+    },
+    {
+      "id": "P",
+      "title": "Production infrastructure engineering and final integration",
+      "estimatedHours": 100,
+      "description": "Finish with independent design and investigation rather than another tool installation.",
+      "modules": [
+        {
+          "id": "P01",
+          "title": "Platform architecture and tradeoffs",
+          "prerequisites": [
+            "K20"
+          ],
+          "theory": [
+            "Requirements",
+            "workload characteristics",
+            "failure domains",
+            "capacity/cost",
+            "availability",
+            "managed vs self-hosted",
+            "threat model",
+            "multi-tenancy",
+            "disaster recovery",
+            "architecture decision records"
+          ],
+          "guidedLab": "Design two architectures for same workload; estimate resources and failure impact; justify selected tradeoffs.",
+          "troubleshooting": "Review an overengineered or under-redundant architecture against constraints.",
+          "masteryGate": "Defend design, identify known unknowns and define acceptance criteria.",
+          "track": "core",
+          "referenceCandidates": [
+            "SRE books",
+            "Ansible",
+            "Kubernetes Tasks"
+          ]
+        },
+        {
+          "id": "P02",
+          "title": "Delivery, operations and reliability",
+          "prerequisites": [
+            "P01",
+            "D11",
+            "K18"
+          ],
+          "theory": [
+            "Build once/promote digest",
+            "GitOps",
+            "environment isolation",
+            "release strategies",
+            "canary/blue-green",
+            "migration compatibility",
+            "rollback",
+            "incident management",
+            "SLOs/error budgets",
+            "runbooks",
+            "change control"
+          ],
+          "guidedLab": "Deliver a backwards-compatible app/schema change; test rollback, SLO alert and incident communication.",
+          "troubleshooting": "Recover failed rollout with minimal impact; distinguish rollback from database recovery.",
+          "masteryGate": "Show measured before/after, safe change plan, and evidence-backed RCA.",
+          "track": "core",
+          "referenceCandidates": [
+            "SRE books",
+            "Ansible",
+            "Kubernetes Tasks"
+          ]
+        },
+        {
+          "id": "P03",
+          "title": "Final cross-layer capstone and oral exam",
+          "prerequisites": [
+            "P02"
+          ],
+          "theory": [
+            "Hardware to application request",
+            "Linux kernel to OCI runtime to Kubernetes control plane",
+            "network/web/PKI/identity",
+            "storage consistency",
+            "distributed failures",
+            "security and performance"
+          ],
+          "guidedLab": "Deploy same app in native Linux, Compose and Kubernetes; maintain architecture diagrams, packet traces, cgroup evidence, backup restore results and incident reports. Run randomized faults with hidden causes.",
+          "troubleshooting": "Blind faults selected from independent layers; collect evidence before changes; require safe rollback and validation.",
+          "masteryGate": "Explain from first principles, implement independently, troubleshoot novel fault, compare alternatives and justify operational decision.",
+          "track": "capstone",
+          "referenceCandidates": [
+            "SRE books",
+            "Ansible",
+            "Kubernetes Tasks"
+          ]
+        }
+      ],
+      "references": [
+        "SRE books",
+        "Ansible",
+        "Kubernetes Tasks"
+      ]
+    }
+  ],
+  "crossLayerMappings": [
+    {
+      "concept": "CPU architecture and binaries",
+      "foundation": [
+        "F01",
+        "F07",
+        "L05"
+      ],
+      "docker": [
+        "D02",
+        "D03"
+      ],
+      "runtime": [
+        "R01"
+      ],
+      "kubernetes": [
+        "K01",
+        "K03",
+        "K12"
+      ]
+    },
+    {
+      "concept": "CPU scheduling and quota",
+      "foundation": [
+        "F02",
+        "F08",
+        "A11",
+        "A16"
+      ],
+      "docker": [
+        "D07"
+      ],
+      "runtime": [
+        "R01",
+        "R02"
+      ],
+      "kubernetes": [
+        "K12",
+        "K13"
+      ]
+    },
+    {
+      "concept": "Memory and OOM",
+      "foundation": [
+        "F09",
+        "A11",
+        "A16"
+      ],
+      "docker": [
+        "D07"
+      ],
+      "runtime": [
+        "R01",
+        "R02"
+      ],
+      "kubernetes": [
+        "K13",
+        "K17"
+      ]
+    },
+    {
+      "concept": "PID 1, signals and reaping",
+      "foundation": [
+        "F08",
+        "L07",
+        "A16"
+      ],
+      "docker": [
+        "D04"
+      ],
+      "runtime": [
+        "R01",
+        "R02"
+      ],
+      "kubernetes": [
+        "K03",
+        "K04"
+      ]
+    },
+    {
+      "concept": "Namespaces and resource isolation",
+      "foundation": [
+        "A16",
+        "A08"
+      ],
+      "docker": [
+        "D01",
+        "D08"
+      ],
+      "runtime": [
+        "R01",
+        "R03"
+      ],
+      "kubernetes": [
+        "K03",
+        "K15"
+      ]
+    },
+    {
+      "concept": "Filesystems, layers and mounts",
+      "foundation": [
+        "F10",
+        "L08",
+        "A16"
+      ],
+      "docker": [
+        "D05"
+      ],
+      "runtime": [
+        "R01",
+        "R02"
+      ],
+      "kubernetes": [
+        "K10",
+        "K11"
+      ]
+    },
+    {
+      "concept": "Persistent storage and durability",
+      "foundation": [
+        "F04",
+        "L09",
+        "A19",
+        "A20"
+      ],
+      "docker": [
+        "D05",
+        "D09"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K10",
+        "K11"
+      ]
+    },
+    {
+      "concept": "NIC, Ethernet, VLAN and MTU",
+      "foundation": [
+        "F05",
+        "N01",
+        "N02",
+        "N08"
+      ],
+      "docker": [
+        "D06"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K06",
+        "K09"
+      ]
+    },
+    {
+      "concept": "Routing and address allocation",
+      "foundation": [
+        "N02",
+        "N03",
+        "N08",
+        "N09"
+      ],
+      "docker": [
+        "D06",
+        "D12"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K06",
+        "K07",
+        "K09"
+      ]
+    },
+    {
+      "concept": "TCP and UDP sockets",
+      "foundation": [
+        "N04",
+        "N05"
+      ],
+      "docker": [
+        "D06"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K06",
+        "K07",
+        "K08"
+      ]
+    },
+    {
+      "concept": "NAT, firewall and conntrack",
+      "foundation": [
+        "N07",
+        "N10"
+      ],
+      "docker": [
+        "D06",
+        "D08"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K07",
+        "K09"
+      ]
+    },
+    {
+      "concept": "DNS resolution",
+      "foundation": [
+        "N06",
+        "A01",
+        "A09"
+      ],
+      "docker": [
+        "D06",
+        "D10"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K07",
+        "K09"
+      ]
+    },
+    {
+      "concept": "HTTP and API protocols",
+      "foundation": [
+        "W02",
+        "W06",
+        "W08"
+      ],
+      "docker": [
+        "D01",
+        "D10"
+      ],
+      "runtime": [
+        "R02",
+        "R03"
+      ],
+      "kubernetes": [
+        "K02",
+        "K08"
+      ]
+    },
+    {
+      "concept": "TLS and PKI",
+      "foundation": [
+        "W03",
+        "W04",
+        "W05"
+      ],
+      "docker": [
+        "D08",
+        "D10"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K08",
+        "K14",
+        "K16"
+      ]
+    },
+    {
+      "concept": "Auth and access control",
+      "foundation": [
+        "L06",
+        "W07",
+        "A03"
+      ],
+      "docker": [
+        "D08",
+        "D10"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K14",
+        "K15"
+      ]
+    },
+    {
+      "concept": "Proxies and health checks",
+      "foundation": [
+        "W09",
+        "L07",
+        "A18"
+      ],
+      "docker": [
+        "D04",
+        "D09",
+        "D12"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K03",
+        "K07",
+        "K08"
+      ]
+    },
+    {
+      "concept": "Config and secret lifecycle",
+      "foundation": [
+        "L04",
+        "L13",
+        "W07"
+      ],
+      "docker": [
+        "D03",
+        "D09"
+      ],
+      "runtime": [
+        "R01"
+      ],
+      "kubernetes": [
+        "K05",
+        "K14",
+        "K15"
+      ]
+    },
+    {
+      "concept": "Supply chain and artifact integrity",
+      "foundation": [
+        "L05",
+        "W03",
+        "A10"
+      ],
+      "docker": [
+        "D03",
+        "D10",
+        "D11"
+      ],
+      "runtime": [
+        "R01",
+        "R02"
+      ],
+      "kubernetes": [
+        "K03",
+        "K15",
+        "K18"
+      ]
+    },
+    {
+      "concept": "Consensus and failover",
+      "foundation": [
+        "A17",
+        "A18"
+      ],
+      "docker": [
+        "D12"
+      ],
+      "runtime": [],
+      "kubernetes": [
+        "K01",
+        "K16",
+        "S02"
+      ]
+    },
+    {
+      "concept": "Desired state and reconciliation",
+      "foundation": [
+        "L13",
+        "A17"
+      ],
+      "docker": [
+        "D09",
+        "D12"
+      ],
+      "runtime": [],
+      "kubernetes": [
+        "S03",
+        "K02",
+        "K04",
+        "K18"
+      ]
+    },
+    {
+      "concept": "Observability and performance",
+      "foundation": [
+        "A11",
+        "A12",
+        "A13",
+        "N10"
+      ],
+      "docker": [
+        "D04",
+        "D07"
+      ],
+      "runtime": [
+        "R02"
+      ],
+      "kubernetes": [
+        "K13",
+        "K17"
+      ]
+    },
+    {
+      "concept": "Hardware accelerators and topology",
+      "foundation": [
+        "F02",
+        "F03",
+        "F05",
+        "A14"
+      ],
+      "docker": [
+        "D07",
+        "D08"
+      ],
+      "runtime": [
+        "R03"
+      ],
+      "kubernetes": [
+        "K13",
+        "K19"
+      ]
+    }
+  ],
+  "references": {
+    "LPI-1": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "LPI-2": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "LPI-300": "https://www.lpi.org/our-certifications/exam-300-objectives/",
+    "LPI-303": "https://www.lpi.org/our-certifications/exam-303-objectives/",
+    "LPI-305": "https://www.lpi.org/our-certifications/exam-305-objectives/",
+    "LPI-306": "https://www.lpi.org/our-certifications/exam-306-objectives/",
+    "LPI learning": "https://learning.lpi.org/",
+    "Linux kernel": "https://docs.kernel.org/",
+    "Linux man pages": "https://man7.org/linux/man-pages/",
+    "OSTEP": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+    "systemd": "https://www.freedesktop.org/software/systemd/man/latest/",
+    "IETF RFCs": "https://www.rfc-editor.org/",
+    "TCP RFC 9293": "https://www.rfc-editor.org/rfc/rfc9293",
+    "QUIC RFC 9000": "https://www.rfc-editor.org/rfc/rfc9000",
+    "DNS RFC 1034": "https://www.rfc-editor.org/rfc/rfc1034",
+    "DNS RFC 1035": "https://www.rfc-editor.org/rfc/rfc1035",
+    "HTTP semantics RFC 9110": "https://www.rfc-editor.org/rfc/rfc9110",
+    "HTTP/1.1 RFC 9112": "https://www.rfc-editor.org/rfc/rfc9112",
+    "HTTP/2 RFC 9113": "https://www.rfc-editor.org/rfc/rfc9113",
+    "HTTP/3 RFC 9114": "https://www.rfc-editor.org/rfc/rfc9114",
+    "TLS 1.3 RFC 8446": "https://www.rfc-editor.org/rfc/rfc8446",
+    "OAuth security RFC 9700": "https://www.rfc-editor.org/rfc/rfc9700",
+    "OIDC core": "https://openid.net/specs/openid-connect-core-1_0.html",
+    "OWASP": "https://owasp.org/",
+    "Docker Learn": "https://docs.docker.com/learn/content/",
+    "Docker Engine": "https://docs.docker.com/engine/",
+    "Docker Build": "https://docs.docker.com/build/",
+    "Docker Compose": "https://docs.docker.com/compose/",
+    "OCI specs": "https://opencontainers.org/",
+    "containerd": "https://containerd.io/",
+    "CNI": "https://www.cni.dev/",
+    "CSI": "https://github.com/container-storage-interface/spec",
+    "Kubernetes Concepts": "https://kubernetes.io/docs/concepts/",
+    "Kubernetes Tasks": "https://kubernetes.io/docs/tasks/",
+    "Kubernetes enhancements": "https://github.com/kubernetes/enhancements",
+    "Gateway API": "https://gateway-api.sigs.k8s.io/",
+    "Cilium": "https://docs.cilium.io/",
+    "Ceph": "https://docs.ceph.com/",
+    "Longhorn": "https://longhorn.io/docs/",
+    "etcd": "https://etcd.io/docs/",
+    "Ansible": "https://docs.ansible.com/",
+    "Prometheus": "https://prometheus.io/docs/",
+    "OpenTelemetry": "https://opentelemetry.io/docs/",
+    "SRE books": "https://sre.google/books/",
+    "Samba": "https://wiki.samba.org/",
+    "FreeIPA": "https://www.freeipa.org/",
+    "Libvirt": "https://libvirt.org/",
+    "Performance": "https://www.brendangregg.com/"
+  }
+}

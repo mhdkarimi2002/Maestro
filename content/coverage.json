@@ -1,0 +1,7338 @@
+{
+  "schemaVersion": 1,
+  "curriculumHours": 1605,
+  "counts": {
+    "stages": 10,
+    "modules": 106,
+    "prerequisiteEdges": 281,
+    "crossLayerMappings": 22,
+    "authoredModules": 0,
+    "plannedModules": 106,
+    "guestTestedLabs": 0,
+    "partiallyTestedLabs": 0,
+    "validatedModules": 0
+  },
+  "pedagogy": {
+    "conceptNodes": 106,
+    "exercises": 0,
+    "supportedFormats": 17,
+    "observationContracts": 0
+  },
+  "milestones": {
+    "lpicObjectiveAudit": "planned",
+    "dockerGuideAudit": "planned",
+    "kubernetesConceptAudit": "planned",
+    "continuousApplication": "planned",
+    "optionalLiveExecution": "planned"
+  },
+  "stages": [
+    {
+      "id": "F",
+      "authored": 0,
+      "validated": 0
+    },
+    {
+      "id": "L",
+      "authored": 0,
+      "validated": 0
+    },
+    {
+      "id": "N",
+      "authored": 0,
+      "validated": 0
+    },
+    {
+      "id": "W",
+      "authored": 0,
+      "validated": 0
+    },
+    {
+      "id": "A",
+      "authored": 0,
+      "validated": 0
+    },
+    {
+      "id": "D",
+      "authored": 0,
+      "validated": 0
+    },
+    {
+      "id": "R",
+      "authored": 0,
+      "validated": 0
+    },
+    {
+      "id": "S",
+      "authored": 0,
+      "validated": 0
+    },
+    {
+      "id": "K",
+      "authored": 0,
+      "validated": 0
+    },
+    {
+      "id": "P",
+      "authored": 0,
+      "validated": 0
+    }
+  ],
+  "modules": [
+    {
+      "id": "F01",
+      "stage": "F",
+      "track": "core",
+      "title": "Data representation and machine architecture",
+      "prerequisites": [],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Binary and hex",
+          "status": "planned"
+        },
+        {
+          "objective": "signed integers",
+          "status": "planned"
+        },
+        {
+          "objective": "bit masks",
+          "status": "planned"
+        },
+        {
+          "objective": "byte order",
+          "status": "planned"
+        },
+        {
+          "objective": "Unicode",
+          "status": "planned"
+        },
+        {
+          "objective": "machine instructions",
+          "status": "planned"
+        },
+        {
+          "objective": "registers",
+          "status": "planned"
+        },
+        {
+          "objective": "x86-64 vs ARM64",
+          "status": "planned"
+        },
+        {
+          "objective": "ISA vs microarchitecture",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "F02",
+      "stage": "F",
+      "track": "core",
+      "title": "CPU, caches and concurrency",
+      "prerequisites": [
+        "F01"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Sockets",
+          "status": "planned"
+        },
+        {
+          "objective": "cores",
+          "status": "planned"
+        },
+        {
+          "objective": "SMT",
+          "status": "planned"
+        },
+        {
+          "objective": "fetch/decode/execute",
+          "status": "planned"
+        },
+        {
+          "objective": "pipelines",
+          "status": "planned"
+        },
+        {
+          "objective": "cache hierarchy",
+          "status": "planned"
+        },
+        {
+          "objective": "cache lines",
+          "status": "planned"
+        },
+        {
+          "objective": "locality",
+          "status": "planned"
+        },
+        {
+          "objective": "branch prediction",
+          "status": "planned"
+        },
+        {
+          "objective": "clock vs IPC",
+          "status": "planned"
+        },
+        {
+          "objective": "frequency and thermal throttling",
+          "status": "planned"
+        },
+        {
+          "objective": "NUMA",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "F03",
+      "stage": "F",
+      "track": "core",
+      "title": "Memory and I/O hardware",
+      "prerequisites": [
+        "F02"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "DRAM",
+          "status": "planned"
+        },
+        {
+          "objective": "SRAM",
+          "status": "planned"
+        },
+        {
+          "objective": "ECC",
+          "status": "planned"
+        },
+        {
+          "objective": "memory channels",
+          "status": "planned"
+        },
+        {
+          "objective": "controllers",
+          "status": "planned"
+        },
+        {
+          "objective": "MMU",
+          "status": "planned"
+        },
+        {
+          "objective": "TLB",
+          "status": "planned"
+        },
+        {
+          "objective": "PCIe",
+          "status": "planned"
+        },
+        {
+          "objective": "DMA",
+          "status": "planned"
+        },
+        {
+          "objective": "interrupts",
+          "status": "planned"
+        },
+        {
+          "objective": "IOMMU",
+          "status": "planned"
+        },
+        {
+          "objective": "GPU and accelerators",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "F04",
+      "stage": "F",
+      "track": "core",
+      "title": "Storage hardware and durability",
+      "prerequisites": [
+        "F03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "HDD",
+          "status": "planned"
+        },
+        {
+          "objective": "NAND",
+          "status": "planned"
+        },
+        {
+          "objective": "SATA/SAS/NVMe",
+          "status": "planned"
+        },
+        {
+          "objective": "block sizes",
+          "status": "planned"
+        },
+        {
+          "objective": "queues",
+          "status": "planned"
+        },
+        {
+          "objective": "IOPS",
+          "status": "planned"
+        },
+        {
+          "objective": "latency",
+          "status": "planned"
+        },
+        {
+          "objective": "throughput",
+          "status": "planned"
+        },
+        {
+          "objective": "random vs sequential",
+          "status": "planned"
+        },
+        {
+          "objective": "TRIM",
+          "status": "planned"
+        },
+        {
+          "objective": "endurance",
+          "status": "planned"
+        },
+        {
+          "objective": "write amplification",
+          "status": "planned"
+        },
+        {
+          "objective": "power-loss protection",
+          "status": "planned"
+        },
+        {
+          "objective": "RAID controller caches",
+          "status": "planned"
+        },
+        {
+          "objective": "SMART",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "F05",
+      "stage": "F",
+      "track": "core",
+      "title": "NICs and server hardware",
+      "prerequisites": [
+        "F03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Ethernet PHY",
+          "status": "planned"
+        },
+        {
+          "objective": "NIC queues",
+          "status": "planned"
+        },
+        {
+          "objective": "rings",
+          "status": "planned"
+        },
+        {
+          "objective": "IRQ",
+          "status": "planned"
+        },
+        {
+          "objective": "offloads",
+          "status": "planned"
+        },
+        {
+          "objective": "RSS/RPS/RFS/XPS",
+          "status": "planned"
+        },
+        {
+          "objective": "NAPI preview",
+          "status": "planned"
+        },
+        {
+          "objective": "firmware BIOS/UEFI",
+          "status": "planned"
+        },
+        {
+          "objective": "TPM",
+          "status": "planned"
+        },
+        {
+          "objective": "BMC/IPMI/Redfish",
+          "status": "planned"
+        },
+        {
+          "objective": "UPS",
+          "status": "planned"
+        },
+        {
+          "objective": "rack failure domains",
+          "status": "planned"
+        },
+        {
+          "objective": "SR-IOV",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "F06",
+      "stage": "F",
+      "track": "core",
+      "title": "Programming foundations for systems engineers",
+      "prerequisites": [
+        "F01"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "C basics",
+          "status": "planned"
+        },
+        {
+          "objective": "pointers",
+          "status": "planned"
+        },
+        {
+          "objective": "arrays",
+          "status": "planned"
+        },
+        {
+          "objective": "stack/heap",
+          "status": "planned"
+        },
+        {
+          "objective": "structs",
+          "status": "planned"
+        },
+        {
+          "objective": "compilation",
+          "status": "planned"
+        },
+        {
+          "objective": "Python basics",
+          "status": "planned"
+        },
+        {
+          "objective": "exceptions",
+          "status": "planned"
+        },
+        {
+          "objective": "tests",
+          "status": "planned"
+        },
+        {
+          "objective": "JSON",
+          "status": "planned"
+        },
+        {
+          "objective": "YAML",
+          "status": "planned"
+        },
+        {
+          "objective": "Git commits/branches/diffs/reverts",
+          "status": "planned"
+        },
+        {
+          "objective": "Git secrets hygiene",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "F07",
+      "stage": "F",
+      "track": "core",
+      "title": "Operating system architecture and system calls",
+      "prerequisites": [
+        "F02",
+        "F03",
+        "F06"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Kernel/user mode",
+          "status": "planned"
+        },
+        {
+          "objective": "system calls",
+          "status": "planned"
+        },
+        {
+          "objective": "traps",
+          "status": "planned"
+        },
+        {
+          "objective": "interrupts",
+          "status": "planned"
+        },
+        {
+          "objective": "monolithic vs microkernel",
+          "status": "planned"
+        },
+        {
+          "objective": "POSIX",
+          "status": "planned"
+        },
+        {
+          "objective": "system call ABI",
+          "status": "planned"
+        },
+        {
+          "objective": "libc",
+          "status": "planned"
+        },
+        {
+          "objective": "error numbers",
+          "status": "planned"
+        },
+        {
+          "objective": "ELF and dynamic linker",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "F08",
+      "stage": "F",
+      "track": "core",
+      "title": "Processes, threads and scheduling",
+      "prerequisites": [
+        "F07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "fork",
+          "status": "planned"
+        },
+        {
+          "objective": "execve",
+          "status": "planned"
+        },
+        {
+          "objective": "clone",
+          "status": "planned"
+        },
+        {
+          "objective": "wait",
+          "status": "planned"
+        },
+        {
+          "objective": "PID/PPID",
+          "status": "planned"
+        },
+        {
+          "objective": "thread groups",
+          "status": "planned"
+        },
+        {
+          "objective": "context switches",
+          "status": "planned"
+        },
+        {
+          "objective": "runnable/blocked states",
+          "status": "planned"
+        },
+        {
+          "objective": "scheduling policies",
+          "status": "planned"
+        },
+        {
+          "objective": "signals",
+          "status": "planned"
+        },
+        {
+          "objective": "process groups",
+          "status": "planned"
+        },
+        {
+          "objective": "zombies",
+          "status": "planned"
+        },
+        {
+          "objective": "orphans",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "F09",
+      "stage": "F",
+      "track": "core",
+      "title": "Virtual memory and concurrency",
+      "prerequisites": [
+        "F07",
+        "F08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Address spaces",
+          "status": "planned"
+        },
+        {
+          "objective": "page tables",
+          "status": "planned"
+        },
+        {
+          "objective": "demand paging",
+          "status": "planned"
+        },
+        {
+          "objective": "faults",
+          "status": "planned"
+        },
+        {
+          "objective": "COW",
+          "status": "planned"
+        },
+        {
+          "objective": "mmap",
+          "status": "planned"
+        },
+        {
+          "objective": "malloc",
+          "status": "planned"
+        },
+        {
+          "objective": "stack/heap",
+          "status": "planned"
+        },
+        {
+          "objective": "IPC",
+          "status": "planned"
+        },
+        {
+          "objective": "pipes",
+          "status": "planned"
+        },
+        {
+          "objective": "shared memory",
+          "status": "planned"
+        },
+        {
+          "objective": "sockets",
+          "status": "planned"
+        },
+        {
+          "objective": "mutexes",
+          "status": "planned"
+        },
+        {
+          "objective": "semaphores",
+          "status": "planned"
+        },
+        {
+          "objective": "race conditions",
+          "status": "planned"
+        },
+        {
+          "objective": "deadlock",
+          "status": "planned"
+        },
+        {
+          "objective": "atomics",
+          "status": "planned"
+        },
+        {
+          "objective": "memory ordering basics",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "F10",
+      "stage": "F",
+      "track": "core",
+      "title": "I/O and filesystem abstractions",
+      "prerequisites": [
+        "F04",
+        "F07",
+        "F09"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "File descriptors",
+          "status": "planned"
+        },
+        {
+          "objective": "open/read/write/close",
+          "status": "planned"
+        },
+        {
+          "objective": "blocking/nonblocking",
+          "status": "planned"
+        },
+        {
+          "objective": "poll/epoll",
+          "status": "planned"
+        },
+        {
+          "objective": "asynchronous I/O",
+          "status": "planned"
+        },
+        {
+          "objective": "VFS",
+          "status": "planned"
+        },
+        {
+          "objective": "inodes",
+          "status": "planned"
+        },
+        {
+          "objective": "dentries",
+          "status": "planned"
+        },
+        {
+          "objective": "buffered/direct I/O",
+          "status": "planned"
+        },
+        {
+          "objective": "fsync",
+          "status": "planned"
+        },
+        {
+          "objective": "journaling basics",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L01",
+      "stage": "L",
+      "track": "core",
+      "title": "Distributions, installation and boot",
+      "prerequisites": [
+        "F05",
+        "F07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "GNU/Linux",
+          "status": "planned"
+        },
+        {
+          "objective": "distro families",
+          "status": "planned"
+        },
+        {
+          "objective": "FHS",
+          "status": "planned"
+        },
+        {
+          "objective": "BIOS/UEFI",
+          "status": "planned"
+        },
+        {
+          "objective": "MBR/GPT",
+          "status": "planned"
+        },
+        {
+          "objective": "GRUB2",
+          "status": "planned"
+        },
+        {
+          "objective": "kernel command line",
+          "status": "planned"
+        },
+        {
+          "objective": "initramfs",
+          "status": "planned"
+        },
+        {
+          "objective": "root discovery",
+          "status": "planned"
+        },
+        {
+          "objective": "systemd targets",
+          "status": "planned"
+        },
+        {
+          "objective": "SysV runlevels",
+          "status": "planned"
+        },
+        {
+          "objective": "shutdown/rescue",
+          "status": "planned"
+        },
+        {
+          "objective": "installer partitions",
+          "status": "planned"
+        },
+        {
+          "objective": "USB/device discovery",
+          "status": "planned"
+        },
+        {
+          "objective": "udev",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L02",
+      "stage": "L",
+      "track": "core",
+      "title": "Command line and filesystem navigation",
+      "prerequisites": [
+        "L01"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Paths",
+          "status": "planned"
+        },
+        {
+          "objective": "file types",
+          "status": "planned"
+        },
+        {
+          "objective": "metadata",
+          "status": "planned"
+        },
+        {
+          "objective": "links",
+          "status": "planned"
+        },
+        {
+          "objective": "wildcards",
+          "status": "planned"
+        },
+        {
+          "objective": "man/info",
+          "status": "planned"
+        },
+        {
+          "objective": "find/locate",
+          "status": "planned"
+        },
+        {
+          "objective": "file/stat",
+          "status": "planned"
+        },
+        {
+          "objective": "permissions basics",
+          "status": "planned"
+        },
+        {
+          "objective": "archives/compression",
+          "status": "planned"
+        },
+        {
+          "objective": "checksum tools",
+          "status": "planned"
+        },
+        {
+          "objective": "file moves and copies",
+          "status": "planned"
+        },
+        {
+          "objective": "streams",
+          "status": "planned"
+        },
+        {
+          "objective": "sed ranges",
+          "status": "planned"
+        },
+        {
+          "objective": "dd on disposable files",
+          "status": "planned"
+        },
+        {
+          "objective": "cpio",
+          "status": "planned"
+        },
+        {
+          "objective": "xz",
+          "status": "planned"
+        },
+        {
+          "objective": "gzip",
+          "status": "planned"
+        },
+        {
+          "objective": "bzip2",
+          "status": "planned"
+        },
+        {
+          "objective": "tar",
+          "status": "planned"
+        },
+        {
+          "objective": "command hashing",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L03",
+      "stage": "L",
+      "track": "core",
+      "title": "Shell execution and text processing",
+      "prerequisites": [
+        "L02",
+        "F08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Bash login/nonlogin shells",
+          "status": "planned"
+        },
+        {
+          "objective": "startup files",
+          "status": "planned"
+        },
+        {
+          "objective": "env/export",
+          "status": "planned"
+        },
+        {
+          "objective": "PATH",
+          "status": "planned"
+        },
+        {
+          "objective": "expansions",
+          "status": "planned"
+        },
+        {
+          "objective": "quoting",
+          "status": "planned"
+        },
+        {
+          "objective": "substitution",
+          "status": "planned"
+        },
+        {
+          "objective": "pipes",
+          "status": "planned"
+        },
+        {
+          "objective": "redirects",
+          "status": "planned"
+        },
+        {
+          "objective": "file descriptors",
+          "status": "planned"
+        },
+        {
+          "objective": "jobs",
+          "status": "planned"
+        },
+        {
+          "objective": "regex BRE/ERE",
+          "status": "planned"
+        },
+        {
+          "objective": "grep/sed/awk/cut/sort/uniq/tr/xargs",
+          "status": "planned"
+        },
+        {
+          "objective": "jq/yq",
+          "status": "planned"
+        },
+        {
+          "objective": "editors vi/vim",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L04",
+      "stage": "L",
+      "track": "core",
+      "title": "Bash programming and automation",
+      "prerequisites": [
+        "L03",
+        "F06"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Functions",
+          "status": "planned"
+        },
+        {
+          "objective": "arrays",
+          "status": "planned"
+        },
+        {
+          "objective": "tests",
+          "status": "planned"
+        },
+        {
+          "objective": "loops",
+          "status": "planned"
+        },
+        {
+          "objective": "argument parsing",
+          "status": "planned"
+        },
+        {
+          "objective": "exit status",
+          "status": "planned"
+        },
+        {
+          "objective": "errexit pitfalls",
+          "status": "planned"
+        },
+        {
+          "objective": "pipefail",
+          "status": "planned"
+        },
+        {
+          "objective": "traps",
+          "status": "planned"
+        },
+        {
+          "objective": "mktemp",
+          "status": "planned"
+        },
+        {
+          "objective": "flock",
+          "status": "planned"
+        },
+        {
+          "objective": "retries",
+          "status": "planned"
+        },
+        {
+          "objective": "idempotency",
+          "status": "planned"
+        },
+        {
+          "objective": "shellcheck",
+          "status": "planned"
+        },
+        {
+          "objective": "Bats",
+          "status": "planned"
+        },
+        {
+          "objective": "Python vs Bash",
+          "status": "planned"
+        },
+        {
+          "objective": "Git-based change control",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L05",
+      "stage": "L",
+      "track": "core",
+      "title": "Packages, repositories and linking",
+      "prerequisites": [
+        "L01",
+        "F07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "APT/dpkg",
+          "status": "planned"
+        },
+        {
+          "objective": "DNF/YUM/RPM",
+          "status": "planned"
+        },
+        {
+          "objective": "Zypper",
+          "status": "planned"
+        },
+        {
+          "objective": "package metadata",
+          "status": "planned"
+        },
+        {
+          "objective": "signatures and trust",
+          "status": "planned"
+        },
+        {
+          "objective": "dependency resolution",
+          "status": "planned"
+        },
+        {
+          "objective": "source builds",
+          "status": "planned"
+        },
+        {
+          "objective": "make",
+          "status": "planned"
+        },
+        {
+          "objective": "ldconfig",
+          "status": "planned"
+        },
+        {
+          "objective": "shared libraries",
+          "status": "planned"
+        },
+        {
+          "objective": "repository pinning",
+          "status": "planned"
+        },
+        {
+          "objective": "upgrade/rollback",
+          "status": "planned"
+        },
+        {
+          "objective": "alternate distributions",
+          "status": "planned"
+        },
+        {
+          "objective": "Debian package states",
+          "status": "planned"
+        },
+        {
+          "objective": "rpm queries",
+          "status": "planned"
+        },
+        {
+          "objective": "rpm2cpio",
+          "status": "planned"
+        },
+        {
+          "objective": "package verification",
+          "status": "planned"
+        },
+        {
+          "objective": "package cache",
+          "status": "planned"
+        },
+        {
+          "objective": "library search paths",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L06",
+      "stage": "L",
+      "track": "core",
+      "title": "Users, groups and permissions",
+      "prerequisites": [
+        "L02"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "UID/GID",
+          "status": "planned"
+        },
+        {
+          "objective": "supplementary groups",
+          "status": "planned"
+        },
+        {
+          "objective": "passwd/shadow/group",
+          "status": "planned"
+        },
+        {
+          "objective": "useradd/usermod",
+          "status": "planned"
+        },
+        {
+          "objective": "account aging",
+          "status": "planned"
+        },
+        {
+          "objective": "sudo",
+          "status": "planned"
+        },
+        {
+          "objective": "su",
+          "status": "planned"
+        },
+        {
+          "objective": "chmod/chown",
+          "status": "planned"
+        },
+        {
+          "objective": "umask",
+          "status": "planned"
+        },
+        {
+          "objective": "SUID/SGID",
+          "status": "planned"
+        },
+        {
+          "objective": "sticky bit",
+          "status": "planned"
+        },
+        {
+          "objective": "ACLs",
+          "status": "planned"
+        },
+        {
+          "objective": "default ACLs",
+          "status": "planned"
+        },
+        {
+          "objective": "directory execute bit",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L07",
+      "stage": "L",
+      "track": "core",
+      "title": "Process management and systemd",
+      "prerequisites": [
+        "F08",
+        "L03",
+        "L06"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "ps/top/pstree",
+          "status": "planned"
+        },
+        {
+          "objective": "nice/renice",
+          "status": "planned"
+        },
+        {
+          "objective": "signals",
+          "status": "planned"
+        },
+        {
+          "objective": "sessions",
+          "status": "planned"
+        },
+        {
+          "objective": "foreground/background",
+          "status": "planned"
+        },
+        {
+          "objective": "systemd units/services/targets/sockets/timers/paths",
+          "status": "planned"
+        },
+        {
+          "objective": "dependency vs ordering",
+          "status": "planned"
+        },
+        {
+          "objective": "restart behavior",
+          "status": "planned"
+        },
+        {
+          "objective": "environment",
+          "status": "planned"
+        },
+        {
+          "objective": "journal",
+          "status": "planned"
+        },
+        {
+          "objective": "SysV init legacy",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L08",
+      "stage": "L",
+      "track": "core",
+      "title": "Filesystems, partitions and mounts",
+      "prerequisites": [
+        "F10",
+        "L06"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Block and character devices",
+          "status": "planned"
+        },
+        {
+          "objective": "partition tools",
+          "status": "planned"
+        },
+        {
+          "objective": "ext2/3/4",
+          "status": "planned"
+        },
+        {
+          "objective": "XFS",
+          "status": "planned"
+        },
+        {
+          "objective": "Btrfs",
+          "status": "planned"
+        },
+        {
+          "objective": "FAT/exFAT",
+          "status": "planned"
+        },
+        {
+          "objective": "filesystem metadata",
+          "status": "planned"
+        },
+        {
+          "objective": "mount flags",
+          "status": "planned"
+        },
+        {
+          "objective": "UUID/LABEL",
+          "status": "planned"
+        },
+        {
+          "objective": "fstab",
+          "status": "planned"
+        },
+        {
+          "objective": "automount",
+          "status": "planned"
+        },
+        {
+          "objective": "fsck",
+          "status": "planned"
+        },
+        {
+          "objective": "quotas",
+          "status": "planned"
+        },
+        {
+          "objective": "inode exhaustion",
+          "status": "planned"
+        },
+        {
+          "objective": "sparse files",
+          "status": "planned"
+        },
+        {
+          "objective": "tmpfs",
+          "status": "planned"
+        },
+        {
+          "objective": "swap",
+          "status": "planned"
+        },
+        {
+          "objective": "filesystem labels",
+          "status": "planned"
+        },
+        {
+          "objective": "tune2fs",
+          "status": "planned"
+        },
+        {
+          "objective": "dumpe2fs",
+          "status": "planned"
+        },
+        {
+          "objective": "xfs tools",
+          "status": "planned"
+        },
+        {
+          "objective": "SMART",
+          "status": "planned"
+        },
+        {
+          "objective": "systemd mount units",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L09",
+      "stage": "L",
+      "track": "core",
+      "title": "LVM, RAID, encrypted disks and backups",
+      "prerequisites": [
+        "L08",
+        "F04"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "PV/VG/LV",
+          "status": "planned"
+        },
+        {
+          "objective": "thin pools",
+          "status": "planned"
+        },
+        {
+          "objective": "snapshots",
+          "status": "planned"
+        },
+        {
+          "objective": "md RAID levels",
+          "status": "planned"
+        },
+        {
+          "objective": "recovery",
+          "status": "planned"
+        },
+        {
+          "objective": "dm-crypt/LUKS",
+          "status": "planned"
+        },
+        {
+          "objective": "block mapping",
+          "status": "planned"
+        },
+        {
+          "objective": "archive/rsync",
+          "status": "planned"
+        },
+        {
+          "objective": "backup types",
+          "status": "planned"
+        },
+        {
+          "objective": "Borg/Restic",
+          "status": "planned"
+        },
+        {
+          "objective": "recovery testing",
+          "status": "planned"
+        },
+        {
+          "objective": "RPO/RTO",
+          "status": "planned"
+        },
+        {
+          "objective": "RAID metadata and geometry",
+          "status": "planned"
+        },
+        {
+          "objective": "hot spares",
+          "status": "planned"
+        },
+        {
+          "objective": "partitionable arrays",
+          "status": "planned"
+        },
+        {
+          "objective": "RAID containers",
+          "status": "planned"
+        },
+        {
+          "objective": "reshape",
+          "status": "planned"
+        },
+        {
+          "objective": "mdadm monitoring",
+          "status": "planned"
+        },
+        {
+          "objective": "linear and striped LVs",
+          "status": "planned"
+        },
+        {
+          "objective": "pvmove",
+          "status": "planned"
+        },
+        {
+          "objective": "LVM RAID",
+          "status": "planned"
+        },
+        {
+          "objective": "filesystem-specific shrink restrictions",
+          "status": "planned"
+        },
+        {
+          "objective": "thick pools",
+          "status": "planned"
+        },
+        {
+          "objective": "tape/archive concepts",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L10",
+      "stage": "L",
+      "track": "core",
+      "title": "Kernel administration and devices",
+      "prerequisites": [
+        "L01",
+        "F07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Kernel configuration",
+          "status": "planned"
+        },
+        {
+          "objective": "modules/modprobe",
+          "status": "planned"
+        },
+        {
+          "objective": "sysctl",
+          "status": "planned"
+        },
+        {
+          "objective": "/proc",
+          "status": "planned"
+        },
+        {
+          "objective": "/sys",
+          "status": "planned"
+        },
+        {
+          "objective": "udev rules",
+          "status": "planned"
+        },
+        {
+          "objective": "firmware",
+          "status": "planned"
+        },
+        {
+          "objective": "DKMS",
+          "status": "planned"
+        },
+        {
+          "objective": "kernel ABI",
+          "status": "planned"
+        },
+        {
+          "objective": "kernel build",
+          "status": "planned"
+        },
+        {
+          "objective": "initramfs rebuild",
+          "status": "planned"
+        },
+        {
+          "objective": "kernel upgrade/rollback",
+          "status": "planned"
+        },
+        {
+          "objective": "panic/crash dumps",
+          "status": "planned"
+        },
+        {
+          "objective": "hotplug",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L11",
+      "stage": "L",
+      "track": "core",
+      "title": "Time, locale, jobs and maintenance",
+      "prerequisites": [
+        "L07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Hardware/system clocks",
+          "status": "planned"
+        },
+        {
+          "objective": "monotonic/realtime",
+          "status": "planned"
+        },
+        {
+          "objective": "timezone",
+          "status": "planned"
+        },
+        {
+          "objective": "tzdata",
+          "status": "planned"
+        },
+        {
+          "objective": "locale/encoding",
+          "status": "planned"
+        },
+        {
+          "objective": "cron/anacron/at",
+          "status": "planned"
+        },
+        {
+          "objective": "systemd timers",
+          "status": "planned"
+        },
+        {
+          "objective": "chrony/NTP/ntpd legacy",
+          "status": "planned"
+        },
+        {
+          "objective": "logrotate",
+          "status": "planned"
+        },
+        {
+          "objective": "rsyslog/journald",
+          "status": "planned"
+        },
+        {
+          "objective": "remote logging",
+          "status": "planned"
+        },
+        {
+          "objective": "user notices",
+          "status": "planned"
+        },
+        {
+          "objective": "capacity housekeeping",
+          "status": "planned"
+        },
+        {
+          "objective": "mail queues and aliases",
+          "status": "planned"
+        },
+        {
+          "objective": "syslog facilities and priorities",
+          "status": "planned"
+        },
+        {
+          "objective": "system-wide shell profiles",
+          "status": "planned"
+        },
+        {
+          "objective": "log retention",
+          "status": "planned"
+        },
+        {
+          "objective": "NTP queries",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L12",
+      "stage": "L",
+      "track": "certification-depth",
+      "title": "Desktop, printing and accessibility",
+      "prerequisites": [
+        "L05",
+        "L07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "X11",
+          "status": "planned"
+        },
+        {
+          "objective": "Wayland comparison",
+          "status": "planned"
+        },
+        {
+          "objective": "display managers",
+          "status": "planned"
+        },
+        {
+          "objective": "X configuration",
+          "status": "planned"
+        },
+        {
+          "objective": "remote desktop concepts",
+          "status": "planned"
+        },
+        {
+          "objective": "accessibility",
+          "status": "planned"
+        },
+        {
+          "objective": "CUPS queues",
+          "status": "planned"
+        },
+        {
+          "objective": "printer management",
+          "status": "planned"
+        },
+        {
+          "objective": "basic mail transport and aliases",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "L13",
+      "stage": "L",
+      "track": "core",
+      "title": "Reproducible server configuration",
+      "prerequisites": [
+        "L04",
+        "L05",
+        "L06",
+        "L07",
+        "L11"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Ansible inventory",
+          "status": "planned"
+        },
+        {
+          "objective": "roles",
+          "status": "planned"
+        },
+        {
+          "objective": "handlers",
+          "status": "planned"
+        },
+        {
+          "objective": "variables precedence",
+          "status": "planned"
+        },
+        {
+          "objective": "templates",
+          "status": "planned"
+        },
+        {
+          "objective": "check/diff mode caveats",
+          "status": "planned"
+        },
+        {
+          "objective": "secret handling",
+          "status": "planned"
+        },
+        {
+          "objective": "idempotency",
+          "status": "planned"
+        },
+        {
+          "objective": "safe batches",
+          "status": "planned"
+        },
+        {
+          "objective": "rollback",
+          "status": "planned"
+        },
+        {
+          "objective": "cloud-init basics",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N01",
+      "stage": "N",
+      "track": "core",
+      "title": "Models, encapsulation and Ethernet",
+      "prerequisites": [
+        "F01",
+        "F05",
+        "L02"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "OSI vs TCP/IP",
+          "status": "planned"
+        },
+        {
+          "objective": "LAN/WAN",
+          "status": "planned"
+        },
+        {
+          "objective": "packet switching",
+          "status": "planned"
+        },
+        {
+          "objective": "frames/packets/segments",
+          "status": "planned"
+        },
+        {
+          "objective": "unicast/broadcast/multicast/anycast",
+          "status": "planned"
+        },
+        {
+          "objective": "latency/jitter/loss",
+          "status": "planned"
+        },
+        {
+          "objective": "Ethernet frame and FCS",
+          "status": "planned"
+        },
+        {
+          "objective": "MAC learning",
+          "status": "planned"
+        },
+        {
+          "objective": "ARP",
+          "status": "planned"
+        },
+        {
+          "objective": "switching",
+          "status": "planned"
+        },
+        {
+          "objective": "flooding",
+          "status": "planned"
+        },
+        {
+          "objective": "broadcast domains",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N02",
+      "stage": "N",
+      "track": "core",
+      "title": "IPv4, IPv6 and addressing",
+      "prerequisites": [
+        "N01"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "CIDR",
+          "status": "planned"
+        },
+        {
+          "objective": "masks",
+          "status": "planned"
+        },
+        {
+          "objective": "subnet arithmetic",
+          "status": "planned"
+        },
+        {
+          "objective": "private/public",
+          "status": "planned"
+        },
+        {
+          "objective": "link-local",
+          "status": "planned"
+        },
+        {
+          "objective": "IPv4/IPv6 headers",
+          "status": "planned"
+        },
+        {
+          "objective": "TTL/hop limit",
+          "status": "planned"
+        },
+        {
+          "objective": "ICMP/ICMPv6",
+          "status": "planned"
+        },
+        {
+          "objective": "NDP",
+          "status": "planned"
+        },
+        {
+          "objective": "SLAAC",
+          "status": "planned"
+        },
+        {
+          "objective": "DHCPv4/v6",
+          "status": "planned"
+        },
+        {
+          "objective": "address scopes",
+          "status": "planned"
+        },
+        {
+          "objective": "MTU",
+          "status": "planned"
+        },
+        {
+          "objective": "fragmentation and PMTUD",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N03",
+      "stage": "N",
+      "track": "core",
+      "title": "Linux network configuration and routing",
+      "prerequisites": [
+        "N02",
+        "L07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "iproute2",
+          "status": "planned"
+        },
+        {
+          "objective": "routes and longest prefix",
+          "status": "planned"
+        },
+        {
+          "objective": "connected/default routes",
+          "status": "planned"
+        },
+        {
+          "objective": "forwarding",
+          "status": "planned"
+        },
+        {
+          "objective": "policy routing",
+          "status": "planned"
+        },
+        {
+          "objective": "source addresses",
+          "status": "planned"
+        },
+        {
+          "objective": "asymmetric routes",
+          "status": "planned"
+        },
+        {
+          "objective": "rp_filter",
+          "status": "planned"
+        },
+        {
+          "objective": "Netplan",
+          "status": "planned"
+        },
+        {
+          "objective": "NetworkManager",
+          "status": "planned"
+        },
+        {
+          "objective": "systemd-networkd",
+          "status": "planned"
+        },
+        {
+          "objective": "legacy ifconfig/route/netstat",
+          "status": "planned"
+        },
+        {
+          "objective": "persistent configs",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N04",
+      "stage": "N",
+      "track": "core",
+      "title": "TCP and socket programming",
+      "prerequisites": [
+        "N03",
+        "F10"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "TCP byte stream",
+          "status": "planned"
+        },
+        {
+          "objective": "handshake",
+          "status": "planned"
+        },
+        {
+          "objective": "seq/ack",
+          "status": "planned"
+        },
+        {
+          "objective": "windows",
+          "status": "planned"
+        },
+        {
+          "objective": "retransmission",
+          "status": "planned"
+        },
+        {
+          "objective": "SACK",
+          "status": "planned"
+        },
+        {
+          "objective": "RTT/RTO",
+          "status": "planned"
+        },
+        {
+          "objective": "congestion/flow control",
+          "status": "planned"
+        },
+        {
+          "objective": "MSS",
+          "status": "planned"
+        },
+        {
+          "objective": "Nagle",
+          "status": "planned"
+        },
+        {
+          "objective": "delayed ACK",
+          "status": "planned"
+        },
+        {
+          "objective": "states",
+          "status": "planned"
+        },
+        {
+          "objective": "listen backlog",
+          "status": "planned"
+        },
+        {
+          "objective": "keepalive",
+          "status": "planned"
+        },
+        {
+          "objective": "resets",
+          "status": "planned"
+        },
+        {
+          "objective": "half-close",
+          "status": "planned"
+        },
+        {
+          "objective": "ephemeral ports",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N05",
+      "stage": "N",
+      "track": "core",
+      "title": "UDP, QUIC and transport tradeoffs",
+      "prerequisites": [
+        "N04"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Datagrams",
+          "status": "planned"
+        },
+        {
+          "objective": "ports",
+          "status": "planned"
+        },
+        {
+          "objective": "checksums",
+          "status": "planned"
+        },
+        {
+          "objective": "loss/reordering",
+          "status": "planned"
+        },
+        {
+          "objective": "multicast",
+          "status": "planned"
+        },
+        {
+          "objective": "QUIC streams",
+          "status": "planned"
+        },
+        {
+          "objective": "connection IDs",
+          "status": "planned"
+        },
+        {
+          "objective": "TLS integration",
+          "status": "planned"
+        },
+        {
+          "objective": "migration",
+          "status": "planned"
+        },
+        {
+          "objective": "head-of-line blocking scope",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N06",
+      "stage": "N",
+      "track": "core",
+      "title": "DNS resolution and server operations",
+      "prerequisites": [
+        "N03",
+        "N04",
+        "N05"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Root/TLD/authoritative/recursive/stub",
+          "status": "planned"
+        },
+        {
+          "objective": "delegation",
+          "status": "planned"
+        },
+        {
+          "objective": "glue",
+          "status": "planned"
+        },
+        {
+          "objective": "A/AAAA/CNAME/MX/TXT/PTR/NS/SRV/SOA/CAA",
+          "status": "planned"
+        },
+        {
+          "objective": "TTL/negative cache",
+          "status": "planned"
+        },
+        {
+          "objective": "UDP/TCP",
+          "status": "planned"
+        },
+        {
+          "objective": "truncation",
+          "status": "planned"
+        },
+        {
+          "objective": "search/ndots",
+          "status": "planned"
+        },
+        {
+          "objective": "/etc/hosts",
+          "status": "planned"
+        },
+        {
+          "objective": "NSS",
+          "status": "planned"
+        },
+        {
+          "objective": "resolv.conf",
+          "status": "planned"
+        },
+        {
+          "objective": "resolved",
+          "status": "planned"
+        },
+        {
+          "objective": "BIND",
+          "status": "planned"
+        },
+        {
+          "objective": "Unbound",
+          "status": "planned"
+        },
+        {
+          "objective": "zone transfers",
+          "status": "planned"
+        },
+        {
+          "objective": "split DNS",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N07",
+      "stage": "N",
+      "track": "core",
+      "title": "Netfilter, NAT and firewalls",
+      "prerequisites": [
+        "N03",
+        "N04"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Netfilter hooks",
+          "status": "planned"
+        },
+        {
+          "objective": "conntrack states",
+          "status": "planned"
+        },
+        {
+          "objective": "nftables",
+          "status": "planned"
+        },
+        {
+          "objective": "iptables/ip6tables",
+          "status": "planned"
+        },
+        {
+          "objective": "SNAT/DNAT/MASQUERADE",
+          "status": "planned"
+        },
+        {
+          "objective": "PAT",
+          "status": "planned"
+        },
+        {
+          "objective": "stateful/stateless filtering",
+          "status": "planned"
+        },
+        {
+          "objective": "firewalld/UFW",
+          "status": "planned"
+        },
+        {
+          "objective": "IP sets",
+          "status": "planned"
+        },
+        {
+          "objective": "logging",
+          "status": "planned"
+        },
+        {
+          "objective": "TCP wrappers legacy",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N08",
+      "stage": "N",
+      "track": "core",
+      "title": "Virtual networking and overlays",
+      "prerequisites": [
+        "N07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Network namespaces",
+          "status": "planned"
+        },
+        {
+          "objective": "veth pairs",
+          "status": "planned"
+        },
+        {
+          "objective": "bridge FDB",
+          "status": "planned"
+        },
+        {
+          "objective": "VLANs/trunks",
+          "status": "planned"
+        },
+        {
+          "objective": "STP",
+          "status": "planned"
+        },
+        {
+          "objective": "bonding/LACP",
+          "status": "planned"
+        },
+        {
+          "objective": "TUN/TAP",
+          "status": "planned"
+        },
+        {
+          "objective": "macvlan/ipvlan",
+          "status": "planned"
+        },
+        {
+          "objective": "OVS",
+          "status": "planned"
+        },
+        {
+          "objective": "VXLAN/Geneve/GRE",
+          "status": "planned"
+        },
+        {
+          "objective": "VTEP",
+          "status": "planned"
+        },
+        {
+          "objective": "underlay/overlay",
+          "status": "planned"
+        },
+        {
+          "objective": "encapsulation overhead",
+          "status": "planned"
+        },
+        {
+          "objective": "RSTP",
+          "status": "planned"
+        },
+        {
+          "objective": "bonding modes active-backup and 802.3ad plus other Linux bond algorithms",
+          "status": "planned"
+        },
+        {
+          "objective": "persistent redundant interfaces",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N09",
+      "stage": "N",
+      "track": "core",
+      "title": "VPN and advanced routing",
+      "prerequisites": [
+        "N08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "WireGuard",
+          "status": "planned"
+        },
+        {
+          "objective": "OpenVPN",
+          "status": "planned"
+        },
+        {
+          "objective": "IPsec",
+          "status": "planned"
+        },
+        {
+          "objective": "tunnels vs encryption",
+          "status": "planned"
+        },
+        {
+          "objective": "BGP AS/peering/prefixes",
+          "status": "planned"
+        },
+        {
+          "objective": "OSPF basics",
+          "status": "planned"
+        },
+        {
+          "objective": "ECMP",
+          "status": "planned"
+        },
+        {
+          "objective": "VRRP",
+          "status": "planned"
+        },
+        {
+          "objective": "FRRouting",
+          "status": "planned"
+        },
+        {
+          "objective": "spine-leaf",
+          "status": "planned"
+        },
+        {
+          "objective": "SDN",
+          "status": "planned"
+        },
+        {
+          "objective": "network ACLs",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "N10",
+      "stage": "N",
+      "track": "core",
+      "title": "Network performance and kernel datapath",
+      "prerequisites": [
+        "N07",
+        "N08",
+        "F05"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Socket buffers",
+          "status": "planned"
+        },
+        {
+          "objective": "queue disciplines",
+          "status": "planned"
+        },
+        {
+          "objective": "tc shaping/netem",
+          "status": "planned"
+        },
+        {
+          "objective": "NIC offloads",
+          "status": "planned"
+        },
+        {
+          "objective": "RSS/RPS/XPS/NAPI",
+          "status": "planned"
+        },
+        {
+          "objective": "eBPF maps/verifier",
+          "status": "planned"
+        },
+        {
+          "objective": "XDP",
+          "status": "planned"
+        },
+        {
+          "objective": "tc hooks",
+          "status": "planned"
+        },
+        {
+          "objective": "conntrack pressure",
+          "status": "planned"
+        },
+        {
+          "objective": "throughput vs latency",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W01",
+      "stage": "W",
+      "track": "core",
+      "title": "Browser and application architecture",
+      "prerequisites": [
+        "N06",
+        "F06"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "URLs/URIs",
+          "status": "planned"
+        },
+        {
+          "objective": "origin",
+          "status": "planned"
+        },
+        {
+          "objective": "browser parsing/rendering",
+          "status": "planned"
+        },
+        {
+          "objective": "cache",
+          "status": "planned"
+        },
+        {
+          "objective": "cookies",
+          "status": "planned"
+        },
+        {
+          "objective": "client/server",
+          "status": "planned"
+        },
+        {
+          "objective": "HTML/CSS/JS essentials",
+          "status": "planned"
+        },
+        {
+          "objective": "static/dynamic content",
+          "status": "planned"
+        },
+        {
+          "objective": "frontend/backend",
+          "status": "planned"
+        },
+        {
+          "objective": "SSR/CSR",
+          "status": "planned"
+        },
+        {
+          "objective": "devtools",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W02",
+      "stage": "W",
+      "track": "core",
+      "title": "HTTP semantics and HTTP/1.1",
+      "prerequisites": [
+        "W01",
+        "N04"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Methods",
+          "status": "planned"
+        },
+        {
+          "objective": "safe/idempotent operations",
+          "status": "planned"
+        },
+        {
+          "objective": "status codes",
+          "status": "planned"
+        },
+        {
+          "objective": "headers/body",
+          "status": "planned"
+        },
+        {
+          "objective": "MIME",
+          "status": "planned"
+        },
+        {
+          "objective": "compression",
+          "status": "planned"
+        },
+        {
+          "objective": "Content-Length/chunked framing",
+          "status": "planned"
+        },
+        {
+          "objective": "persistent connections",
+          "status": "planned"
+        },
+        {
+          "objective": "caching/ETag",
+          "status": "planned"
+        },
+        {
+          "objective": "redirects",
+          "status": "planned"
+        },
+        {
+          "objective": "cookies",
+          "status": "planned"
+        },
+        {
+          "objective": "sessions",
+          "status": "planned"
+        },
+        {
+          "objective": "streaming/range requests",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W03",
+      "stage": "W",
+      "track": "core",
+      "title": "Cryptography fundamentals",
+      "prerequisites": [
+        "F01",
+        "F06"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Encoding/Base64 vs hashing vs encryption",
+          "status": "planned"
+        },
+        {
+          "objective": "password KDF/salt",
+          "status": "planned"
+        },
+        {
+          "objective": "HMAC",
+          "status": "planned"
+        },
+        {
+          "objective": "AEAD",
+          "status": "planned"
+        },
+        {
+          "objective": "AES/ChaCha20",
+          "status": "planned"
+        },
+        {
+          "objective": "RSA/ECC",
+          "status": "planned"
+        },
+        {
+          "objective": "DH/ECDHE",
+          "status": "planned"
+        },
+        {
+          "objective": "signatures",
+          "status": "planned"
+        },
+        {
+          "objective": "CSPRNG",
+          "status": "planned"
+        },
+        {
+          "objective": "HKDF",
+          "status": "planned"
+        },
+        {
+          "objective": "forward secrecy",
+          "status": "planned"
+        },
+        {
+          "objective": "key rotation",
+          "status": "planned"
+        },
+        {
+          "objective": "GnuPG",
+          "status": "planned"
+        },
+        {
+          "objective": "post-quantum awareness",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W04",
+      "stage": "W",
+      "track": "core",
+      "title": "PKI and certificate lifecycle",
+      "prerequisites": [
+        "W03",
+        "N06"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "X.509 fields/extensions",
+          "status": "planned"
+        },
+        {
+          "objective": "SAN",
+          "status": "planned"
+        },
+        {
+          "objective": "CA hierarchy",
+          "status": "planned"
+        },
+        {
+          "objective": "root/intermediate trust",
+          "status": "planned"
+        },
+        {
+          "objective": "PEM/DER/PKCS",
+          "status": "planned"
+        },
+        {
+          "objective": "CSR",
+          "status": "planned"
+        },
+        {
+          "objective": "certificate chains",
+          "status": "planned"
+        },
+        {
+          "objective": "revocation CRL/OCSP",
+          "status": "planned"
+        },
+        {
+          "objective": "certificate transparency",
+          "status": "planned"
+        },
+        {
+          "objective": "ACME/certbot",
+          "status": "planned"
+        },
+        {
+          "objective": "CFSSL awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "trust stores",
+          "status": "planned"
+        },
+        {
+          "objective": "SSH CA comparison",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W05",
+      "stage": "W",
+      "track": "core",
+      "title": "TLS, HTTPS and mutual TLS",
+      "prerequisites": [
+        "W02",
+        "W04",
+        "N04"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "SSL obsolete",
+          "status": "planned"
+        },
+        {
+          "objective": "TLS 1.2/1.3",
+          "status": "planned"
+        },
+        {
+          "objective": "full handshake",
+          "status": "planned"
+        },
+        {
+          "objective": "records",
+          "status": "planned"
+        },
+        {
+          "objective": "certificate verification",
+          "status": "planned"
+        },
+        {
+          "objective": "ephemeral key exchange",
+          "status": "planned"
+        },
+        {
+          "objective": "cipher suites",
+          "status": "planned"
+        },
+        {
+          "objective": "SNI",
+          "status": "planned"
+        },
+        {
+          "objective": "ALPN",
+          "status": "planned"
+        },
+        {
+          "objective": "resumption",
+          "status": "planned"
+        },
+        {
+          "objective": "0-RTT replay",
+          "status": "planned"
+        },
+        {
+          "objective": "mTLS",
+          "status": "planned"
+        },
+        {
+          "objective": "HSTS",
+          "status": "planned"
+        },
+        {
+          "objective": "termination/passthrough/re-encryption",
+          "status": "planned"
+        },
+        {
+          "objective": "OCSP stapling",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W06",
+      "stage": "W",
+      "track": "core",
+      "title": "HTTP/2, HTTP/3 and performance",
+      "prerequisites": [
+        "W05",
+        "N05"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Binary frames",
+          "status": "planned"
+        },
+        {
+          "objective": "streams",
+          "status": "planned"
+        },
+        {
+          "objective": "HPACK/QPACK",
+          "status": "planned"
+        },
+        {
+          "objective": "multiplexing",
+          "status": "planned"
+        },
+        {
+          "objective": "flow control",
+          "status": "planned"
+        },
+        {
+          "objective": "TCP HOL",
+          "status": "planned"
+        },
+        {
+          "objective": "QUIC stream isolation",
+          "status": "planned"
+        },
+        {
+          "objective": "ALPN",
+          "status": "planned"
+        },
+        {
+          "objective": "connection coalescing",
+          "status": "planned"
+        },
+        {
+          "objective": "compression",
+          "status": "planned"
+        },
+        {
+          "objective": "browser waterfalls",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W07",
+      "stage": "W",
+      "track": "core",
+      "title": "Authentication, authorization and identity",
+      "prerequisites": [
+        "W03",
+        "W05"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Basic auth",
+          "status": "planned"
+        },
+        {
+          "objective": "API keys",
+          "status": "planned"
+        },
+        {
+          "objective": "cookies/sessions",
+          "status": "planned"
+        },
+        {
+          "objective": "bearer vs proof-of-possession",
+          "status": "planned"
+        },
+        {
+          "objective": "opaque tokens/introspection",
+          "status": "planned"
+        },
+        {
+          "objective": "JWT/JWS/JWE",
+          "status": "planned"
+        },
+        {
+          "objective": "iss/aud/exp validation",
+          "status": "planned"
+        },
+        {
+          "objective": "JWKS",
+          "status": "planned"
+        },
+        {
+          "objective": "OAuth authorization code/PKCE/client credentials",
+          "status": "planned"
+        },
+        {
+          "objective": "OIDC ID vs access token",
+          "status": "planned"
+        },
+        {
+          "objective": "SAML",
+          "status": "planned"
+        },
+        {
+          "objective": "RBAC/ABAC",
+          "status": "planned"
+        },
+        {
+          "objective": "SSO",
+          "status": "planned"
+        },
+        {
+          "objective": "MFA",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W08",
+      "stage": "W",
+      "track": "core",
+      "title": "APIs and service communication",
+      "prerequisites": [
+        "W02",
+        "W07",
+        "F06"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "REST",
+          "status": "planned"
+        },
+        {
+          "objective": "JSON/XML",
+          "status": "planned"
+        },
+        {
+          "objective": "OpenAPI",
+          "status": "planned"
+        },
+        {
+          "objective": "API versioning",
+          "status": "planned"
+        },
+        {
+          "objective": "pagination",
+          "status": "planned"
+        },
+        {
+          "objective": "idempotency keys",
+          "status": "planned"
+        },
+        {
+          "objective": "RPC/gRPC/Protobuf",
+          "status": "planned"
+        },
+        {
+          "objective": "WebSockets/SSE",
+          "status": "planned"
+        },
+        {
+          "objective": "long polling",
+          "status": "planned"
+        },
+        {
+          "objective": "webhooks",
+          "status": "planned"
+        },
+        {
+          "objective": "GraphQL awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "rate limits",
+          "status": "planned"
+        },
+        {
+          "objective": "Unix domain sockets",
+          "status": "planned"
+        },
+        {
+          "objective": "async I/O and connection pools",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W09",
+      "stage": "W",
+      "track": "core",
+      "title": "Reverse proxies and load balancing",
+      "prerequisites": [
+        "W05",
+        "W06",
+        "W08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Forward/reverse proxy",
+          "status": "planned"
+        },
+        {
+          "objective": "L4/L7",
+          "status": "planned"
+        },
+        {
+          "objective": "NGINX/HAProxy/Envoy",
+          "status": "planned"
+        },
+        {
+          "objective": "upstream health",
+          "status": "planned"
+        },
+        {
+          "objective": "RR/least connections/hash",
+          "status": "planned"
+        },
+        {
+          "objective": "sticky sessions",
+          "status": "planned"
+        },
+        {
+          "objective": "path/host routing",
+          "status": "planned"
+        },
+        {
+          "objective": "buffering",
+          "status": "planned"
+        },
+        {
+          "objective": "retries",
+          "status": "planned"
+        },
+        {
+          "objective": "timeouts",
+          "status": "planned"
+        },
+        {
+          "objective": "PROXY protocol",
+          "status": "planned"
+        },
+        {
+          "objective": "trusted Forwarded headers",
+          "status": "planned"
+        },
+        {
+          "objective": "CDN/WAF",
+          "status": "planned"
+        },
+        {
+          "objective": "API gateway/service mesh distinctions",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "W10",
+      "stage": "W",
+      "track": "core",
+      "title": "Defensive web security and request capstone",
+      "prerequisites": [
+        "W07",
+        "W09"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Same-origin/CORS",
+          "status": "planned"
+        },
+        {
+          "objective": "CSRF",
+          "status": "planned"
+        },
+        {
+          "objective": "XSS",
+          "status": "planned"
+        },
+        {
+          "objective": "SQL injection",
+          "status": "planned"
+        },
+        {
+          "objective": "SSRF",
+          "status": "planned"
+        },
+        {
+          "objective": "session fixation",
+          "status": "planned"
+        },
+        {
+          "objective": "cookie flags",
+          "status": "planned"
+        },
+        {
+          "objective": "CSP",
+          "status": "planned"
+        },
+        {
+          "objective": "request smuggling awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "rate limiting",
+          "status": "planned"
+        },
+        {
+          "objective": "DDoS concepts",
+          "status": "planned"
+        },
+        {
+          "objective": "OWASP",
+          "status": "planned"
+        },
+        {
+          "objective": "zero trust",
+          "status": "planned"
+        },
+        {
+          "objective": "secret management",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A01",
+      "stage": "A",
+      "track": "core",
+      "title": "Linux network services",
+      "prerequisites": [
+        "N06",
+        "W09",
+        "L13"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "BIND primary/secondary",
+          "status": "planned"
+        },
+        {
+          "objective": "forwarders",
+          "status": "planned"
+        },
+        {
+          "objective": "DNSSEC preview",
+          "status": "planned"
+        },
+        {
+          "objective": "DHCP server/relay",
+          "status": "planned"
+        },
+        {
+          "objective": "Apache vhosts/mod_ssl/auth",
+          "status": "planned"
+        },
+        {
+          "objective": "NGINX",
+          "status": "planned"
+        },
+        {
+          "objective": "Squid",
+          "status": "planned"
+        },
+        {
+          "objective": "FTP active/passive vs SFTP",
+          "status": "planned"
+        },
+        {
+          "objective": "vsftpd/Pure-FTPd",
+          "status": "planned"
+        },
+        {
+          "objective": "NFS exports v3/v4",
+          "status": "planned"
+        },
+        {
+          "objective": "rpcbind",
+          "status": "planned"
+        },
+        {
+          "objective": "automount",
+          "status": "planned"
+        },
+        {
+          "objective": "BIND chroot awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "TSIG",
+          "status": "planned"
+        },
+        {
+          "objective": "DHCP reservations",
+          "status": "planned"
+        },
+        {
+          "objective": "NIS awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "PAM-based FTP restrictions",
+          "status": "planned"
+        },
+        {
+          "objective": "OpenSSH client/server configuration and forwarding",
+          "status": "planned"
+        },
+        {
+          "objective": "TCP wrapper legacy",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A02",
+      "stage": "A",
+      "track": "certification-depth",
+      "title": "Mail infrastructure and interoperability",
+      "prerequisites": [
+        "A01",
+        "L12"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "SMTP envelope vs headers",
+          "status": "planned"
+        },
+        {
+          "objective": "MTA/MDA/MUA",
+          "status": "planned"
+        },
+        {
+          "objective": "Postfix",
+          "status": "planned"
+        },
+        {
+          "objective": "Exim/Sendmail awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "aliases",
+          "status": "planned"
+        },
+        {
+          "objective": "relaying",
+          "status": "planned"
+        },
+        {
+          "objective": "queues",
+          "status": "planned"
+        },
+        {
+          "objective": "Dovecot IMAP/POP3",
+          "status": "planned"
+        },
+        {
+          "objective": "filtering Sieve/procmail",
+          "status": "planned"
+        },
+        {
+          "objective": "STARTTLS",
+          "status": "planned"
+        },
+        {
+          "objective": "SPF/DKIM/DMARC basics",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A03",
+      "stage": "A",
+      "track": "core",
+      "title": "Linux identity and PAM",
+      "prerequisites": [
+        "L06",
+        "W07",
+        "A01"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "PAM stacks and control flags",
+          "status": "planned"
+        },
+        {
+          "objective": "NSS",
+          "status": "planned"
+        },
+        {
+          "objective": "password policies",
+          "status": "planned"
+        },
+        {
+          "objective": "SSSD",
+          "status": "planned"
+        },
+        {
+          "objective": "LDAP directory tree/schema/LDIF",
+          "status": "planned"
+        },
+        {
+          "objective": "OpenLDAP slapd",
+          "status": "planned"
+        },
+        {
+          "objective": "ACLs",
+          "status": "planned"
+        },
+        {
+          "objective": "replication/TLS",
+          "status": "planned"
+        },
+        {
+          "objective": "Kerberos realms/TGT/service tickets/keytabs",
+          "status": "planned"
+        },
+        {
+          "objective": "FreeIPA",
+          "status": "planned"
+        },
+        {
+          "objective": "central identity",
+          "status": "planned"
+        },
+        {
+          "objective": "pam_faillock",
+          "status": "planned"
+        },
+        {
+          "objective": "pam_mkhomedir",
+          "status": "planned"
+        },
+        {
+          "objective": "SSSD cache and overrides",
+          "status": "planned"
+        },
+        {
+          "objective": "FreeIPA replica topology",
+          "status": "planned"
+        },
+        {
+          "objective": "backup and trust integration",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A04",
+      "stage": "A",
+      "track": "certification-depth",
+      "title": "Samba architecture and shares",
+      "prerequisites": [
+        "A01",
+        "A03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "SMB versions",
+          "status": "planned"
+        },
+        {
+          "objective": "smbd/nmbd/winbindd/samba roles",
+          "status": "planned"
+        },
+        {
+          "objective": "SMB/CIFS/NetBIOS/MS-RPC ports",
+          "status": "planned"
+        },
+        {
+          "objective": "smb.conf",
+          "status": "planned"
+        },
+        {
+          "objective": "registry-based configuration",
+          "status": "planned"
+        },
+        {
+          "objective": "variables",
+          "status": "planned"
+        },
+        {
+          "objective": "security modes",
+          "status": "planned"
+        },
+        {
+          "objective": "VFS",
+          "status": "planned"
+        },
+        {
+          "objective": "shares/printing",
+          "status": "planned"
+        },
+        {
+          "objective": "ACLs",
+          "status": "planned"
+        },
+        {
+          "objective": "smbclient",
+          "status": "planned"
+        },
+        {
+          "objective": "CIFS mounts",
+          "status": "planned"
+        },
+        {
+          "objective": "CTDB awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "Windows share quotas",
+          "status": "planned"
+        },
+        {
+          "objective": "CIFS credentials",
+          "status": "planned"
+        },
+        {
+          "objective": "pam_mount",
+          "status": "planned"
+        },
+        {
+          "objective": "remote ACLs",
+          "status": "planned"
+        },
+        {
+          "objective": "print drivers and spoolss",
+          "status": "planned"
+        },
+        {
+          "objective": "smbget/smbtar",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A05",
+      "stage": "A",
+      "track": "certification-depth",
+      "title": "Samba Active Directory and clients",
+      "prerequisites": [
+        "A04",
+        "A03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "AD forest/domain/sites/trusts",
+          "status": "planned"
+        },
+        {
+          "objective": "DNS/Kerberos/LDAP/NTP",
+          "status": "planned"
+        },
+        {
+          "objective": "domain provisioning",
+          "status": "planned"
+        },
+        {
+          "objective": "DC add/demote",
+          "status": "planned"
+        },
+        {
+          "objective": "replication",
+          "status": "planned"
+        },
+        {
+          "objective": "FSMO",
+          "status": "planned"
+        },
+        {
+          "objective": "global catalog",
+          "status": "planned"
+        },
+        {
+          "objective": "functional levels",
+          "status": "planned"
+        },
+        {
+          "objective": "SYSVOL",
+          "status": "planned"
+        },
+        {
+          "objective": "GPO",
+          "status": "planned"
+        },
+        {
+          "objective": "RSAT",
+          "status": "planned"
+        },
+        {
+          "objective": "Winbind/idmap",
+          "status": "planned"
+        },
+        {
+          "objective": "domain member",
+          "status": "planned"
+        },
+        {
+          "objective": "Linux/Windows clients",
+          "status": "planned"
+        },
+        {
+          "objective": "roaming profiles",
+          "status": "planned"
+        },
+        {
+          "objective": "NT4 legacy",
+          "status": "planned"
+        },
+        {
+          "objective": "Windows logon scripts",
+          "status": "planned"
+        },
+        {
+          "objective": "profile folder redirection",
+          "status": "planned"
+        },
+        {
+          "objective": "remote desktop",
+          "status": "planned"
+        },
+        {
+          "objective": "group policies",
+          "status": "planned"
+        },
+        {
+          "objective": "AD authentication audit",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A06",
+      "stage": "A",
+      "track": "certification-depth",
+      "title": "Samba maintenance, recovery and advanced integration",
+      "prerequisites": [
+        "A05",
+        "L09"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "TDB/LDB databases",
+          "status": "planned"
+        },
+        {
+          "objective": "smbcontrol",
+          "status": "planned"
+        },
+        {
+          "objective": "pdbedit",
+          "status": "planned"
+        },
+        {
+          "objective": "tdbbackup/tdbtool",
+          "status": "planned"
+        },
+        {
+          "objective": "ldbsearch/LDIF",
+          "status": "planned"
+        },
+        {
+          "objective": "samba-tool dbcheck",
+          "status": "planned"
+        },
+        {
+          "objective": "domain backup/restore",
+          "status": "planned"
+        },
+        {
+          "objective": "renamed clone",
+          "status": "planned"
+        },
+        {
+          "objective": "VM generation ID",
+          "status": "planned"
+        },
+        {
+          "objective": "LDAP recycle bin",
+          "status": "planned"
+        },
+        {
+          "objective": "rpcclient",
+          "status": "planned"
+        },
+        {
+          "objective": "CTDB overview",
+          "status": "planned"
+        },
+        {
+          "objective": "NFS Kerberos",
+          "status": "planned"
+        },
+        {
+          "objective": "AD integration",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A07",
+      "stage": "A",
+      "track": "core",
+      "title": "Host hardening and privilege boundaries",
+      "prerequisites": [
+        "A03",
+        "W04",
+        "L10"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "DAC/MAC/RBAC",
+          "status": "planned"
+        },
+        {
+          "objective": "real/effective UID",
+          "status": "planned"
+        },
+        {
+          "objective": "capabilities",
+          "status": "planned"
+        },
+        {
+          "objective": "ASLR/NX",
+          "status": "planned"
+        },
+        {
+          "objective": "Spectre/Meltdown mitigations",
+          "status": "planned"
+        },
+        {
+          "objective": "bootloader security",
+          "status": "planned"
+        },
+        {
+          "objective": "USBGuard",
+          "status": "planned"
+        },
+        {
+          "objective": "polkit",
+          "status": "planned"
+        },
+        {
+          "objective": "chroot",
+          "status": "planned"
+        },
+        {
+          "objective": "systemd sandboxing",
+          "status": "planned"
+        },
+        {
+          "objective": "SSH host/user CA",
+          "status": "planned"
+        },
+        {
+          "objective": "hardening",
+          "status": "planned"
+        },
+        {
+          "objective": "sysctl",
+          "status": "planned"
+        },
+        {
+          "objective": "CIS/OpenSCAP",
+          "status": "planned"
+        },
+        {
+          "objective": "patching",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A08",
+      "stage": "A",
+      "track": "core",
+      "title": "Mandatory access control and syscall filters",
+      "prerequisites": [
+        "A07",
+        "F07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "LSM",
+          "status": "planned"
+        },
+        {
+          "objective": "SELinux types/contexts/booleans/policy modes",
+          "status": "planned"
+        },
+        {
+          "objective": "AppArmor profiles",
+          "status": "planned"
+        },
+        {
+          "objective": "seccomp allow/deny and audit",
+          "status": "planned"
+        },
+        {
+          "objective": "policy lifecycle",
+          "status": "planned"
+        },
+        {
+          "objective": "file labeling",
+          "status": "planned"
+        },
+        {
+          "objective": "process transitions",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A09",
+      "stage": "A",
+      "track": "core",
+      "title": "Advanced cryptography and network security",
+      "prerequisites": [
+        "W04",
+        "W05",
+        "N07",
+        "A07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "DNSSEC KSK/ZSK",
+          "status": "planned"
+        },
+        {
+          "objective": "DS/DNSKEY/RRSIG/NSEC/NSEC3",
+          "status": "planned"
+        },
+        {
+          "objective": "key rollover",
+          "status": "planned"
+        },
+        {
+          "objective": "DANE/TLSA",
+          "status": "planned"
+        },
+        {
+          "objective": "TSIG",
+          "status": "planned"
+        },
+        {
+          "objective": "CAA",
+          "status": "planned"
+        },
+        {
+          "objective": "DoH/DoT",
+          "status": "planned"
+        },
+        {
+          "objective": "GnuPG",
+          "status": "planned"
+        },
+        {
+          "objective": "LUKS1/2",
+          "status": "planned"
+        },
+        {
+          "objective": "eCryptfs legacy",
+          "status": "planned"
+        },
+        {
+          "objective": "Clevis/Tang/TPM",
+          "status": "planned"
+        },
+        {
+          "objective": "SSH certs",
+          "status": "planned"
+        },
+        {
+          "objective": "VPN IPsec/OpenVPN/WireGuard",
+          "status": "planned"
+        },
+        {
+          "objective": "RADIUS",
+          "status": "planned"
+        },
+        {
+          "objective": "wireless WPA/802.1X",
+          "status": "planned"
+        },
+        {
+          "objective": "rogue DHCP/RA defenses",
+          "status": "planned"
+        },
+        {
+          "objective": "strongSwan",
+          "status": "planned"
+        },
+        {
+          "objective": "IKEv2",
+          "status": "planned"
+        },
+        {
+          "objective": "L2TP awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "DMZ architecture",
+          "status": "planned"
+        },
+        {
+          "objective": "ebtables and conntrackd awareness",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A10",
+      "stage": "A",
+      "track": "core",
+      "title": "Audit, detection and incident response",
+      "prerequisites": [
+        "A07",
+        "A08",
+        "A09"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "auditd rules/logs",
+          "status": "planned"
+        },
+        {
+          "objective": "ausearch/aureport",
+          "status": "planned"
+        },
+        {
+          "objective": "AIDE",
+          "status": "planned"
+        },
+        {
+          "objective": "package integrity",
+          "status": "planned"
+        },
+        {
+          "objective": "rootkit awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "Snort/Suricata",
+          "status": "planned"
+        },
+        {
+          "objective": "authorized Nmap/OpenVAS scans",
+          "status": "planned"
+        },
+        {
+          "objective": "log correlation",
+          "status": "planned"
+        },
+        {
+          "objective": "threat modeling",
+          "status": "planned"
+        },
+        {
+          "objective": "forensics",
+          "status": "planned"
+        },
+        {
+          "objective": "containment",
+          "status": "planned"
+        },
+        {
+          "objective": "credential rotation",
+          "status": "planned"
+        },
+        {
+          "objective": "ntop",
+          "status": "planned"
+        },
+        {
+          "objective": "Snort rule updates",
+          "status": "planned"
+        },
+        {
+          "objective": "OpenVAS feed management and NASL awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "defensive vulnerability categories",
+          "status": "planned"
+        },
+        {
+          "objective": "ethical testing phases",
+          "status": "planned"
+        },
+        {
+          "objective": "authorized NSE scanning",
+          "status": "planned"
+        },
+        {
+          "objective": "Metasploit architecture awareness and honeypots",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A11",
+      "stage": "A",
+      "track": "core",
+      "title": "CPU and memory performance engineering",
+      "prerequisites": [
+        "F08",
+        "F09",
+        "L10"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Linux scheduling CFS/EEVDF version differences",
+          "status": "planned"
+        },
+        {
+          "objective": "affinity",
+          "status": "planned"
+        },
+        {
+          "objective": "NUMA",
+          "status": "planned"
+        },
+        {
+          "objective": "load average",
+          "status": "planned"
+        },
+        {
+          "objective": "iowait",
+          "status": "planned"
+        },
+        {
+          "objective": "run queues",
+          "status": "planned"
+        },
+        {
+          "objective": "RSS/PSS/VSZ",
+          "status": "planned"
+        },
+        {
+          "objective": "page cache",
+          "status": "planned"
+        },
+        {
+          "objective": "slab",
+          "status": "planned"
+        },
+        {
+          "objective": "huge pages",
+          "status": "planned"
+        },
+        {
+          "objective": "reclaim",
+          "status": "planned"
+        },
+        {
+          "objective": "swap",
+          "status": "planned"
+        },
+        {
+          "objective": "overcommit",
+          "status": "planned"
+        },
+        {
+          "objective": "OOM",
+          "status": "planned"
+        },
+        {
+          "objective": "PSI",
+          "status": "planned"
+        },
+        {
+          "objective": "vmstat/sar/pidstat/perf",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A12",
+      "stage": "A",
+      "track": "core",
+      "title": "Storage and network performance",
+      "prerequisites": [
+        "L09",
+        "N10",
+        "A11"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "I/O queues",
+          "status": "planned"
+        },
+        {
+          "objective": "latency percentiles",
+          "status": "planned"
+        },
+        {
+          "objective": "iostat",
+          "status": "planned"
+        },
+        {
+          "objective": "iotop",
+          "status": "planned"
+        },
+        {
+          "objective": "fio",
+          "status": "planned"
+        },
+        {
+          "objective": "block trace",
+          "status": "planned"
+        },
+        {
+          "objective": "TCP metrics",
+          "status": "planned"
+        },
+        {
+          "objective": "socket limits",
+          "status": "planned"
+        },
+        {
+          "objective": "capacity planning",
+          "status": "planned"
+        },
+        {
+          "objective": "USE/RED",
+          "status": "planned"
+        },
+        {
+          "objective": "workload baselines",
+          "status": "planned"
+        },
+        {
+          "objective": "saturation",
+          "status": "planned"
+        },
+        {
+          "objective": "Little's law basics",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A13",
+      "stage": "A",
+      "track": "core",
+      "title": "Tracing, profiling and observability",
+      "prerequisites": [
+        "A11",
+        "A12"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "strace",
+          "status": "planned"
+        },
+        {
+          "objective": "lsof",
+          "status": "planned"
+        },
+        {
+          "objective": "perf",
+          "status": "planned"
+        },
+        {
+          "objective": "ftrace",
+          "status": "planned"
+        },
+        {
+          "objective": "kprobes/uprobes/tracepoints",
+          "status": "planned"
+        },
+        {
+          "objective": "BCC/bpftrace",
+          "status": "planned"
+        },
+        {
+          "objective": "eBPF maps/verifier",
+          "status": "planned"
+        },
+        {
+          "objective": "flame graphs",
+          "status": "planned"
+        },
+        {
+          "objective": "GDB",
+          "status": "planned"
+        },
+        {
+          "objective": "core dumps",
+          "status": "planned"
+        },
+        {
+          "objective": "kdump",
+          "status": "planned"
+        },
+        {
+          "objective": "Node Exporter",
+          "status": "planned"
+        },
+        {
+          "objective": "metrics/logs/traces",
+          "status": "planned"
+        },
+        {
+          "objective": "alert baselines",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A14",
+      "stage": "A",
+      "track": "core",
+      "title": "Virtualization and hypervisors",
+      "prerequisites": [
+        "F02",
+        "F03",
+        "L10",
+        "N08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Type 1/2",
+          "status": "planned"
+        },
+        {
+          "objective": "HVM/PV",
+          "status": "planned"
+        },
+        {
+          "objective": "VT-x/AMD-V",
+          "status": "planned"
+        },
+        {
+          "objective": "nested paging",
+          "status": "planned"
+        },
+        {
+          "objective": "vCPU",
+          "status": "planned"
+        },
+        {
+          "objective": "VirtIO",
+          "status": "planned"
+        },
+        {
+          "objective": "KVM/QEMU",
+          "status": "planned"
+        },
+        {
+          "objective": "Xen Dom0/DomU/xl",
+          "status": "planned"
+        },
+        {
+          "objective": "XAPI/XenStore awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "libvirt",
+          "status": "planned"
+        },
+        {
+          "objective": "Proxmox/oVirt/VirtualBox",
+          "status": "planned"
+        },
+        {
+          "objective": "P2V/V2V",
+          "status": "planned"
+        },
+        {
+          "objective": "live migration",
+          "status": "planned"
+        },
+        {
+          "objective": "IOMMU",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A15",
+      "stage": "A",
+      "track": "core",
+      "title": "VM image and cloud provisioning",
+      "prerequisites": [
+        "A14",
+        "L13"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "raw/qcow2/VMDK",
+          "status": "planned"
+        },
+        {
+          "objective": "backing files",
+          "status": "planned"
+        },
+        {
+          "objective": "qemu-img",
+          "status": "planned"
+        },
+        {
+          "objective": "libguestfs/guestfish",
+          "status": "planned"
+        },
+        {
+          "objective": "virt-resize/sysprep/p2v/v2v awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "OVF",
+          "status": "planned"
+        },
+        {
+          "objective": "cloud-init",
+          "status": "planned"
+        },
+        {
+          "objective": "Packer",
+          "status": "planned"
+        },
+        {
+          "objective": "Vagrant",
+          "status": "planned"
+        },
+        {
+          "objective": "Terraform/OpenTofu",
+          "status": "planned"
+        },
+        {
+          "objective": "cloud service models",
+          "status": "planned"
+        },
+        {
+          "objective": "OpenStack awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "Packer builders and templates",
+          "status": "planned"
+        },
+        {
+          "objective": "Vagrant boxes and Vagrantfile",
+          "status": "planned"
+        },
+        {
+          "objective": "synced folders and provisioners",
+          "status": "planned"
+        },
+        {
+          "objective": "cloud-init config drive",
+          "status": "planned"
+        },
+        {
+          "objective": "cloud storage resize",
+          "status": "planned"
+        },
+        {
+          "objective": "CloudStack/Eucalyptus/OpenNebula awareness",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A16",
+      "stage": "A",
+      "track": "core",
+      "title": "Linux isolation and resource control",
+      "prerequisites": [
+        "A07",
+        "A08",
+        "A11",
+        "N08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "PID/mount/net/user/UTS/IPC/cgroup/time namespaces",
+          "status": "planned"
+        },
+        {
+          "objective": "unshare/nsenter/lsns",
+          "status": "planned"
+        },
+        {
+          "objective": "chroot/pivot_root",
+          "status": "planned"
+        },
+        {
+          "objective": "mount propagation",
+          "status": "planned"
+        },
+        {
+          "objective": "cgroups v1/v2",
+          "status": "planned"
+        },
+        {
+          "objective": "CPU weight/quota",
+          "status": "planned"
+        },
+        {
+          "objective": "memory.high/max/events",
+          "status": "planned"
+        },
+        {
+          "objective": "pids and io controllers",
+          "status": "planned"
+        },
+        {
+          "objective": "delegation",
+          "status": "planned"
+        },
+        {
+          "objective": "rootless UID mapping",
+          "status": "planned"
+        },
+        {
+          "objective": "OverlayFS copy-up/whiteouts",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A17",
+      "stage": "A",
+      "track": "core",
+      "title": "Distributed systems for Linux clustering",
+      "prerequisites": [
+        "N09",
+        "W08",
+        "L09"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Partial failure",
+          "status": "planned"
+        },
+        {
+          "objective": "synchronous/asynchronous RPC",
+          "status": "planned"
+        },
+        {
+          "objective": "message queues",
+          "status": "planned"
+        },
+        {
+          "objective": "transactions/ACID",
+          "status": "planned"
+        },
+        {
+          "objective": "replication",
+          "status": "planned"
+        },
+        {
+          "objective": "leader/follower",
+          "status": "planned"
+        },
+        {
+          "objective": "quorum",
+          "status": "planned"
+        },
+        {
+          "objective": "consensus/Raft",
+          "status": "planned"
+        },
+        {
+          "objective": "CAP nuance",
+          "status": "planned"
+        },
+        {
+          "objective": "consistency",
+          "status": "planned"
+        },
+        {
+          "objective": "partitions",
+          "status": "planned"
+        },
+        {
+          "objective": "fencing",
+          "status": "planned"
+        },
+        {
+          "objective": "leases",
+          "status": "planned"
+        },
+        {
+          "objective": "retries/backoff/jitter",
+          "status": "planned"
+        },
+        {
+          "objective": "circuit breakers",
+          "status": "planned"
+        },
+        {
+          "objective": "backpressure",
+          "status": "planned"
+        },
+        {
+          "objective": "SLI/SLO/SLA/RPO/RTO",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A18",
+      "stage": "A",
+      "track": "core",
+      "title": "High availability and load-balanced clusters",
+      "prerequisites": [
+        "A17",
+        "W09",
+        "N09"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Active/active/passive",
+          "status": "planned"
+        },
+        {
+          "objective": "shared-nothing/shared-disk",
+          "status": "planned"
+        },
+        {
+          "objective": "LVS/IPVS NAT/direct routing/tunnel",
+          "status": "planned"
+        },
+        {
+          "objective": "keepalived/VRRP",
+          "status": "planned"
+        },
+        {
+          "objective": "ldirectord",
+          "status": "planned"
+        },
+        {
+          "objective": "HAProxy",
+          "status": "planned"
+        },
+        {
+          "objective": "MTBF/MTTR",
+          "status": "planned"
+        },
+        {
+          "objective": "session state",
+          "status": "planned"
+        },
+        {
+          "objective": "Pacemaker/Corosync",
+          "status": "planned"
+        },
+        {
+          "objective": "resource agents",
+          "status": "planned"
+        },
+        {
+          "objective": "constraints",
+          "status": "planned"
+        },
+        {
+          "objective": "groups/clones",
+          "status": "planned"
+        },
+        {
+          "objective": "pcs/crmsh",
+          "status": "planned"
+        },
+        {
+          "objective": "quorum",
+          "status": "planned"
+        },
+        {
+          "objective": "STONITH/SBD",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A19",
+      "stage": "A",
+      "track": "core",
+      "title": "Advanced and clustered storage",
+      "prerequisites": [
+        "A17",
+        "L09",
+        "A18"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "SAN/Fibre Channel",
+          "status": "planned"
+        },
+        {
+          "objective": "iSCSI initiator/target",
+          "status": "planned"
+        },
+        {
+          "objective": "multipath",
+          "status": "planned"
+        },
+        {
+          "objective": "DLM",
+          "status": "planned"
+        },
+        {
+          "objective": "clustered LVM",
+          "status": "planned"
+        },
+        {
+          "objective": "GFS2/OCFS2",
+          "status": "planned"
+        },
+        {
+          "objective": "DRBD protocols A/B/C",
+          "status": "planned"
+        },
+        {
+          "objective": "quorum and split brain",
+          "status": "planned"
+        },
+        {
+          "objective": "LINSTOR",
+          "status": "planned"
+        },
+        {
+          "objective": "RAID recovery",
+          "status": "planned"
+        },
+        {
+          "objective": "shared vs replicated storage",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A20",
+      "stage": "A",
+      "track": "core",
+      "title": "Distributed storage and operational resilience",
+      "prerequisites": [
+        "A19",
+        "A13"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "GlusterFS bricks/volumes/replication/heal",
+          "status": "planned"
+        },
+        {
+          "objective": "Ceph RADOS",
+          "status": "planned"
+        },
+        {
+          "objective": "MON/MGR/OSD/MDS",
+          "status": "planned"
+        },
+        {
+          "objective": "PGs",
+          "status": "planned"
+        },
+        {
+          "objective": "CRUSH",
+          "status": "planned"
+        },
+        {
+          "objective": "BlueStore",
+          "status": "planned"
+        },
+        {
+          "objective": "RBD/CephFS/RGW",
+          "status": "planned"
+        },
+        {
+          "objective": "replication/erasure coding",
+          "status": "planned"
+        },
+        {
+          "objective": "recovery/rebalancing",
+          "status": "planned"
+        },
+        {
+          "objective": "cluster capacity",
+          "status": "planned"
+        },
+        {
+          "objective": "failure domains",
+          "status": "planned"
+        },
+        {
+          "objective": "UPS/Monit",
+          "status": "planned"
+        },
+        {
+          "objective": "disaster recovery",
+          "status": "planned"
+        },
+        {
+          "objective": "legacy Ceph FileStore and ceph-deploy awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "supported cephadm workflow",
+          "status": "planned"
+        },
+        {
+          "objective": "Ceph updates and CRUSH changes",
+          "status": "planned"
+        },
+        {
+          "objective": "SMART daemon",
+          "status": "planned"
+        },
+        {
+          "objective": "apcupsd",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "A21",
+      "stage": "A",
+      "track": "capstone",
+      "title": "Linux graduation project",
+      "prerequisites": [
+        "A01",
+        "A02",
+        "A06",
+        "A10",
+        "A13",
+        "A15",
+        "A16",
+        "A18",
+        "A20"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Native service lifecycle",
+          "status": "planned"
+        },
+        {
+          "objective": "networking",
+          "status": "planned"
+        },
+        {
+          "objective": "DNS",
+          "status": "planned"
+        },
+        {
+          "objective": "PKI",
+          "status": "planned"
+        },
+        {
+          "objective": "auth",
+          "status": "planned"
+        },
+        {
+          "objective": "storage",
+          "status": "planned"
+        },
+        {
+          "objective": "backup",
+          "status": "planned"
+        },
+        {
+          "objective": "metrics",
+          "status": "planned"
+        },
+        {
+          "objective": "IaC",
+          "status": "planned"
+        },
+        {
+          "objective": "incident response",
+          "status": "planned"
+        },
+        {
+          "objective": "service availability",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D01",
+      "stage": "D",
+      "track": "core",
+      "title": "Docker architecture and first container",
+      "prerequisites": [
+        "A21"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Client/REST API",
+          "status": "planned"
+        },
+        {
+          "objective": "dockerd",
+          "status": "planned"
+        },
+        {
+          "objective": "Unix socket",
+          "status": "planned"
+        },
+        {
+          "objective": "containerd",
+          "status": "planned"
+        },
+        {
+          "objective": "shim",
+          "status": "planned"
+        },
+        {
+          "objective": "OCI runtime",
+          "status": "planned"
+        },
+        {
+          "objective": "image vs container",
+          "status": "planned"
+        },
+        {
+          "objective": "host kernel",
+          "status": "planned"
+        },
+        {
+          "objective": "Engine installation/systemd",
+          "status": "planned"
+        },
+        {
+          "objective": "Desktop vs Engine",
+          "status": "planned"
+        },
+        {
+          "objective": "Docker contexts",
+          "status": "planned"
+        },
+        {
+          "objective": "daemon.json",
+          "status": "planned"
+        },
+        {
+          "objective": "Engine data root",
+          "status": "planned"
+        },
+        {
+          "objective": "daemon logging and socket configuration",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D02",
+      "stage": "D",
+      "track": "core",
+      "title": "OCI images and Dockerfiles",
+      "prerequisites": [
+        "D01",
+        "L05",
+        "F07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Image manifests/indexes/config/layers",
+          "status": "planned"
+        },
+        {
+          "objective": "registry/repository/tag/digest",
+          "status": "planned"
+        },
+        {
+          "objective": "base images",
+          "status": "planned"
+        },
+        {
+          "objective": "build context/.dockerignore",
+          "status": "planned"
+        },
+        {
+          "objective": "FROM/RUN/COPY/ADD/WORKDIR/USER/ARG/ENV/ENTRYPOINT/CMD/EXPOSE",
+          "status": "planned"
+        },
+        {
+          "objective": "shell vs exec",
+          "status": "planned"
+        },
+        {
+          "objective": "metadata and history",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D03",
+      "stage": "D",
+      "track": "core",
+      "title": "BuildKit and efficient builds",
+      "prerequisites": [
+        "D02",
+        "L04"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "BuildKit solver/DAG",
+          "status": "planned"
+        },
+        {
+          "objective": "Buildx drivers/builders",
+          "status": "planned"
+        },
+        {
+          "objective": "multi-stage",
+          "status": "planned"
+        },
+        {
+          "objective": "cache invalidation",
+          "status": "planned"
+        },
+        {
+          "objective": "cache mounts/export",
+          "status": "planned"
+        },
+        {
+          "objective": "secret/SSH mounts",
+          "status": "planned"
+        },
+        {
+          "objective": "build contexts",
+          "status": "planned"
+        },
+        {
+          "objective": "multi-platform and emulation",
+          "status": "planned"
+        },
+        {
+          "objective": "reproducibility",
+          "status": "planned"
+        },
+        {
+          "objective": "build policy",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D04",
+      "stage": "D",
+      "track": "core",
+      "title": "Lifecycle, PID 1 and debugging",
+      "prerequisites": [
+        "D02",
+        "L07",
+        "F08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Create/start/stop/kill/pause/remove",
+          "status": "planned"
+        },
+        {
+          "objective": "exit codes",
+          "status": "planned"
+        },
+        {
+          "objective": "signal forwarding",
+          "status": "planned"
+        },
+        {
+          "objective": "zombie reaping",
+          "status": "planned"
+        },
+        {
+          "objective": "init",
+          "status": "planned"
+        },
+        {
+          "objective": "TTY",
+          "status": "planned"
+        },
+        {
+          "objective": "env",
+          "status": "planned"
+        },
+        {
+          "objective": "restart policies",
+          "status": "planned"
+        },
+        {
+          "objective": "HEALTHCHECK",
+          "status": "planned"
+        },
+        {
+          "objective": "inspect/events/logs",
+          "status": "planned"
+        },
+        {
+          "objective": "exec vs attach",
+          "status": "planned"
+        },
+        {
+          "objective": "distroless debugging",
+          "status": "planned"
+        },
+        {
+          "objective": "logging drivers",
+          "status": "planned"
+        },
+        {
+          "objective": "rotation",
+          "status": "planned"
+        },
+        {
+          "objective": "event filters",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D05",
+      "stage": "D",
+      "track": "core",
+      "title": "Container storage",
+      "prerequisites": [
+        "D01",
+        "D02",
+        "L08",
+        "L09",
+        "A16"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Image store vs writable snapshot",
+          "status": "planned"
+        },
+        {
+          "objective": "OverlayFS",
+          "status": "planned"
+        },
+        {
+          "objective": "classic storage drivers vs containerd snapshotters",
+          "status": "planned"
+        },
+        {
+          "objective": "volumes",
+          "status": "planned"
+        },
+        {
+          "objective": "anonymous/named",
+          "status": "planned"
+        },
+        {
+          "objective": "bind",
+          "status": "planned"
+        },
+        {
+          "objective": "tmpfs",
+          "status": "planned"
+        },
+        {
+          "objective": "mount propagation",
+          "status": "planned"
+        },
+        {
+          "objective": "ownership",
+          "status": "planned"
+        },
+        {
+          "objective": "SELinux labels",
+          "status": "planned"
+        },
+        {
+          "objective": "disk usage",
+          "status": "planned"
+        },
+        {
+          "objective": "backup/restore",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D06",
+      "stage": "D",
+      "track": "core",
+      "title": "Docker networking",
+      "prerequisites": [
+        "D01",
+        "N07",
+        "N08",
+        "N10"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Bridge/user-defined/default",
+          "status": "planned"
+        },
+        {
+          "objective": "host/none",
+          "status": "planned"
+        },
+        {
+          "objective": "overlay",
+          "status": "planned"
+        },
+        {
+          "objective": "macvlan/ipvlan",
+          "status": "planned"
+        },
+        {
+          "objective": "IPAM",
+          "status": "planned"
+        },
+        {
+          "objective": "embedded DNS",
+          "status": "planned"
+        },
+        {
+          "objective": "network aliases",
+          "status": "planned"
+        },
+        {
+          "objective": "port publishing",
+          "status": "planned"
+        },
+        {
+          "objective": "NAT/firewall backend/version",
+          "status": "planned"
+        },
+        {
+          "objective": "IPv6",
+          "status": "planned"
+        },
+        {
+          "objective": "isolation",
+          "status": "planned"
+        },
+        {
+          "objective": "MTU",
+          "status": "planned"
+        },
+        {
+          "objective": "routing",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D07",
+      "stage": "D",
+      "track": "core",
+      "title": "Resources and container performance",
+      "prerequisites": [
+        "D04",
+        "A11",
+        "A12",
+        "A16"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "CPU shares/weight/quota/cpuset",
+          "status": "planned"
+        },
+        {
+          "objective": "memory limits/reservation",
+          "status": "planned"
+        },
+        {
+          "objective": "swap",
+          "status": "planned"
+        },
+        {
+          "objective": "OOM",
+          "status": "planned"
+        },
+        {
+          "objective": "pids",
+          "status": "planned"
+        },
+        {
+          "objective": "ulimit",
+          "status": "planned"
+        },
+        {
+          "objective": "I/O constraints",
+          "status": "planned"
+        },
+        {
+          "objective": "docker stats vs cgroup counters",
+          "status": "planned"
+        },
+        {
+          "objective": "resource sizing",
+          "status": "planned"
+        },
+        {
+          "objective": "host profiling",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D08",
+      "stage": "D",
+      "track": "core",
+      "title": "Container security and hardening",
+      "prerequisites": [
+        "D05",
+        "D06",
+        "A07",
+        "A08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Rootless Engine",
+          "status": "planned"
+        },
+        {
+          "objective": "userns remap",
+          "status": "planned"
+        },
+        {
+          "objective": "UID mapping",
+          "status": "planned"
+        },
+        {
+          "objective": "privileged mode",
+          "status": "planned"
+        },
+        {
+          "objective": "capabilities",
+          "status": "planned"
+        },
+        {
+          "objective": "seccomp",
+          "status": "planned"
+        },
+        {
+          "objective": "SELinux/AppArmor",
+          "status": "planned"
+        },
+        {
+          "objective": "read-only rootfs",
+          "status": "planned"
+        },
+        {
+          "objective": "daemon socket/TLS",
+          "status": "planned"
+        },
+        {
+          "objective": "registry CA",
+          "status": "planned"
+        },
+        {
+          "objective": "trusted base",
+          "status": "planned"
+        },
+        {
+          "objective": "secret injection",
+          "status": "planned"
+        },
+        {
+          "objective": "host attack surface",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D09",
+      "stage": "D",
+      "track": "core",
+      "title": "Compose and multi-container applications",
+      "prerequisites": [
+        "D04",
+        "D05",
+        "D06",
+        "D08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Compose project/service",
+          "status": "planned"
+        },
+        {
+          "objective": "networks/volumes",
+          "status": "planned"
+        },
+        {
+          "objective": "env interpolation/precedence",
+          "status": "planned"
+        },
+        {
+          "objective": "configs/secrets",
+          "status": "planned"
+        },
+        {
+          "objective": "depends_on and health conditions",
+          "status": "planned"
+        },
+        {
+          "objective": "profiles",
+          "status": "planned"
+        },
+        {
+          "objective": "overrides",
+          "status": "planned"
+        },
+        {
+          "objective": "scaling",
+          "status": "planned"
+        },
+        {
+          "objective": "development vs production",
+          "status": "planned"
+        },
+        {
+          "objective": "restart/updates",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D10",
+      "stage": "D",
+      "track": "core",
+      "title": "Registries and distribution",
+      "prerequisites": [
+        "D02",
+        "D08",
+        "W05",
+        "W07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "OCI Distribution API",
+          "status": "planned"
+        },
+        {
+          "objective": "push/pull blobs/manifests",
+          "status": "planned"
+        },
+        {
+          "objective": "content addressing",
+          "status": "planned"
+        },
+        {
+          "objective": "auth challenges and bearer tokens",
+          "status": "planned"
+        },
+        {
+          "objective": "private CA",
+          "status": "planned"
+        },
+        {
+          "objective": "credential helpers",
+          "status": "planned"
+        },
+        {
+          "objective": "mirrors",
+          "status": "planned"
+        },
+        {
+          "objective": "Harbor/Docker Hub",
+          "status": "planned"
+        },
+        {
+          "objective": "retention/GC",
+          "status": "planned"
+        },
+        {
+          "objective": "immutable tags and digest pinning",
+          "status": "planned"
+        },
+        {
+          "objective": "air-gapped transfer",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D11",
+      "stage": "D",
+      "track": "core",
+      "title": "Supply chain security and CI/CD",
+      "prerequisites": [
+        "D03",
+        "D10",
+        "A10"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "SBOM SPDX/CycloneDX",
+          "status": "planned"
+        },
+        {
+          "objective": "CVEs and reachability",
+          "status": "planned"
+        },
+        {
+          "objective": "Trivy/Scout",
+          "status": "planned"
+        },
+        {
+          "objective": "hardened/distroless bases",
+          "status": "planned"
+        },
+        {
+          "objective": "VEX",
+          "status": "planned"
+        },
+        {
+          "objective": "provenance/attestations",
+          "status": "planned"
+        },
+        {
+          "objective": "Cosign signatures",
+          "status": "planned"
+        },
+        {
+          "objective": "keyless identity",
+          "status": "planned"
+        },
+        {
+          "objective": "digest verification",
+          "status": "planned"
+        },
+        {
+          "objective": "policy",
+          "status": "planned"
+        },
+        {
+          "objective": "CI cache and promotion",
+          "status": "planned"
+        },
+        {
+          "objective": "Jenkins/GitLab CI examples",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D12",
+      "stage": "D",
+      "track": "certification-depth",
+      "title": "Multi-host orchestration and system containers",
+      "prerequisites": [
+        "D09",
+        "A14",
+        "A17"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Docker Swarm managers/workers",
+          "status": "planned"
+        },
+        {
+          "objective": "Raft",
+          "status": "planned"
+        },
+        {
+          "objective": "services/tasks",
+          "status": "planned"
+        },
+        {
+          "objective": "overlay/routing mesh",
+          "status": "planned"
+        },
+        {
+          "objective": "rolling updates/secrets",
+          "status": "planned"
+        },
+        {
+          "objective": "LXC/LXD or Incus system containers",
+          "status": "planned"
+        },
+        {
+          "objective": "systemd-nspawn awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "LPIC-305 provisioning context",
+          "status": "planned"
+        },
+        {
+          "objective": "OpenShift",
+          "status": "planned"
+        },
+        {
+          "objective": "Rancher and historical DC/OS awareness; LXC/LXD profiles",
+          "status": "planned"
+        },
+        {
+          "objective": "images",
+          "status": "planned"
+        },
+        {
+          "objective": "networks",
+          "status": "planned"
+        },
+        {
+          "objective": "snapshots and storage pools",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "D13",
+      "stage": "D",
+      "track": "capstone",
+      "title": "Docker graduation project",
+      "prerequisites": [
+        "D07",
+        "D09",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Integrate image engineering",
+          "status": "planned"
+        },
+        {
+          "objective": "native Linux mapping",
+          "status": "planned"
+        },
+        {
+          "objective": "secure runtime",
+          "status": "planned"
+        },
+        {
+          "objective": "CI",
+          "status": "planned"
+        },
+        {
+          "objective": "registry",
+          "status": "planned"
+        },
+        {
+          "objective": "persistent storage",
+          "status": "planned"
+        },
+        {
+          "objective": "TLS",
+          "status": "planned"
+        },
+        {
+          "objective": "monitoring and recovery",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "R01",
+      "stage": "R",
+      "track": "core",
+      "title": "OCI runtime and image specification",
+      "prerequisites": [
+        "D13"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "OCI runtime bundle/config.json/rootfs",
+          "status": "planned"
+        },
+        {
+          "objective": "lifecycle create/start/kill/delete",
+          "status": "planned"
+        },
+        {
+          "objective": "namespaces/cgroups/mounts",
+          "status": "planned"
+        },
+        {
+          "objective": "capabilities/seccomp",
+          "status": "planned"
+        },
+        {
+          "objective": "image indexes/manifests/digests",
+          "status": "planned"
+        },
+        {
+          "objective": "Distribution spec",
+          "status": "planned"
+        },
+        {
+          "objective": "runc/crun",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "R02",
+      "stage": "R",
+      "track": "core",
+      "title": "containerd and snapshotters",
+      "prerequisites": [
+        "R01"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "gRPC API",
+          "status": "planned"
+        },
+        {
+          "objective": "namespace vs Linux namespace",
+          "status": "planned"
+        },
+        {
+          "objective": "content store",
+          "status": "planned"
+        },
+        {
+          "objective": "image metadata",
+          "status": "planned"
+        },
+        {
+          "objective": "unpack",
+          "status": "planned"
+        },
+        {
+          "objective": "snapshots",
+          "status": "planned"
+        },
+        {
+          "objective": "leases/GC",
+          "status": "planned"
+        },
+        {
+          "objective": "container vs task",
+          "status": "planned"
+        },
+        {
+          "objective": "shim v2",
+          "status": "planned"
+        },
+        {
+          "objective": "runtime handlers",
+          "status": "planned"
+        },
+        {
+          "objective": "ctr vs nerdctl",
+          "status": "planned"
+        },
+        {
+          "objective": "rootless awareness",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "R03",
+      "stage": "R",
+      "track": "core",
+      "title": "CRI, Pod sandbox, CNI and CSI contracts",
+      "prerequisites": [
+        "R02",
+        "N08",
+        "L09"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "CRI gRPC runtime/image services",
+          "status": "planned"
+        },
+        {
+          "objective": "sandbox",
+          "status": "planned"
+        },
+        {
+          "objective": "pause/infra process where applicable",
+          "status": "planned"
+        },
+        {
+          "objective": "crictl",
+          "status": "planned"
+        },
+        {
+          "objective": "CRI-O",
+          "status": "planned"
+        },
+        {
+          "objective": "CNI ADD/DEL/CHECK and IPAM",
+          "status": "planned"
+        },
+        {
+          "objective": "CSI controller/node services",
+          "status": "planned"
+        },
+        {
+          "objective": "runtime handlers",
+          "status": "planned"
+        },
+        {
+          "objective": "Kata/gVisor",
+          "status": "planned"
+        },
+        {
+          "objective": "isolation tradeoffs",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "S01",
+      "stage": "S",
+      "track": "core",
+      "title": "Application architecture and data fundamentals",
+      "prerequisites": [
+        "A17",
+        "D13",
+        "W08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Monolith vs microservices",
+          "status": "planned"
+        },
+        {
+          "objective": "stateful/stateless",
+          "status": "planned"
+        },
+        {
+          "objective": "SQL transactions/isolation",
+          "status": "planned"
+        },
+        {
+          "objective": "indexes",
+          "status": "planned"
+        },
+        {
+          "objective": "connection pools",
+          "status": "planned"
+        },
+        {
+          "objective": "Redis cache patterns/TTL/invalidation",
+          "status": "planned"
+        },
+        {
+          "objective": "async queues",
+          "status": "planned"
+        },
+        {
+          "objective": "delivery semantics",
+          "status": "planned"
+        },
+        {
+          "objective": "outbox",
+          "status": "planned"
+        },
+        {
+          "objective": "idempotent consumers",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "S02",
+      "stage": "S",
+      "track": "core",
+      "title": "Replication, consensus and distributed failure",
+      "prerequisites": [
+        "S01",
+        "A17"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Leader election",
+          "status": "planned"
+        },
+        {
+          "objective": "majority/quorum",
+          "status": "planned"
+        },
+        {
+          "objective": "Raft log/terms",
+          "status": "planned"
+        },
+        {
+          "objective": "strong/eventual consistency",
+          "status": "planned"
+        },
+        {
+          "objective": "linearizability",
+          "status": "planned"
+        },
+        {
+          "objective": "CAP/PACELC awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "leases and clock assumptions",
+          "status": "planned"
+        },
+        {
+          "objective": "fencing",
+          "status": "planned"
+        },
+        {
+          "objective": "partitions",
+          "status": "planned"
+        },
+        {
+          "objective": "sharding",
+          "status": "planned"
+        },
+        {
+          "objective": "failure detection",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "S03",
+      "stage": "S",
+      "track": "core",
+      "title": "Reliability, scalability and feedback loops",
+      "prerequisites": [
+        "S02",
+        "A13"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Timeout budgets",
+          "status": "planned"
+        },
+        {
+          "objective": "retries/backoff/jitter",
+          "status": "planned"
+        },
+        {
+          "objective": "circuit breakers",
+          "status": "planned"
+        },
+        {
+          "objective": "backpressure",
+          "status": "planned"
+        },
+        {
+          "objective": "load shedding",
+          "status": "planned"
+        },
+        {
+          "objective": "queues",
+          "status": "planned"
+        },
+        {
+          "objective": "SLI/SLO/error budget",
+          "status": "planned"
+        },
+        {
+          "objective": "RPO/RTO",
+          "status": "planned"
+        },
+        {
+          "objective": "failure domains",
+          "status": "planned"
+        },
+        {
+          "objective": "desired vs observed state",
+          "status": "planned"
+        },
+        {
+          "objective": "idempotent reconciliation",
+          "status": "planned"
+        },
+        {
+          "objective": "eventual convergence",
+          "status": "planned"
+        },
+        {
+          "objective": "telemetry context",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K01",
+      "stage": "K",
+      "track": "core",
+      "title": "Architecture, cluster bootstrap and lifecycle",
+      "prerequisites": [
+        "R03",
+        "S03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Control plane/nodes",
+          "status": "planned"
+        },
+        {
+          "objective": "API server",
+          "status": "planned"
+        },
+        {
+          "objective": "etcd",
+          "status": "planned"
+        },
+        {
+          "objective": "scheduler",
+          "status": "planned"
+        },
+        {
+          "objective": "controller manager",
+          "status": "planned"
+        },
+        {
+          "objective": "cloud controller",
+          "status": "planned"
+        },
+        {
+          "objective": "kubelet",
+          "status": "planned"
+        },
+        {
+          "objective": "kube-proxy or replacement",
+          "status": "planned"
+        },
+        {
+          "objective": "leases",
+          "status": "planned"
+        },
+        {
+          "objective": "node/control-plane communication",
+          "status": "planned"
+        },
+        {
+          "objective": "static Pods",
+          "status": "planned"
+        },
+        {
+          "objective": "cgroup v2",
+          "status": "planned"
+        },
+        {
+          "objective": "kubeadm",
+          "status": "planned"
+        },
+        {
+          "objective": "certificates",
+          "status": "planned"
+        },
+        {
+          "objective": "CNI",
+          "status": "planned"
+        },
+        {
+          "objective": "cluster DNS",
+          "status": "planned"
+        },
+        {
+          "objective": "self-healing",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K02",
+      "stage": "K",
+      "track": "core",
+      "title": "API, object model and kubectl",
+      "prerequisites": [
+        "K01",
+        "W08",
+        "W07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "REST",
+          "status": "planned"
+        },
+        {
+          "objective": "discovery/OpenAPI",
+          "status": "planned"
+        },
+        {
+          "objective": "API group/version/kind/resource",
+          "status": "planned"
+        },
+        {
+          "objective": "metadata/spec/status",
+          "status": "planned"
+        },
+        {
+          "objective": "labels/selectors",
+          "status": "planned"
+        },
+        {
+          "objective": "names/UID",
+          "status": "planned"
+        },
+        {
+          "objective": "namespaces",
+          "status": "planned"
+        },
+        {
+          "objective": "annotations",
+          "status": "planned"
+        },
+        {
+          "objective": "resourceVersion/watch",
+          "status": "planned"
+        },
+        {
+          "objective": "generation",
+          "status": "planned"
+        },
+        {
+          "objective": "owner references",
+          "status": "planned"
+        },
+        {
+          "objective": "finalizers/GC",
+          "status": "planned"
+        },
+        {
+          "objective": "storage version",
+          "status": "planned"
+        },
+        {
+          "objective": "apply/patch",
+          "status": "planned"
+        },
+        {
+          "objective": "field ownership",
+          "status": "planned"
+        },
+        {
+          "objective": "dry-run",
+          "status": "planned"
+        },
+        {
+          "objective": "kubeconfig",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K03",
+      "stage": "K",
+      "track": "core",
+      "title": "Images, containers and Pods",
+      "prerequisites": [
+        "K02",
+        "R03",
+        "D04"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Image pull policy/digest",
+          "status": "planned"
+        },
+        {
+          "objective": "imagePullSecrets",
+          "status": "planned"
+        },
+        {
+          "objective": "env",
+          "status": "planned"
+        },
+        {
+          "objective": "runtimeClass",
+          "status": "planned"
+        },
+        {
+          "objective": "pod sandbox/network",
+          "status": "planned"
+        },
+        {
+          "objective": "shared namespaces",
+          "status": "planned"
+        },
+        {
+          "objective": "init/sidecar/ephemeral/static Pods",
+          "status": "planned"
+        },
+        {
+          "objective": "hostname",
+          "status": "planned"
+        },
+        {
+          "objective": "conditions",
+          "status": "planned"
+        },
+        {
+          "objective": "lifecycle hooks",
+          "status": "planned"
+        },
+        {
+          "objective": "termination",
+          "status": "planned"
+        },
+        {
+          "objective": "probes",
+          "status": "planned"
+        },
+        {
+          "objective": "Downward API",
+          "status": "planned"
+        },
+        {
+          "objective": "user namespaces",
+          "status": "planned"
+        },
+        {
+          "objective": "advanced configuration",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K04",
+      "stage": "K",
+      "track": "core",
+      "title": "Deployments, replicas and workload controllers",
+      "prerequisites": [
+        "K03",
+        "S03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "ReplicaSet",
+          "status": "planned"
+        },
+        {
+          "objective": "Deployment rollout strategies",
+          "status": "planned"
+        },
+        {
+          "objective": "revision",
+          "status": "planned"
+        },
+        {
+          "objective": "rollback",
+          "status": "planned"
+        },
+        {
+          "objective": "DaemonSet",
+          "status": "planned"
+        },
+        {
+          "objective": "StatefulSet identity/order/storage",
+          "status": "planned"
+        },
+        {
+          "objective": "Job/CronJob",
+          "status": "planned"
+        },
+        {
+          "objective": "parallelism",
+          "status": "planned"
+        },
+        {
+          "objective": "completion",
+          "status": "planned"
+        },
+        {
+          "objective": "cleanup TTL",
+          "status": "planned"
+        },
+        {
+          "objective": "legacy ReplicationController",
+          "status": "planned"
+        },
+        {
+          "objective": "ownership",
+          "status": "planned"
+        },
+        {
+          "objective": "PDB",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K05",
+      "stage": "K",
+      "track": "core",
+      "title": "Configuration and secret distribution",
+      "prerequisites": [
+        "K03",
+        "W07"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "ConfigMaps",
+          "status": "planned"
+        },
+        {
+          "objective": "Secrets",
+          "status": "planned"
+        },
+        {
+          "objective": "immutable config",
+          "status": "planned"
+        },
+        {
+          "objective": "env vs mounted file updates",
+          "status": "planned"
+        },
+        {
+          "objective": "projected volumes",
+          "status": "planned"
+        },
+        {
+          "objective": "Downward API",
+          "status": "planned"
+        },
+        {
+          "objective": "kubeconfig contexts",
+          "status": "planned"
+        },
+        {
+          "objective": "external secret integration",
+          "status": "planned"
+        },
+        {
+          "objective": "encryption at rest preview",
+          "status": "planned"
+        },
+        {
+          "objective": "rollout checksum strategy",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K06",
+      "stage": "K",
+      "track": "core",
+      "title": "Pod networking and CNI",
+      "prerequisites": [
+        "K01",
+        "K03",
+        "N08",
+        "R03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Pod network model",
+          "status": "planned"
+        },
+        {
+          "objective": "sandbox",
+          "status": "planned"
+        },
+        {
+          "objective": "Pod CIDR",
+          "status": "planned"
+        },
+        {
+          "objective": "IPAM",
+          "status": "planned"
+        },
+        {
+          "objective": "veth",
+          "status": "planned"
+        },
+        {
+          "objective": "route/overlay",
+          "status": "planned"
+        },
+        {
+          "objective": "cross-node",
+          "status": "planned"
+        },
+        {
+          "objective": "CNI plugin lifecycle",
+          "status": "planned"
+        },
+        {
+          "objective": "host networking",
+          "status": "planned"
+        },
+        {
+          "objective": "MTU",
+          "status": "planned"
+        },
+        {
+          "objective": "dual stack",
+          "status": "planned"
+        },
+        {
+          "objective": "network plugin options",
+          "status": "planned"
+        },
+        {
+          "objective": "cloud routes",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K07",
+      "stage": "K",
+      "track": "core",
+      "title": "Services, DNS and Service dataplanes",
+      "prerequisites": [
+        "K06",
+        "N06",
+        "N07",
+        "W09"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "ClusterIP/NodePort/LoadBalancer/ExternalName",
+          "status": "planned"
+        },
+        {
+          "objective": "headless",
+          "status": "planned"
+        },
+        {
+          "objective": "selectors",
+          "status": "planned"
+        },
+        {
+          "objective": "EndpointSlices",
+          "status": "planned"
+        },
+        {
+          "objective": "readiness",
+          "status": "planned"
+        },
+        {
+          "objective": "Service CIDR/ClusterIP allocation",
+          "status": "planned"
+        },
+        {
+          "objective": "kube-proxy modes/version support",
+          "status": "planned"
+        },
+        {
+          "objective": "alternative eBPF dataplane",
+          "status": "planned"
+        },
+        {
+          "objective": "CoreDNS",
+          "status": "planned"
+        },
+        {
+          "objective": "ndots/search",
+          "status": "planned"
+        },
+        {
+          "objective": "internal/external traffic policy",
+          "status": "planned"
+        },
+        {
+          "objective": "topology-aware routing",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K08",
+      "stage": "K",
+      "track": "core",
+      "title": "Ingress, Gateway API and application traffic",
+      "prerequisites": [
+        "K07",
+        "W05",
+        "W09"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Ingress resource/controller",
+          "status": "planned"
+        },
+        {
+          "objective": "GatewayClass/Gateway/HTTPRoute",
+          "status": "planned"
+        },
+        {
+          "objective": "listener/route attachment",
+          "status": "planned"
+        },
+        {
+          "objective": "cross-namespace reference grants",
+          "status": "planned"
+        },
+        {
+          "objective": "host/path rules",
+          "status": "planned"
+        },
+        {
+          "objective": "TLS termination/passthrough support",
+          "status": "planned"
+        },
+        {
+          "objective": "L4/L7",
+          "status": "planned"
+        },
+        {
+          "objective": "cert-manager/ACME",
+          "status": "planned"
+        },
+        {
+          "objective": "external LB",
+          "status": "planned"
+        },
+        {
+          "objective": "MetalLB awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "service mesh fundamentals",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K09",
+      "stage": "K",
+      "track": "core",
+      "title": "NetworkPolicy, Cilium and advanced networking",
+      "prerequisites": [
+        "K06",
+        "K07",
+        "K08",
+        "N10"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Ingress/egress policy",
+          "status": "planned"
+        },
+        {
+          "objective": "default deny",
+          "status": "planned"
+        },
+        {
+          "objective": "selectors",
+          "status": "planned"
+        },
+        {
+          "objective": "DNS egress",
+          "status": "planned"
+        },
+        {
+          "objective": "Cilium architecture",
+          "status": "planned"
+        },
+        {
+          "objective": "identity/BPF maps",
+          "status": "planned"
+        },
+        {
+          "objective": "Hubble",
+          "status": "planned"
+        },
+        {
+          "objective": "kube-proxy replacement",
+          "status": "planned"
+        },
+        {
+          "objective": "native vs overlay",
+          "status": "planned"
+        },
+        {
+          "objective": "BGP",
+          "status": "planned"
+        },
+        {
+          "objective": "encryption",
+          "status": "planned"
+        },
+        {
+          "objective": "L7 policy feature conditions",
+          "status": "planned"
+        },
+        {
+          "objective": "multi-cluster awareness",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K10",
+      "stage": "K",
+      "track": "core",
+      "title": "Volumes, PVs and PVCs",
+      "prerequisites": [
+        "K03",
+        "L09",
+        "D05"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "emptyDir/hostPath/configMap/secret/projected",
+          "status": "planned"
+        },
+        {
+          "objective": "local ephemeral",
+          "status": "planned"
+        },
+        {
+          "objective": "generic ephemeral",
+          "status": "planned"
+        },
+        {
+          "objective": "PV/PVC",
+          "status": "planned"
+        },
+        {
+          "objective": "StorageClass",
+          "status": "planned"
+        },
+        {
+          "objective": "access modes",
+          "status": "planned"
+        },
+        {
+          "objective": "reclaim",
+          "status": "planned"
+        },
+        {
+          "objective": "binding",
+          "status": "planned"
+        },
+        {
+          "objective": "capacity",
+          "status": "planned"
+        },
+        {
+          "objective": "expansion",
+          "status": "planned"
+        },
+        {
+          "objective": "fsGroup",
+          "status": "planned"
+        },
+        {
+          "objective": "mount propagation",
+          "status": "planned"
+        },
+        {
+          "objective": "StatefulSet claim templates",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K11",
+      "stage": "K",
+      "track": "core",
+      "title": "CSI and distributed storage",
+      "prerequisites": [
+        "K10",
+        "A19",
+        "A20",
+        "R03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "CSI external provisioner/attacher/resizer/snapshotter",
+          "status": "planned"
+        },
+        {
+          "objective": "controller/node calls",
+          "status": "planned"
+        },
+        {
+          "objective": "VolumeAttachment",
+          "status": "planned"
+        },
+        {
+          "objective": "block/filesystem modes",
+          "status": "planned"
+        },
+        {
+          "objective": "snapshots/classes/clones",
+          "status": "planned"
+        },
+        {
+          "objective": "populators",
+          "status": "planned"
+        },
+        {
+          "objective": "data sources",
+          "status": "planned"
+        },
+        {
+          "objective": "VolumeAttributesClass",
+          "status": "planned"
+        },
+        {
+          "objective": "capacity and topology",
+          "status": "planned"
+        },
+        {
+          "objective": "limits/health",
+          "status": "planned"
+        },
+        {
+          "objective": "Longhorn and Rook-Ceph architecture",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K12",
+      "stage": "K",
+      "track": "core",
+      "title": "Scheduling, constraints and disruption",
+      "prerequisites": [
+        "K04",
+        "K10",
+        "A11",
+        "S03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Scheduler queue/filter/score/bind",
+          "status": "planned"
+        },
+        {
+          "objective": "requests",
+          "status": "planned"
+        },
+        {
+          "objective": "node selectors",
+          "status": "planned"
+        },
+        {
+          "objective": "affinity/anti-affinity",
+          "status": "planned"
+        },
+        {
+          "objective": "taints/tolerations",
+          "status": "planned"
+        },
+        {
+          "objective": "topology spread",
+          "status": "planned"
+        },
+        {
+          "objective": "priority/preemption",
+          "status": "planned"
+        },
+        {
+          "objective": "scheduling gates",
+          "status": "planned"
+        },
+        {
+          "objective": "Pod overhead",
+          "status": "planned"
+        },
+        {
+          "objective": "scheduler framework/profiles/multiple schedulers",
+          "status": "planned"
+        },
+        {
+          "objective": "bin packing",
+          "status": "planned"
+        },
+        {
+          "objective": "PDB and API eviction",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K13",
+      "stage": "K",
+      "track": "core",
+      "title": "Resources, QoS and autoscaling",
+      "prerequisites": [
+        "K12",
+        "D07",
+        "A11"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Effective Pod requests/limits including init and sidecars",
+          "status": "planned"
+        },
+        {
+          "objective": "cgroups v2",
+          "status": "planned"
+        },
+        {
+          "objective": "CPU throttling",
+          "status": "planned"
+        },
+        {
+          "objective": "memory OOM",
+          "status": "planned"
+        },
+        {
+          "objective": "Guaranteed/Burstable/BestEffort",
+          "status": "planned"
+        },
+        {
+          "objective": "node pressure eviction",
+          "status": "planned"
+        },
+        {
+          "objective": "quotas/LimitRange/PID limits",
+          "status": "planned"
+        },
+        {
+          "objective": "reserved resources",
+          "status": "planned"
+        },
+        {
+          "objective": "HPA/VPA/node autoscaling",
+          "status": "planned"
+        },
+        {
+          "objective": "CPU/Memory/Topology Managers",
+          "status": "planned"
+        },
+        {
+          "objective": "device plugins/DRA basics",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K14",
+      "stage": "K",
+      "track": "core",
+      "title": "API security and identity",
+      "prerequisites": [
+        "K02",
+        "W07",
+        "A03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "PKI",
+          "status": "planned"
+        },
+        {
+          "objective": "authentication methods",
+          "status": "planned"
+        },
+        {
+          "objective": "client certs",
+          "status": "planned"
+        },
+        {
+          "objective": "OIDC",
+          "status": "planned"
+        },
+        {
+          "objective": "service accounts/projected tokens",
+          "status": "planned"
+        },
+        {
+          "objective": "authorization RBAC/Node",
+          "status": "planned"
+        },
+        {
+          "objective": "admission chain",
+          "status": "planned"
+        },
+        {
+          "objective": "impersonation",
+          "status": "planned"
+        },
+        {
+          "objective": "kubeconfig",
+          "status": "planned"
+        },
+        {
+          "objective": "least privilege",
+          "status": "planned"
+        },
+        {
+          "objective": "audit",
+          "status": "planned"
+        },
+        {
+          "objective": "API bypass risks",
+          "status": "planned"
+        },
+        {
+          "objective": "API Priority and Fairness preview",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K15",
+      "stage": "K",
+      "track": "core",
+      "title": "Workload security, policy and supply chain",
+      "prerequisites": [
+        "K14",
+        "K09",
+        "D08",
+        "D11",
+        "A08"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Pod Security Standards/Admission",
+          "status": "planned"
+        },
+        {
+          "objective": "legacy removed PSP awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "securityContext",
+          "status": "planned"
+        },
+        {
+          "objective": "nonroot",
+          "status": "planned"
+        },
+        {
+          "objective": "fsGroup",
+          "status": "planned"
+        },
+        {
+          "objective": "capabilities",
+          "status": "planned"
+        },
+        {
+          "objective": "seccomp",
+          "status": "planned"
+        },
+        {
+          "objective": "SELinux/AppArmor",
+          "status": "planned"
+        },
+        {
+          "objective": "read-only filesystem",
+          "status": "planned"
+        },
+        {
+          "objective": "user namespaces",
+          "status": "planned"
+        },
+        {
+          "objective": "secrets encryption/KMS",
+          "status": "planned"
+        },
+        {
+          "objective": "multi-tenancy",
+          "status": "planned"
+        },
+        {
+          "objective": "admission webhooks and ValidatingAdmissionPolicy",
+          "status": "planned"
+        },
+        {
+          "objective": "Kyverno",
+          "status": "planned"
+        },
+        {
+          "objective": "signed image enforcement",
+          "status": "planned"
+        },
+        {
+          "objective": "node hardening",
+          "status": "planned"
+        },
+        {
+          "objective": "security checklists",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K16",
+      "stage": "K",
+      "track": "core",
+      "title": "Cluster operations and high availability",
+      "prerequisites": [
+        "K01",
+        "K14",
+        "S02",
+        "A18"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "kubeadm lifecycle",
+          "status": "planned"
+        },
+        {
+          "objective": "kubelet/runtime config",
+          "status": "planned"
+        },
+        {
+          "objective": "node status/leases",
+          "status": "planned"
+        },
+        {
+          "objective": "cordon/drain",
+          "status": "planned"
+        },
+        {
+          "objective": "graceful shutdown",
+          "status": "planned"
+        },
+        {
+          "objective": "swap",
+          "status": "planned"
+        },
+        {
+          "objective": "versions/skew/compatibility",
+          "status": "planned"
+        },
+        {
+          "objective": "control-plane HA",
+          "status": "planned"
+        },
+        {
+          "objective": "stacked/external etcd",
+          "status": "planned"
+        },
+        {
+          "objective": "cert renewal",
+          "status": "planned"
+        },
+        {
+          "objective": "backup/restore",
+          "status": "planned"
+        },
+        {
+          "objective": "cloud controller",
+          "status": "planned"
+        },
+        {
+          "objective": "leader election",
+          "status": "planned"
+        },
+        {
+          "objective": "API Priority and Fairness",
+          "status": "planned"
+        },
+        {
+          "objective": "addons",
+          "status": "planned"
+        },
+        {
+          "objective": "proxy types",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K17",
+      "stage": "K",
+      "track": "core",
+      "title": "Observability and production troubleshooting",
+      "prerequisites": [
+        "K13",
+        "K16",
+        "A13"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Events",
+          "status": "planned"
+        },
+        {
+          "objective": "kubectl logs/describe/debug",
+          "status": "planned"
+        },
+        {
+          "objective": "node logs",
+          "status": "planned"
+        },
+        {
+          "objective": "kubelet/containerd",
+          "status": "planned"
+        },
+        {
+          "objective": "CRI",
+          "status": "planned"
+        },
+        {
+          "objective": "metrics/logs/traces",
+          "status": "planned"
+        },
+        {
+          "objective": "Metrics Server",
+          "status": "planned"
+        },
+        {
+          "objective": "Node Exporter",
+          "status": "planned"
+        },
+        {
+          "objective": "cAdvisor",
+          "status": "planned"
+        },
+        {
+          "objective": "kube-state-metrics",
+          "status": "planned"
+        },
+        {
+          "objective": "Prometheus Operator",
+          "status": "planned"
+        },
+        {
+          "objective": "Grafana",
+          "status": "planned"
+        },
+        {
+          "objective": "Loki",
+          "status": "planned"
+        },
+        {
+          "objective": "Tempo",
+          "status": "planned"
+        },
+        {
+          "objective": "OpenTelemetry",
+          "status": "planned"
+        },
+        {
+          "objective": "Hubble",
+          "status": "planned"
+        },
+        {
+          "objective": "SLO alerting",
+          "status": "planned"
+        },
+        {
+          "objective": "telemetry sampling",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K18",
+      "stage": "K",
+      "track": "core",
+      "title": "Extending Kubernetes and GitOps",
+      "prerequisites": [
+        "K02",
+        "K15",
+        "K17",
+        "S03"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "CRDs schemas/defaulting/validation/version conversion",
+          "status": "planned"
+        },
+        {
+          "objective": "custom resources",
+          "status": "planned"
+        },
+        {
+          "objective": "controller watches/informers/work queues",
+          "status": "planned"
+        },
+        {
+          "objective": "idempotent reconcile",
+          "status": "planned"
+        },
+        {
+          "objective": "operators",
+          "status": "planned"
+        },
+        {
+          "objective": "finalizers",
+          "status": "planned"
+        },
+        {
+          "objective": "API aggregation",
+          "status": "planned"
+        },
+        {
+          "objective": "admission best practices",
+          "status": "planned"
+        },
+        {
+          "objective": "compute/network/storage extensions",
+          "status": "planned"
+        },
+        {
+          "objective": "Helm",
+          "status": "planned"
+        },
+        {
+          "objective": "Kustomize",
+          "status": "planned"
+        },
+        {
+          "objective": "Argo CD",
+          "status": "planned"
+        },
+        {
+          "objective": "drift and promotion",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K19",
+      "stage": "K",
+      "track": "version-aware",
+      "title": "Advanced and version-gated Kubernetes concepts",
+      "prerequisites": [
+        "K13",
+        "K15",
+        "K16",
+        "K18"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Workload/PodGroup/CompositePodGroup APIs",
+          "status": "planned"
+        },
+        {
+          "objective": "gang and topology-aware scheduling",
+          "status": "planned"
+        },
+        {
+          "objective": "workload-aware preemption",
+          "status": "planned"
+        },
+        {
+          "objective": "node declared features",
+          "status": "planned"
+        },
+        {
+          "objective": "DRA objects/resource claims/device classes/device taints",
+          "status": "planned"
+        },
+        {
+          "objective": "pod-level resource managers",
+          "status": "planned"
+        },
+        {
+          "objective": "scheduler tuning/hardening",
+          "status": "planned"
+        },
+        {
+          "objective": "mixed-version proxy",
+          "status": "planned"
+        },
+        {
+          "objective": "coordinated leader election",
+          "status": "planned"
+        },
+        {
+          "objective": "Windows containers/network/storage/resource/security awareness",
+          "status": "planned"
+        },
+        {
+          "objective": "Windows node security and workload isolation comparison",
+          "status": "planned"
+        },
+        {
+          "objective": "DRA observability",
+          "status": "planned"
+        },
+        {
+          "objective": "device taints and tolerations",
+          "status": "planned"
+        },
+        {
+          "objective": "scheduling building blocks and workloadbuilder awareness",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "K20",
+      "stage": "K",
+      "track": "capstone",
+      "title": "Kubernetes graduation project",
+      "prerequisites": [
+        "K05",
+        "K08",
+        "K11",
+        "K13",
+        "K15",
+        "K17",
+        "K18",
+        "K19"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Integrate full stack",
+          "status": "planned"
+        },
+        {
+          "objective": "declarative deployment",
+          "status": "planned"
+        },
+        {
+          "objective": "runtime",
+          "status": "planned"
+        },
+        {
+          "objective": "network/storage policy",
+          "status": "planned"
+        },
+        {
+          "objective": "secure identity",
+          "status": "planned"
+        },
+        {
+          "objective": "resource management",
+          "status": "planned"
+        },
+        {
+          "objective": "observability",
+          "status": "planned"
+        },
+        {
+          "objective": "backup and recovery",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "P01",
+      "stage": "P",
+      "track": "core",
+      "title": "Platform architecture and tradeoffs",
+      "prerequisites": [
+        "K20"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Requirements",
+          "status": "planned"
+        },
+        {
+          "objective": "workload characteristics",
+          "status": "planned"
+        },
+        {
+          "objective": "failure domains",
+          "status": "planned"
+        },
+        {
+          "objective": "capacity/cost",
+          "status": "planned"
+        },
+        {
+          "objective": "availability",
+          "status": "planned"
+        },
+        {
+          "objective": "managed vs self-hosted",
+          "status": "planned"
+        },
+        {
+          "objective": "threat model",
+          "status": "planned"
+        },
+        {
+          "objective": "multi-tenancy",
+          "status": "planned"
+        },
+        {
+          "objective": "disaster recovery",
+          "status": "planned"
+        },
+        {
+          "objective": "architecture decision records",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "P02",
+      "stage": "P",
+      "track": "core",
+      "title": "Delivery, operations and reliability",
+      "prerequisites": [
+        "P01",
+        "D11",
+        "K18"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Build once/promote digest",
+          "status": "planned"
+        },
+        {
+          "objective": "GitOps",
+          "status": "planned"
+        },
+        {
+          "objective": "environment isolation",
+          "status": "planned"
+        },
+        {
+          "objective": "release strategies",
+          "status": "planned"
+        },
+        {
+          "objective": "canary/blue-green",
+          "status": "planned"
+        },
+        {
+          "objective": "migration compatibility",
+          "status": "planned"
+        },
+        {
+          "objective": "rollback",
+          "status": "planned"
+        },
+        {
+          "objective": "incident management",
+          "status": "planned"
+        },
+        {
+          "objective": "SLOs/error budgets",
+          "status": "planned"
+        },
+        {
+          "objective": "runbooks",
+          "status": "planned"
+        },
+        {
+          "objective": "change control",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    },
+    {
+      "id": "P03",
+      "stage": "P",
+      "track": "capstone",
+      "title": "Final cross-layer capstone and oral exam",
+      "prerequisites": [
+        "P02"
+      ],
+      "status": "planned",
+      "objectives": [
+        {
+          "objective": "Hardware to application request",
+          "status": "planned"
+        },
+        {
+          "objective": "Linux kernel to OCI runtime to Kubernetes control plane",
+          "status": "planned"
+        },
+        {
+          "objective": "network/web/PKI/identity",
+          "status": "planned"
+        },
+        {
+          "objective": "storage consistency",
+          "status": "planned"
+        },
+        {
+          "objective": "distributed failures",
+          "status": "planned"
+        },
+        {
+          "objective": "security and performance",
+          "status": "planned"
+        }
+      ],
+      "lessons": []
+    }
+  ]
+}

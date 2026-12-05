@@ -1,0 +1,21 @@
+{
+  "name": "infrastructure-engineering-academy",
+  "version": "1.0.0",
+  "description": "Local-first infrastructure engineering learning workspace.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "dev": "node tools/serve.mjs",
+    "test": "npm run check:content && node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs",
+    "check:content": "node tools/coverage.mjs --check"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.65.2"
+  },
+  "private": true,
+  "dependencies": {
+    "markdown-it": "^15.0.3"
+  }
+}
