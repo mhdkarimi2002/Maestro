@@ -1,0 +1,255 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "lab.schema.json",
+  "title": "Academy guided lab and observation contracts",
+  "$ref": "#/definitions/guided",
+  "definitions": {
+    "guided": {
+      "type": "object",
+      "required": [
+        "title",
+        "environment",
+        "safety",
+        "setup",
+        "commands",
+        "flags",
+        "evidence",
+        "cleanup",
+        "task",
+        "acceptance",
+        "solution",
+        "minutes",
+        "mode",
+        "validation",
+        "files",
+        "hints"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "environment": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "safety": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "setup": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "commands": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "flags": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "cleanup": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "task": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "acceptance": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "solution": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mode": {
+          "const": "manual-vm"
+        },
+        "validation": {
+          "enum": [
+            "not-run",
+            "partial",
+            "tested"
+          ]
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]+(?:\\.[a-z0-9]+){1,2}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "verificationNote": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "if": {
+        "properties": {
+          "validation": {
+            "const": "partial"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verificationNote"
+        ]
+      }
+    },
+    "observationContract": {
+      "type": "object",
+      "required": [
+        "id",
+        "module",
+        "title",
+        "prerequisites",
+        "initial",
+        "task",
+        "capture",
+        "cleanup",
+        "safety",
+        "checks",
+        "example",
+        "reference",
+        "hints"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "module": {
+          "type": "string",
+          "pattern": "^[FLNWADRSKP][0-9]{2}$"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "prerequisites": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "initial": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "task": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "capture": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "cleanup": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "safety": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "expected"
+            ],
+            "properties": {
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1
+              },
+              "expected": {
+                "type": [
+                  "boolean",
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "example": {
+          "type": "object"
+        },
+        "reference": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "fixture": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]+(?:\\.[a-z0-9]+){1,2}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "fixtureOnly": {
+          "type": "boolean"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "string",
+                "pattern": "^https://[^/\\s]+"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "exercise.schema.json",
+  "title": "Academy question or workshop exercise",
+  "anyOf": [
+    {
+      "$ref": "#/definitions/question"
+    },
+    {
+      "$ref": "#/definitions/workshop"
+    }
+  ],
+  "definitions": {
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "prompt",
+        "explanation",
+        "concept"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "kind": {
+          "enum": [
+            "recall",
+            "predict",
+            "interpret",
+            "practical",
+            "design"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "explanation": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "concept": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "correct": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "dependencies": {
+        "options": [
+          "correct"
+        ],
+        "correct": [
+          "options"
+        ]
+      }
+    },
+    "workshop": {
+      "type": "object",
+      "required": [
+        "id",
+        "question",
+        "format",
+        "prompt",
+        "solution",
+        "clues"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "not": {
+            "pattern": "^(?:recall-|predict$|teach-back$|incident$)"
+          }
+        },
+        "question": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "format": {
+          "enum": [
+            "multiple-choice",
+            "output-prediction",
+            "matching",
+            "ordering",
+            "diagram-reconstruction",
+            "packet-flow-prediction",
+            "multiple-selection",
+            "fill-in-the-blank",
+            "command-completion",
+            "configuration-correction",
+            "code-completion",
+            "documentation-only-challenge",
+            "free-text",
+            "architecture-challenge"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "solution": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "clues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        },
+        "dimension": {
+          "enum": [
+            "theory",
+            "models",
+            "practical",
+            "troubleshooting",
+            "transfer",
+            "architecture"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "left": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "rubric": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "followup": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "string",
+                "pattern": "^https://[^/\\s]+"
+              }
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "multiple-choice"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "output-prediction"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "matching"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "expected",
+              "left"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "ordering"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "diagram-reconstruction"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "packet-flow-prediction"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "multiple-selection"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "fill-in-the-blank"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "command-completion"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "configuration-correction"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "code-completion"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "documentation-only-challenge"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "expected"
+            ],
+            "properties": {
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "free-text"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rubric",
+              "followup"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "architecture-challenge"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rubric",
+              "followup"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

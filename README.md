@@ -32,7 +32,7 @@ npm run test:browser
 - A versioned browser record holds notes, bookmarks, lab evidence, attempts, reviews, assessment and overrides. Import validates known module and question IDs, sanitizes common secret patterns and recalculates mastery. Export and deletion are in the portfolio workspace.
 - Practice models operate on in-memory values. Manual lab fixtures are downloads for a disposable VM. The web server only serves allowlisted files using GET and HEAD.
 
-See [STATUS.md](STATUS.md) for milestones and test evidence. See [the authoring guide](content/AUTHORING.md) to add lessons.
+See [STATUS.md](STATUS.md) for milestones and test evidence. See the [content standard](CONTENT_STANDARD.md) and [authoring guide](content/AUTHORING.md) to add lessons.
 
 ## AI-free study tools
 

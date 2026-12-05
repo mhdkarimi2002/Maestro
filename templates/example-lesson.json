@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "id": "F01-01",
+  "moduleId": "F01",
+  "status": "draft",
+  "moduleComplete": false,
+  "layout": "textbook",
+  "length": 30,
+  "simulator": "bytes",
+  "title": "[Chapter title]",
+  "summary": "[Learning outcome]",
+  "diagnostic": "[Prerequisite question]",
+  "diagnosticAnswer": "[Reference answer]",
+  "objectives": [
+    "Binary and hex"
+  ],
+  "components": {
+    "mechanism-flow": {
+      "type": "architecture",
+      "title": "[Flow title]",
+      "steps": [
+        {
+          "label": "[First boundary]",
+          "detail": "[Mechanism and observable consequence]"
+        }
+      ]
+    }
+  },
+  "lab": {
+    "title": "[Lab title]",
+    "environment": "[Disposable Linux guest, prerequisites and versions]",
+    "safety": "[Scope and isolation requirements]",
+    "setup": "[Initial state and setup]",
+    "commands": "[Scoped lab commands]",
+    "flags": "[Explain the options used]",
+    "evidence": "[Expected and observed outputs]",
+    "cleanup": "[Rollback and cleanup]",
+    "task": "[Independent exercise]",
+    "acceptance": "[Observable acceptance criteria]",
+    "solution": "[Reference solution]",
+    "minutes": 15,
+    "mode": "manual-vm",
+    "validation": "not-run",
+    "files": [],
+    "hints": [
+      "[Conceptual hint]",
+      "[Diagnostic hint]",
+      "[Command-level hint]"
+    ]
+  },
+  "incident": {
+    "summary": "[Symptom]",
+    "evidence": [
+      "[Synthetic observation]"
+    ],
+    "hypotheses": [
+      "[First cause]",
+      "[Competing cause]"
+    ],
+    "correct": 0,
+    "resolution": "[Diagnosis and verification]"
+  },
+  "questions": [
+    {
+      "id": "recall-1",
+      "kind": "recall",
+      "prompt": "[Write recall prompt 1]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    },
+    {
+      "id": "recall-2",
+      "kind": "recall",
+      "prompt": "[Write recall prompt 2]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    },
+    {
+      "id": "recall-3",
+      "kind": "recall",
+      "prompt": "[Write recall prompt 3]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    },
+    {
+      "id": "recall-4",
+      "kind": "recall",
+      "prompt": "[Write recall prompt 4]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    },
+    {
+      "id": "recall-5",
+      "kind": "recall",
+      "prompt": "[Write recall prompt 5]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "prompt": "[Write predict prompt 1]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    },
+    {
+      "id": "predict-2",
+      "kind": "predict",
+      "prompt": "[Write predict prompt 2]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    },
+    {
+      "id": "predict-3",
+      "kind": "predict",
+      "prompt": "[Write predict prompt 3]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    },
+    {
+      "id": "design-1",
+      "kind": "design",
+      "prompt": "[Write design prompt 1]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    },
+    {
+      "id": "practical-1",
+      "kind": "practical",
+      "prompt": "[Write practical prompt 1]",
+      "explanation": "[Explain the reasoning and expected outcome]",
+      "concept": "[Use a stable concept label]"
+    }
+  ],
+  "rubric": [
+    "[Explain]",
+    "[Implement]",
+    "[Troubleshoot]",
+    "[Design]"
+  ],
+  "sources": [
+    {
+      "title": "[Official source title]",
+      "url": "https://example.com/",
+      "section": "[Section]",
+      "version": "[Source version]",
+      "verifiedAt": "2000-01-01",
+      "execution": "Template only"
+    }
+  ]
+}

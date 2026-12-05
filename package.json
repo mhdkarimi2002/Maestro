@@ -7,11 +7,12 @@
     "dev": "node tools/serve.mjs",
     "test": "npm run check:content && node --test test/*.test.mjs",
     "test:browser": "node test/browser.mjs",
-    "check:content": "node tools/coverage.mjs --check"
+    "check:content": "node scripts/validate-content.mjs"
   },
   "type": "module",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "ajv": "^8.20.0",
     "playwright": "^1.65.2"
   },
   "private": true,
