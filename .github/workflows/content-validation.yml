@@ -1,0 +1,75 @@
+name: Content Validation
+
+on:
+  push:
+    branches:
+      - academy/content
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate content
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate and regenerate curriculum coverage
+        id: coverage
+        run: npm run check:content -- --write
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Install Chromium and browser dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: |
+          ACADEMY_CHROMIUM="$(node --input-type=module -e 'import { chromium } from "playwright"; console.log(chromium.executablePath());')"
+          export ACADEMY_CHROMIUM
+          npm run test:browser
+
+      - name: Verify generated coverage
+        id: drift
+        if: ${{ !cancelled() && steps.coverage.outcome == 'success' }}
+        run: |
+          if ! git diff --quiet -- content/coverage.json; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            git diff -- content/coverage.json > "${RUNNER_TEMP}/coverage.patch"
+            echo 'Commit the generated content/coverage.json from the coverage-update artifact.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git diff --exit-code
+
+      - name: Upload generated coverage when it changed
+        if: ${{ !cancelled() && steps.drift.outputs.changed == 'true' }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: coverage-update
+          path: |
+            content/coverage.json
+            ${{ runner.temp }}/coverage.patch
+          if-no-files-found: error

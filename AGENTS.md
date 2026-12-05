@@ -6,4 +6,4 @@ Read [CONTENT_STANDARD.md](CONTENT_STANDARD.md) and the [authoring guide](conten
 - Use the files in [templates/](templates/) as scaffolding. Replace all template prose, answers and citation fields before adding a chapter to the library.
 - Keep new chapters in draft status for review. Record which technical sources were checked and which lab results were observed. Run labs only in the authorized isolated environment described in the chapter.
 - Keep lesson data separate from application code. Use registered components and deterministic simulators. The application remains AI-free at runtime.
-- Before committing content, run `npm ci`, `npm run check:content -- --write`, and `npm test`. Review the generated coverage changes along with the chapter and any validator data or lab fixtures.
+- Follow [the scheduled authoring workflow](CONTENT_STANDARD.md#scheduled-authoring). Draft commits go to `academy/content`. GitHub Actions validates each revision before review or merge. Verify locally when a development environment is available.
