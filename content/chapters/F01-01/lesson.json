@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "id": "F01-01",
+  "moduleId": "F01",
+  "status": "draft",
+  "moduleComplete": false,
+  "layout": "textbook",
+  "length": 95,
+  "simulator": "bytes",
+  "title": "Data representation and machine architecture",
+  "summary": "Reason from bits to numeric fields, text, executable instructions and binary compatibility; derive masks and debug incorrect endian decoding.",
+  "diagnostic": "What distinct values might FF represent? Explain why the same octets may mean a signed integer, unsigned integer, text or instruction, and distinguish encoding from encryption.",
+  "diagnosticAnswer": "FF is unsigned 255 or eight-bit two's-complement −1. FF alone is not valid UTF-8; instruction meaning depends on ISA and context. Width, boundaries and interpretation are explicit contracts. Encoding uses a public rule; encryption aims at confidentiality with cryptographic keys.",
+  "objectives": [
+    "Binary and hex",
+    "signed integers",
+    "bit masks",
+    "byte order",
+    "Unicode",
+    "machine instructions",
+    "registers",
+    "x86-64 vs ARM64",
+    "ISA vs microarchitecture"
+  ],
+  "conceptPrerequisites": {
+    "signed-integers": [
+      "binary-hex"
+    ],
+    "bit-masks": [
+      "binary-hex"
+    ],
+    "byte-order": [
+      "binary-hex"
+    ],
+    "unicode": [
+      "binary-hex"
+    ],
+    "registers": [
+      "binary-hex"
+    ],
+    "machine-instructions": [
+      "registers"
+    ],
+    "isa-microarchitecture": [
+      "machine-instructions"
+    ],
+    "x86-arm64": [
+      "isa-microarchitecture",
+      "byte-order"
+    ]
+  },
+  "components": {
+    "boundary": {
+      "type": "architecture",
+      "title": "A pattern crosses a contract boundary",
+      "steps": [
+        {
+          "label": "Producer",
+          "detail": "Choose width, signedness and encoding."
+        },
+        {
+          "label": "Serialize",
+          "detail": "Convert the value into ordered octets."
+        },
+        {
+          "label": "Storage / transport",
+          "detail": "Preserve bytes without inferring their meaning."
+        },
+        {
+          "label": "Consumer",
+          "detail": "Decode under the same contract; validate bounds."
+        },
+        {
+          "label": "Evidence",
+          "detail": "Compare expected values with bytes and actual decoded result."
+        }
+      ]
+    },
+    "notation": {
+      "type": "comparison",
+      "title": "Same display, different interpretation",
+      "columns": [
+        "Input",
+        "Contract",
+        "Result"
+      ],
+      "rows": [
+        [
+          "50",
+          "decimal numeral",
+          "50"
+        ],
+        [
+          "0x50",
+          "hex numeral",
+          "80"
+        ],
+        [
+          "35 30",
+          "UTF-8 octets",
+          "text 50"
+        ],
+        [
+          "00 50",
+          "big-endian unsigned 16-bit",
+          "80"
+        ]
+      ]
+    },
+    "signed-trap": {
+      "type": "misconception",
+      "title": "Signedness is not a physical tag",
+      "claim": "A byte with its high bit set must be negative.",
+      "explanation": "That is true under the signed two's-complement interpretation of the width, not unsigned or text interpretation."
+    },
+    "mask-code": {
+      "type": "annotated-code",
+      "title": "Mask a flags byte in Python",
+      "code": "flags = 0x2d\nis_set = (flags & (1 << 3)) != 0\nset_bit = flags | 0x02\nclear_bit = flags & (~0x04 & 0xff)\ntoggle_bit = flags ^ 0x01\nfield = (flags >> 4) & 0x03",
+      "notes": [
+        "Initial bits 00101101.",
+        "Test bit 3 without modifying flags.",
+        "Set bit 1: 0x2f.",
+        "Clear bit 2: 0x29.",
+        "Toggle bit 0: 0x2c.",
+        "Extract bits 5:4: 2. Each expression uses original flags."
+      ]
+    },
+    "byte-layout": {
+      "type": "comparison",
+      "title": "0x12345678 at increasing offsets",
+      "columns": [
+        "Order",
+        "Offset 0",
+        "Offset 1",
+        "Offset 2",
+        "Offset 3"
+      ],
+      "rows": [
+        [
+          "Big-endian",
+          "12",
+          "34",
+          "56",
+          "78"
+        ],
+        [
+          "Little-endian",
+          "78",
+          "56",
+          "34",
+          "12"
+        ]
+      ]
+    },
+    "predict-wire": {
+      "type": "prediction",
+      "title": "Predict before decoding",
+      "exercise": "recall-predict-endian",
+      "summary": "Choose the little-endian value of 01 BB; identify the octet with weight 256.",
+      "seed": 101
+    },
+    "byte-simulator": {
+      "type": "simulation",
+      "title": "Observe unsigned 16-bit decoding",
+      "model": "bytes",
+      "inputs": {
+        "order": "Big-endian",
+        "sample": "00 50"
+      }
+    },
+    "header-code": {
+      "type": "annotated-code",
+      "title": "Explicit field boundaries in Python",
+      "code": "data = bytes.fromhex('00 50 01 bb')\nif len(data) != 4:\n    raise ValueError('expected four header octets')\nlength = int.from_bytes(data[0:2], 'big')\nidentifier = int.from_bytes(data[2:4], 'big')",
+      "notes": [
+        "Synthetic header contains no payload.",
+        "Validate exact size before access.",
+        "Length uses offsets 0–1, ID 2–3."
+      ]
+    },
+    "text-trap": {
+      "type": "misconception",
+      "title": "Encoding is not encryption",
+      "claim": "UTF-8 or Base64 is encrypted because the bytes look unfamiliar.",
+      "explanation": "A public decoding rule suffices; no confidential key is needed. Encryption has a different security goal."
+    },
+    "instruction-flow": {
+      "type": "architecture",
+      "title": "Source to visible machine state",
+      "steps": [
+        {
+          "label": "Source and target",
+          "detail": "Compiler selects target instructions under language and ABI rules."
+        },
+        {
+          "label": "Object",
+          "detail": "Assembler emits instructions; linker resolves or records references."
+        },
+        {
+          "label": "Load",
+          "detail": "OS and loader map executable and establish execution state."
+        },
+        {
+          "label": "Fetch and decode",
+          "detail": "ISA interprets instruction bytes."
+        },
+        {
+          "label": "Operands and execution",
+          "detail": "Read architectural operands and compute or access memory."
+        },
+        {
+          "label": "Architectural result",
+          "detail": "Update visible result, program counter and applicable conditions."
+        }
+      ]
+    },
+    "isa-comparison": {
+      "type": "comparison",
+      "title": "Compatibility versus implementation",
+      "columns": [
+        "Concept",
+        "Example",
+        "What it establishes"
+      ],
+      "rows": [
+        [
+          "ISA",
+          "x86-64 or A64",
+          "Instruction and visible state contract"
+        ],
+        [
+          "ABI",
+          "Calling convention and object format",
+          "Binary interface compatibility"
+        ],
+        [
+          "Microarchitecture",
+          "Caches, pipelines, execution units",
+          "Performance and internal implementation"
+        ],
+        [
+          "OS environment",
+          "Linux loader and libraries",
+          "Loading and runtime dependencies"
+        ]
+      ]
+    },
+    "practice": {
+      "type": "lab",
+      "title": "Inspect a program and decode a synthetic header",
+      "summary": "Use disposable guest instructions, compare expected with observed, submit your independent result and clean up."
+    },
+    "incident": {
+      "type": "hints",
+      "title": "Diagnose the length discrepancy",
+      "exercise": "incident",
+      "summary": "Rank hypotheses using evidence before revealing the resolution."
+    },
+    "teach": {
+      "type": "mastery",
+      "title": "Transfer to mixed architectures",
+      "exercise": "teach-binary",
+      "summary": "Explain the mechanism, discriminating observations and safe remediation."
+    }
+  },
+  "lab": {
+    "title": "Decode headers, calculate a prefix and inspect native ELF",
+    "environment": "Pinned Ubuntu Server 24.04.1 LTS amd64 guest (ubuntu-24.04.1-live-server-amd64.iso), 1 vCPU and 2 GiB RAM. Provision trusted distribution packages gcc, binutils, file and Python 3.12 before isolation. Record exact package versions and verified ISO checksum. Expected output assumes little-endian x86-64; no guest run was performed.",
+    "safety": "Disposable VM snapshot; disable networking after provisioning, host shares, clipboard and passthrough. Synthetic inputs only; no sudo, production systems or packet capture. Run only the reviewed or self-authored lab code.",
+    "setup": "Copy f01-inspect.c and f01-decode.py into a fresh user-owned guest directory during approved offline provisioning. Inspect both files before running. Work inside that directory; keep the clean pre-lab snapshot.",
+    "commands": "uname -m\npython3 --version\ncc --version\nfile --version\nobjdump --version\n\n# Predict mask, network and byte interpretations first.\npython3 f01-decode.py '00 50 01 bb' 192.0.2.173 26\n\ncc -std=c17 -O0 -Wall -Wextra -o f01-inspect f01-inspect.c\nfile f01-inspect\nreadelf -h f01-inspect\nobjdump -d --disassemble=combine f01-inspect\n./f01-inspect\n\n# Negative case: must exit nonzero.\npython3 f01-decode.py '00' 192.0.2.173 26",
+    "flags": "-std=c17 selects C17; -O0 limits optimization; -Wall -Wextra enables common warnings; -o names output. readelf -h prints ELF header. objdump -d disassembles code; --disassemble=combine limits output to named symbol. Helper takes hex header, IPv4 address and prefix as positional arguments and validates them.",
+    "evidence": "Expected, not observed: uname -m x86_64; file/readelf identify ELF64 little-endian x86-64. Exact instruction output varies. Program prints 0x12345678 bytes: 78 56 34 12 and combine=42 on pinned guest. Helper JSON includes header 005001bb, length 80, identifier 443, wrong_length 20480, mask 255.255.255.192, network 192.0.2.128, prefix 26. Truncated header must exit nonzero. Record actual outputs, tool versions, guest architecture and exit status; none are prefilled as real evidence.",
+    "cleanup": "Remove only created outputs inside the lab directory: rm -f -- f01-inspect independent.json (if created). Keep sanitized notes via approved export after review; revert/discard the guest snapshot and verify lab artifacts are gone. No service state changed.",
+    "task": "Independently decode 00 2a 12 34 and IPv4 address 198.51.100.205/27. Before running the capture helper, derive both big-endian fields, wrong little-endian length, mask and network. Capture helper JSON in independent.json. Explain the discrepant length and test incomplete input.",
+    "acceptance": "Independent input: length 42, identifier 4660, wrong_length 10752, mask 255.255.255.224, network 198.51.100.192. Explain weights, verify malformed header rejects, and record actual commands, environment and cleanup. Synthetic validator success alone does not establish guest evidence.",
+    "solution": "00 2A gives 42; 12 34 gives 18×256+52=4660; wrong length 42×256=10752. /27 last mask octet 128+64+32=224; 205 AND 224=192. Capture: python3 f01-decode.py '00 2a 12 34' 198.51.100.205 27 > independent.json. Inspect JSON and independently verify rejection of one-octet input.",
+    "minutes": 50,
+    "mode": "manual-vm",
+    "validation": "not-run",
+    "verificationNote": "Hand-derived expectations only; no authorized guest or compiled output observed.",
+    "files": [
+      "f01-inspect.c",
+      "f01-decode.py"
+    ],
+    "hints": [
+      "Separate field offsets from numerical meaning; derive mask from leading bits.",
+      "Compare high-octet weights in the two endian interpretations; check field width.",
+      "Use helper positional arguments after calculating values by hand."
+    ]
+  },
+  "incident": {
+    "summary": "Synthetic receiver rejects a message because it reports length 20,480 octets; producer says eighty. Which hypothesis best fits?",
+    "evidence": [
+      "Synthetic header at offsets 0–3 is 00 50 01 BB at sender and receiver.",
+      "Protocol defines two unsigned 16-bit big-endian fields; actual payload is eighty octets.",
+      "Receiver log: length 20480, ID 47873. Independent big-endian decoder gives 80, 443.",
+      "Second synthetic header 00 2A 12 34 produces receiver length 10752 and ID 13330. Boundaries and protocol version match."
+    ],
+    "hypotheses": [
+      "Receiver decodes big-endian fields using little-endian order.",
+      "Transport corrupts header between endpoints.",
+      "Producer declares incorrect payload length.",
+      "Receiver starts parsing at wrong offset."
+    ],
+    "correct": 0,
+    "resolution": "Same bytes on both sides falsify corruption for these samples; declared length matches payload; both fields give exact swapped values on two samples. Correct decoding at protocol boundary with explicit big-endian operations or ntohs for copied 16-bit network-order values; keep length checks. Verify both original vectors, short input and length mismatch rejection. Record evidence, affected versions, corrective change and golden-vector regression test. Actual production behavior was not measured."
+  },
+  "questions": [
+    {
+      "id": "bits",
+      "kind": "recall",
+      "prompt": "Explain how 10110010 represents B2 and 178; distinguish notation from width.",
+      "explanation": "128+32+16+2=178; split into 1011 and 0010. A numeral is a representation of a number, while storage has a specified width and encoding.",
+      "concept": "binary-hex"
+    },
+    {
+      "id": "signed",
+      "kind": "recall",
+      "prompt": "Explain why FF can mean 255 or −1. Give the signed eight-bit range.",
+      "explanation": "Unsigned FF=255; two's complement subtracts 256 when the high bit is set, giving −1. Range −128 to 127. Signedness is part of the interpretation contract.",
+      "concept": "signed-integers"
+    },
+    {
+      "id": "mask",
+      "kind": "recall",
+      "prompt": "Explain AND, OR and XOR masks for bit 3 of 0x2d.",
+      "explanation": "0x08 AND tests bit 3; OR sets it; XOR toggles it. AND with a width-limited complemented mask clears it.",
+      "concept": "bit-masks"
+    },
+    {
+      "id": "byte",
+      "kind": "recall",
+      "prompt": "Why can machines with different native byte orders exchange correct integers?",
+      "explanation": "Serialize and deserialize each field under the same wire contract. Explicit conversion accounts for internal representation.",
+      "concept": "byte-order"
+    },
+    {
+      "id": "unicode",
+      "kind": "recall",
+      "prompt": "Distinguish a code point, UTF-8 bytes and a user-perceived character. Is UTF-8 encryption?",
+      "explanation": "A code point is a numbered value; UTF-8 encodes scalar values as one to four bytes; graphemes can contain multiple code points. Encoding needs no secret key.",
+      "concept": "unicode"
+    },
+    {
+      "id": "register",
+      "kind": "recall",
+      "prompt": "Compare general-purpose, instruction pointer and stack pointer registers. How are physical registers different?",
+      "explanation": "Architectural registers hold operands/addresses and visible execution state. The instruction pointer tracks execution and stack pointer tracks the stack. Register renaming is hidden implementation.",
+      "concept": "registers"
+    },
+    {
+      "id": "instruction",
+      "kind": "recall",
+      "prompt": "Trace source code to executable instructions. Why is source not generally recoverable from disassembly?",
+      "explanation": "Compiler translates semantics, assembler encodes, linker resolves/records references, loader prepares process. Optimization and lost source structure prevent general reversal.",
+      "concept": "machine-instructions"
+    },
+    {
+      "id": "architecture",
+      "kind": "recall",
+      "prompt": "Distinguish ISA from microarchitecture using compatibility and performance evidence.",
+      "explanation": "ISA defines instruction semantics and architectural state. Microarchitecture chooses internal implementation; compatible ISA features can run at different speed. Verify ELF machine/required features before performance diagnosis.",
+      "concept": "isa-microarchitecture"
+    },
+    {
+      "id": "portability",
+      "kind": "recall",
+      "prompt": "Why is a 64-bit little-endian ARM64 ELF not generally native x86-64 code?",
+      "explanation": "Width and data order do not identify instruction encodings or ABI. The loader checks format and architecture. Build for the target or deliberately configure emulation and suitable runtime.",
+      "concept": "x86-arm64"
+    },
+    {
+      "id": "predict-endian",
+      "kind": "predict",
+      "prompt": "Predict unsigned little-endian value of bytes 01 BB.",
+      "explanation": "187×256+1=47873; big endian would give 443.",
+      "concept": "byte-order",
+      "options": [
+        "443",
+        "47873",
+        "188"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "predict-overflow",
+      "kind": "predict",
+      "prompt": "An eight-bit adder retains low bits of 7F+01. What happens?",
+      "explanation": "80; unsigned 128 fits; signed 127+1 overflows. Carry and signed overflow differ.",
+      "concept": "signed-integers",
+      "options": [
+        "80, signed overflow only",
+        "80, unsigned carry only",
+        "00, both overflow"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "interpret-prefix",
+      "kind": "interpret",
+      "prompt": "Derive mask and network for 192.0.2.173/26 and explain block size.",
+      "explanation": "255.255.255.192; 173 AND 192=128; six host bits give 64 patterns, .128–.191. Assignability is separate.",
+      "concept": "bit-masks"
+    },
+    {
+      "id": "predict-text",
+      "kind": "predict",
+      "prompt": "Predict the UTF-8 byte count of Aé (precomposed).",
+      "explanation": "41 C3 A9: two code points and three bytes.",
+      "concept": "unicode",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "design-interface",
+      "kind": "design",
+      "prompt": "Design a binary header carrying an unsigned length and UTF-8 payload across two ISAs, with safe error handling.",
+      "explanation": "Define field widths, explicit order, byte length, UTF-8 validity, maximum length and payload boundary. Test known byte vectors, short buffers, oversized lengths, malformed text and length mismatch.",
+      "concept": "byte-order"
+    },
+    {
+      "id": "practical-elf",
+      "kind": "practical",
+      "prompt": "Which commands distinguish ELF architecture mismatch from absent dynamic interpreter? Explain what each observation proves.",
+      "explanation": "uname -m describes machine; file and readelf -h identify object format/machine; readelf -l shows requested interpreter for dynamic ELF; inspect existence in guest. objdump -d disassembles where supported. None alone checks every CPU extension or library dependency.",
+      "concept": "x86-arm64"
+    }
+  ],
+  "workshops": [
+    {
+      "id": "mask-calculation",
+      "question": "mask",
+      "format": "fill-in-the-blank",
+      "dimension": "models",
+      "prompt": "Compute final decimal octet of the /27 IPv4 mask.",
+      "expected": [
+        "224"
+      ],
+      "solution": "Three high bits in the last octet: 128+64+32=224.",
+      "clues": [
+        "How many total bits?",
+        "Which octet contains the boundary?",
+        "Subtract 24 from the prefix length.",
+        "Set only the leading bits.",
+        "Selected weights begin 128+64."
+      ]
+    },
+    {
+      "id": "decode-header",
+      "question": "byte",
+      "format": "output-prediction",
+      "dimension": "troubleshooting",
+      "prompt": "Four-octet header 00 2A 12 34 has two unsigned big-endian fields. Predict a wrong little-endian decoder's first result.",
+      "options": [
+        "42",
+        "10752",
+        "4660",
+        "13330"
+      ],
+      "expected": 1,
+      "solution": "0x2a becomes high: 42×256=10752. Respect field width and offset.",
+      "clues": [
+        "Which bytes belong to first field?",
+        "What is 2A in decimal?",
+        "Second octet has highest weight for little endian.",
+        "Multiply second octet by 256.",
+        "Compute 40×256+2×256."
+      ]
+    },
+    {
+      "id": "register-mapping",
+      "question": "register",
+      "format": "matching",
+      "prompt": "Match register categories to responsibilities.",
+      "left": [
+        "General-purpose register",
+        "Instruction pointer",
+        "Stack pointer"
+      ],
+      "options": [
+        "Address of instruction in the execution model",
+        "Holds integer or address operand",
+        "Tracks position in process stack"
+      ],
+      "expected": [
+        1,
+        0,
+        2
+      ],
+      "solution": "Registers carry operands, the instruction pointer tracks execution, stack pointer tracks the process stack.",
+      "clues": [
+        "Separate execution from data.",
+        "Which state names an instruction address?",
+        "Which relates to calls?",
+        "General-purpose locations carry operands.",
+        "Pointer names indicate specialized roles."
+      ]
+    },
+    {
+      "id": "contract-design",
+      "question": "design-interface",
+      "format": "architecture-challenge",
+      "dimension": "architecture",
+      "prompt": "Design a versioned telemetry frame for x86-64 and ARM64 producers. Include byte-level acceptance and failure policy.",
+      "solution": "Specify version, offsets, width, order and text encoding; bound lengths before allocating, reject malformed or mismatched payload, golden vectors and negative tests per ISA.",
+      "rubric": [
+        "Explicit fixed-width, order and offsets.",
+        "Defines byte length and maximum size.",
+        "Includes valid and invalid cross-architecture vectors.",
+        "Explains why native structs and width alone are inadequate."
+      ],
+      "followup": "How would you distinguish mismatched protocol version from endianness?",
+      "clues": [
+        "What must both producers agree upon?",
+        "What is the unit of length?",
+        "What untrusted value drives allocations?",
+        "Construct golden asymmetric octets.",
+        "Reject short or oversized fields before consuming payload."
+      ]
+    },
+    {
+      "id": "teach-binary",
+      "question": "portability",
+      "format": "free-text",
+      "dimension": "transfer",
+      "prompt": "Teach why a container built for ARM64 cannot automatically run on x86-64; propose evidence to narrow a launch failure.",
+      "solution": "ISA determines instruction meaning; inspect node architecture, image manifest and actual ELF e_machine. Native target build fixes mismatch; emulation requires configured support and suitable runtime. Script and interpreter problems are separate hypotheses.",
+      "rubric": [
+        "Distinguishes ISA, ABI and microarchitecture.",
+        "Names observations at image, host and binary boundaries.",
+        "Explains native rebuild versus deliberate emulation.",
+        "Identifies competing launch failure cause."
+      ],
+      "followup": "What if file reports x86-64 but running fails with illegal instruction?",
+      "clues": [
+        "What executes instructions?",
+        "Does containerization provide another ISA?",
+        "Inspect machine metadata before running.",
+        "Check interpreter and feature requirements separately.",
+        "Describe native and emulated alternatives."
+      ]
+    }
+  ],
+  "rubric": [
+    "Theory/teach-back: independently explain unsigned and two's-complement weights, masks, byte order, UTF-8 and register/instruction contract with numerical examples and explicit assumptions.",
+    "Models and practical: predict outputs, compute prefix/header, inspect self-built ELF in authorized guest; distinguish expected and observed evidence and demonstrate cleanup.",
+    "Troubleshooting: rank hypotheses, reproduce wrong order on two vectors, reject incomplete fields, describe scoped fix and verification.",
+    "Transfer/design: design explicit binary/text interface across ISAs; explain ISA versus ABI and microarchitecture; identify evidence for foreign-architecture launch failure."
+  ],
+  "sources": [
+    {
+      "title": "RFC 791 Internet Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc791.html",
+      "section": "Appendix B Data Transmission Order",
+      "version": "September 1981",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    },
+    {
+      "title": "RFC 4632 CIDR",
+      "url": "https://www.rfc-editor.org/rfc/rfc4632.html",
+      "section": "Section 3.1 prefix notation",
+      "version": "August 2006",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    },
+    {
+      "title": "RFC 3629 UTF-8",
+      "url": "https://www.rfc-editor.org/rfc/rfc3629.html",
+      "section": "Sections 3–4 definition and syntax",
+      "version": "November 2003",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    },
+    {
+      "title": "Linux byteorder(3)",
+      "url": "https://man7.org/linux/man-pages/man3/byteorder.3.html",
+      "section": "Description of host/network order",
+      "version": "Linux man-pages 6.19",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    },
+    {
+      "title": "Linux elf(5)",
+      "url": "https://man7.org/linux/man-pages/man5/elf.5.html",
+      "section": "ELF header, EI_CLASS, EI_DATA, e_machine",
+      "version": "Online manual, edition not asserted",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    },
+    {
+      "title": "GNU Binutils objdump",
+      "url": "https://sourceware.org/binutils/docs-2.41/binutils/objdump.html",
+      "section": "-d / --disassemble and symbol argument",
+      "version": "2.41 documentation",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    },
+    {
+      "title": "Python Built-in Types",
+      "url": "https://docs.python.org/3.12/library/stdtypes.html",
+      "section": "Bitwise operations and int.from_bytes",
+      "version": "Python 3.12 documentation",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    },
+    {
+      "title": "Intel software developer manuals",
+      "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+      "section": "Volume 1 Basic Architecture; Volume 2 Instruction Set Reference",
+      "version": "Online manual index, edition not asserted",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    },
+    {
+      "title": "Arm Architecture Reference Manual",
+      "url": "https://developer.arm.com/documentation/ddi0487/mb/-Part-C-The-AArch64-Instruction-Set/-Chapter-C6-A64-Base-Instruction-Descriptions/-C6-2-Alphabetical-list-of-A64-base-instructions/-C6-2-412-STNP",
+      "section": "Part C A64 instruction example, register field descriptions",
+      "version": "DDI0487 MB",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    },
+    {
+      "title": "Arm AArch64 register overview",
+      "url": "https://developer.arm.com/community/arm-community-blogs/b/operating-systems-blog/posts/arm-neon-programming-quick-reference",
+      "section": "AArch64 general-purpose register discussion",
+      "version": "Arm developer article",
+      "verifiedAt": "2026-12-06",
+      "execution": "Upstream documentation search/index checked; examples hand-derived; guest execution not performed."
+    }
+  ]
+}

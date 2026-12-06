@@ -1,0 +1,10 @@
+{
+  "header": "002a1234",
+  "length": 42,
+  "identifier": 4660,
+  "wrong_length": 42,
+  "address": "198.51.100.205",
+  "prefix": 27,
+  "mask": "255.255.255.224",
+  "network": "198.51.100.192"
+}

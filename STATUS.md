@@ -1,10 +1,10 @@
 # Infrastructure Engineering Academy status
 
-Updated 2026-12-05.
+Updated 2026-12-06.
 
 ## Active content
 
-The active library contains zero authored lessons, stage practicals, lab fixtures, exercises or validation contracts. All 106 curriculum modules remain planned. The catalogue retains its 10 stages, 281 prerequisites and 22 cross-layer mappings. The [coverage manifest](content/coverage.json) records the current state.
+F01-01 is submitted as a draft (nine introduced objectives); 105 modules remain unauthored. No validated modules or guest-tested labs. One observation contract, three fixtures and concept-tagged exercises accompany this draft. Coverage regeneration and CI are pending at initial submission. The catalogue retains its 10 stages, 281 prerequisites and 22 cross-layer mappings. The [coverage manifest](content/coverage.json) records the current state.
 
 Authored content was moved to a sibling archive outside the active project. That archive includes the prior TCP reference chapter and historical validation notes. New content enters through the [authoring workflow](content/AUTHORING.md).
 
@@ -16,4 +16,12 @@ Notes and bookmarks still use curriculum IDs. If earlier study records refer to 
 
 ## Verification
 
-Run `npm test` to validate the empty catalogue, module graph, chapter import and platform engines. Run `npm run test:browser` to check empty-library navigation and accessibility, notes and preservation of previous content-linked study records.
+Use GitHub Actions Content Validation for schema, coverage regeneration, unit and Chromium browser tests; review the exact commit CI result before advancing. Local development checks are optional before a draft commit.
+
+
+### F01-01 authoring evidence
+
+- 2026-12-06: textbook draft, native component metadata and synthetic offline C/Python fixtures; upstream documentation references checked through official source search/index. Hand calculations are expected evidence, not recorded guest observations.
+- Guest lab not run. Pinned Ubuntu 24.04.1 amd64 baseline proposed; ISO checksum, installed tool versions, actual output, architecture and cleanup remain to be observed.
+- Initial commit: GitHub CI not yet run; renderer/keyboard/narrow review pending CI and human review. Coverage artifact reconciliation required if generated coverage differs. No publication or merge.
+- Synthetic validator example and negative fixture supplied; negative fixture changes wrong_length to 42 and is expected to fail that criterion. No claim of external guest execution; verify invalid header rejection independently.
