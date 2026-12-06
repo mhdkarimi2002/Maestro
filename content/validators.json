@@ -1,1 +1,96 @@
-[]
+[
+  {
+    "id": "header-observation",
+    "module": "F01",
+    "title": "Independent header and prefix observation",
+    "prerequisites": "Complete guided calculations in the isolated pinned guest; inspect the helper.",
+    "initial": "Synthetic header 00 2a 12 34, documentation address 198.51.100.205/27, two unsigned 16-bit big-endian fields.",
+    "task": "Predict independent values by hand; run helper and submit JSON. Explain the wrong_length field and reject a one-byte header.",
+    "capture": "python3 f01-decode.py '00 2a 12 34' 198.51.100.205 27 > independent.json; inspect and submit JSON. Submission is not proof of execution provenance. Try the negative fixture as an additional validator test.",
+    "cleanup": "Remove only independent.json and compiled lab artifacts, then discard isolated guest snapshot; keep only sanitized learning notes via approved export.",
+    "safety": "Offline disposable guest, synthetic inputs only; no elevated permissions, production network or host shares. Example is synthetic; submitted-state checks do not prove guest execution.",
+    "checks": [
+      {
+        "path": [
+          "header"
+        ],
+        "expected": "002a1234"
+      },
+      {
+        "path": [
+          "length"
+        ],
+        "expected": 42
+      },
+      {
+        "path": [
+          "identifier"
+        ],
+        "expected": 4660
+      },
+      {
+        "path": [
+          "wrong_length"
+        ],
+        "expected": 10752
+      },
+      {
+        "path": [
+          "address"
+        ],
+        "expected": "198.51.100.205"
+      },
+      {
+        "path": [
+          "prefix"
+        ],
+        "expected": 27
+      },
+      {
+        "path": [
+          "mask"
+        ],
+        "expected": "255.255.255.224"
+      },
+      {
+        "path": [
+          "network"
+        ],
+        "expected": "198.51.100.192"
+      }
+    ],
+    "example": {
+      "header": "002a1234",
+      "length": 42,
+      "identifier": 4660,
+      "wrong_length": 10752,
+      "address": "198.51.100.205",
+      "prefix": 27,
+      "mask": "255.255.255.224",
+      "network": "198.51.100.192"
+    },
+    "reference": "00 2a gives length 42 big endian, 10752 little endian. 12 34 gives 4660. /27 last mask octet 224, 205 AND 224=192. Negative fixture must fail wrong_length; reject truncated input. Guest execution still required.",
+    "hints": [
+      "List both two-octet fields and IPv4 prefix.",
+      "Decide which octet gets weight 256.",
+      "Calculate prefix mask and isolate last octet.",
+      "Run helper with documented arguments after predicting.",
+      "First field is 0×256+42; mask's last octet 128+64+32."
+    ],
+    "fixture": [
+      "f01-decode.py",
+      "f01-negative.json"
+    ],
+    "fixtureOnly": false,
+    "sources": [
+      [
+        "Linux byte order",
+        "https://man7.org/linux/man-pages/man3/byteorder.3.html"
+      ],
+      [
+        "RFC 4632",
+        "https://www.rfc-editor.org/rfc/rfc4632.html"
+      ]
+    ]
+  }
+]

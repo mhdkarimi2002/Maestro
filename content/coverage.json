@@ -6,17 +6,17 @@
     "modules": 106,
     "prerequisiteEdges": 281,
     "crossLayerMappings": 22,
-    "authoredModules": 0,
-    "plannedModules": 106,
+    "authoredModules": 1,
+    "plannedModules": 105,
     "guestTestedLabs": 0,
     "partiallyTestedLabs": 0,
     "validatedModules": 0
   },
   "pedagogy": {
-    "conceptNodes": 106,
-    "exercises": 0,
+    "conceptNodes": 115,
+    "exercises": 24,
     "supportedFormats": 17,
-    "observationContracts": 0
+    "observationContracts": 1
   },
   "milestones": {
     "lpicObjectiveAudit": "planned",
@@ -28,7 +28,7 @@
   "stages": [
     {
       "id": "F",
-      "authored": 0,
+      "authored": 1,
       "validated": 0
     },
     {
@@ -84,46 +84,78 @@
       "track": "core",
       "title": "Data representation and machine architecture",
       "prerequisites": [],
-      "status": "planned",
+      "status": "in-progress",
       "objectives": [
         {
           "objective": "Binary and hex",
-          "status": "planned"
+          "status": "introduced"
         },
         {
           "objective": "signed integers",
-          "status": "planned"
+          "status": "introduced"
         },
         {
           "objective": "bit masks",
-          "status": "planned"
+          "status": "introduced"
         },
         {
           "objective": "byte order",
-          "status": "planned"
+          "status": "introduced"
         },
         {
           "objective": "Unicode",
-          "status": "planned"
+          "status": "introduced"
         },
         {
           "objective": "machine instructions",
-          "status": "planned"
+          "status": "introduced"
         },
         {
           "objective": "registers",
-          "status": "planned"
+          "status": "introduced"
         },
         {
           "objective": "x86-64 vs ARM64",
-          "status": "planned"
+          "status": "introduced"
         },
         {
           "objective": "ISA vs microarchitecture",
-          "status": "planned"
+          "status": "introduced"
         }
       ],
-      "lessons": []
+      "study": {
+        "exercises": 24,
+        "formats": [
+          "free-text",
+          "output-prediction",
+          "simulation",
+          "incident",
+          "fill-in-the-blank",
+          "matching",
+          "architecture-challenge",
+          "lab"
+        ],
+        "validators": [
+          {
+            "id": "header-observation",
+            "mode": "submitted-state"
+          }
+        ]
+      },
+      "lessons": [
+        {
+          "id": "F01-01",
+          "title": "Data representation and machine architecture",
+          "status": "draft",
+          "version": "0.1.0",
+          "format": "markdown-json",
+          "referenceChapter": true,
+          "labValidation": "not-run",
+          "labVerificationNote": "Hand-derived expectations only; no authorized guest or compiled output observed.",
+          "simulator": "bytes",
+          "sourceCount": 10
+        }
+      ]
     },
     {
       "id": "F02",

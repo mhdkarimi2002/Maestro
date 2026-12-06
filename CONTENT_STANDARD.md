@@ -30,3 +30,17 @@ npm test
 ```
 
 The validator checks JSON schemas and the lesson templates, loads the chapters through the platform parser, checks curriculum and component references, and regenerates the coverage manifest with `--write`. Without that flag it checks whether the committed manifest is current. Lab execution and editorial quality need separate review.
+
+## Scheduled authoring
+
+Use this runbook for the existing three-hour scheduled authoring task. Resume pending validation, coverage repair or reporting before authoring another chapter.
+
+1. **Author one chapter.** Use the GitHub integration to read `academy/content`, the curriculum and the templates. Choose the next module in curriculum order and prepare its chapter and supporting files.
+2. **Commit the draft.** Commit to `academy/content` with `status: "draft"` and `moduleComplete: false`. Record the commit SHA. Open or update a draft pull request targeting `main` when the integration supports it.
+3. **Run GitHub Actions.** The push triggers **Content Validation**. Find the push run for the recorded commit and wait for its result. If it is still running when the task ends, resume from that run on the next scheduled execution.
+4. **Retrieve generated coverage.** If the run reports coverage drift, download `coverage-update` from that run and use its generated `content/coverage.json`. Check that the run belongs to the current branch head before applying it. A run with current coverage skips the artifact.
+5. **Commit any coverage update.** Commit the generated manifest to `academy/content` if it differs from the tracked file. Record the new commit SHA and follow its new CI run. Resolve schema, unit or Chromium failures on the same branch before advancing.
+6. **Verify success.** Confirm **Validate content** succeeded for the latest branch commit and that the branch head still matches it. If a draft pull request is available, check its CI result too. If the integration cannot read a required run or artifact, report the blocker and resume this chapter on the next run.
+7. **Email and advance.** Email the configured recipient the module ID, commit and CI links, draft PR link if available, and validation status. After successful validation and reporting, select the next module for the next scheduled run. Leave merges to the human reviewer.
+
+To enforce the gate, configure an active GitHub branch ruleset for `main` that requires pull requests and the **Validate content** status check from GitHub Actions. Keep the workflow on `main` so it can also run on demand.
